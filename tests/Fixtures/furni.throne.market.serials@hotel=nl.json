@@ -1,0 +1,68 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+  "ETag": "W/\"m-9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "throne",
+    "name": "Troon"
+   },
+   "hotel": "nl",
+   "serial_of": null,
+   "distinct_serials_seen": 0,
+   "sightings": []
+  },
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "nl",
+   "freshness": {
+    "as_of": "2026-09-28T10:08:12Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 420,
+    "next_expected_at": "2026-09-28T10:15:12Z",
+    "age_s": 211
+   },
+   "provenance": {
+    "default": "observed",
+    "fields": {
+     "furni": "fact",
+     "serial_of": "fact",
+     "sightings.serial": "fact",
+     "sightings.offer_id": "fact",
+     "sightings.price": "fact"
+    }
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "not-limited-edition"
+   },
+   "coverage": {
+    "dataset": "ltd_serials",
+    "hotels": [
+     "nl",
+     "com",
+     "de",
+     "es",
+     "fr",
+     "fi",
+     "it",
+     "br",
+     "tr"
+    ],
+    "since": "2026-09-16",
+    "cadence_class": "warm"
+   },
+   "page": {
+    "count": 0,
+    "limit": 100,
+    "next_cursor": null
+   }
+  }
+ }
+}

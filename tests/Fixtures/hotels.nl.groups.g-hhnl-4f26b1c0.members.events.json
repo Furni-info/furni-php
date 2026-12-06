@@ -1,0 +1,85 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-3c90f6e4638de960f0559fa2728e01b7\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8K1AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "group.member_left",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "group",
+                    "id": "g-hhnl-4f26b1c0",
+                    "hotel": "nl",
+                    "name": "Example Guild",
+                    "badge_code": "b0503Xs09114s05013s19114"
+                },
+                "object": {
+                    "kind": "user",
+                    "id": "hhnl-77ab05e3",
+                    "hotel": "nl",
+                    "name": "Example-Mosswick"
+                },
+                "before": {
+                    "is_admin": null
+                },
+                "after": null,
+                "timing": {
+                    "detected_at": "2026-09-14T02:00:00Z",
+                    "occurred_at": null,
+                    "basis": "missed_twice",
+                    "earliest": null,
+                    "latest": "2026-09-14T02:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-14T02:00:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "group_membership_events",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-08",
+                "cadence_class": "warm"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

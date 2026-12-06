@@ -1,0 +1,93 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-8c2848a26142b970163495896463e311\""
+    },
+    "body": {
+        "data": [
+            {
+                "code": "ACH_Login1",
+                "name": "Ingelogd I",
+                "description": "Ingelogd op 1 dag.",
+                "achievement": {
+                    "base": "ACH_Login",
+                    "level": 1
+                },
+                "image": {
+                    "state": "available",
+                    "format": "gif"
+                },
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "facet": {
+                    "hotel": "nl",
+                    "official_owner_count": 1893211,
+                    "rarity_tier": "common",
+                    "observed": {
+                        "owner_count": 41022,
+                        "first_seen_at": "2026-08-07T10:00:00Z",
+                        "last_first_sighting_at": "2026-09-17T09:31:00Z",
+                        "earners_30d": 3120
+                    },
+                    "freshness": {
+                        "as_of": "2026-09-10T02:11:00Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "batch",
+                        "cadence_s": 604800,
+                        "next_expected_at": "2026-09-24T02:11:00Z",
+                        "age_s": 630000
+                    }
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:00:00Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T09:30:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 1800,
+                "next_expected_at": "2026-09-17T10:00:00Z",
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "achievement": "derived",
+                    "facet.rarity_tier": "derived"
+                },
+                "groups": {
+                    "facet.observed": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "enriched_users",
+                "size": 84210,
+                "of": 2031400,
+                "share": 0.041,
+                "as_of": "2026-09-17T09:30:00Z"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": "eyJjIjoiQUNIX0xvZ2luMSJ9",
+                "total": 13842
+            }
+        }
+    }
+}

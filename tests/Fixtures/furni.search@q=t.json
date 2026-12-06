@@ -1,0 +1,15 @@
+{
+ "status": 400,
+ "headers": {
+  "X-RateLimit-Cost": "0"
+ },
+ "body": {
+  "type": "https://api.furni.info/errors/invalid-parameter",
+  "title": "Invalid parameter",
+  "status": 400,
+  "detail": "q must be at least 2 characters.",
+  "instance": "/v1/furni/search",
+  "request_id": "01JAAAAAAAAAAAAAAAAAAAAAAA",
+  "param": "q"
+ }
+}

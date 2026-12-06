@@ -1,0 +1,95 @@
+{
+    "status": 200,
+    "headers": {
+        "Cache-Control": "private, max-age=300"
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "fixture_ruby_chair",
+                    "name": "Robijnstoel"
+                },
+                "hotel": "nl",
+                "current_price": 700,
+                "reference_price": 1000,
+                "discount": 0.3,
+                "sold_days_30d": 6,
+                "sold_count_30d": 9,
+                "open_offers": 5,
+                "confidence": "medium",
+                "freshness": {
+                    "as_of": "2026-09-17T10:10:02Z",
+                    "as_of_kind": "observed",
+                    "cadence_class": "near_realtime",
+                    "cadence_s": 300,
+                    "next_expected_at": "2026-09-17T10:15:02Z",
+                    "age_s": 101
+                },
+                "computed_at": "2026-09-17T10:10:30Z"
+            },
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "rare_fixture_dragonlamp",
+                    "name": "Drakenlamp"
+                },
+                "hotel": "nl",
+                "current_price": 2900,
+                "reference_price": 4100,
+                "discount": 0.293,
+                "sold_days_30d": 11,
+                "sold_count_30d": 19,
+                "open_offers": 3,
+                "confidence": "high",
+                "freshness": {
+                    "as_of": "2026-09-17T10:10:02Z",
+                    "as_of_kind": "observed",
+                    "cadence_class": "near_realtime",
+                    "cadence_s": 300,
+                    "next_expected_at": "2026-09-17T10:15:02Z",
+                    "age_s": 101
+                },
+                "computed_at": "2026-09-17T10:10:30Z"
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:10:30Z",
+                "as_of_kind": "computed",
+                "cadence_class": "near_realtime",
+                "cadence_s": 300,
+                "next_expected_at": "2026-09-17T10:15:30Z",
+                "age_s": 73
+            },
+            "provenance": {
+                "default": "derived"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "acquired_items",
+                "size": 13569,
+                "as_of": "2026-09-17T08:00:00Z",
+                "note": "31 eligible items not reported by Habbo; 0 not yet checked; the market-active population is not stated.",
+                "of": 13600,
+                "share": 0.9977
+            },
+            "method": {
+                "name": "deals",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/deals"
+            },
+            "credits": [],
+            "page": {
+                "count": 2,
+                "limit": 2,
+                "next_cursor": "o2"
+            }
+        }
+    }
+}

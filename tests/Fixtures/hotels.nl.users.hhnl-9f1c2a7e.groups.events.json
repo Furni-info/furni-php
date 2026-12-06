@@ -1,0 +1,121 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-6acbb0005024aaee08fe29fc7853d899\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8H2AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.group_joined",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": {
+                    "kind": "group",
+                    "id": "g-hhnl-4f26b1c0",
+                    "hotel": "nl",
+                    "name": "Example Guild",
+                    "badge_code": "b0503Xs09114s05013s19114"
+                },
+                "before": null,
+                "after": {
+                    "is_admin": null
+                },
+                "timing": {
+                    "detected_at": "2026-09-10T11:00:00Z",
+                    "occurred_at": null,
+                    "basis": "first_sighting",
+                    "earliest": "2026-09-03T11:00:00Z",
+                    "latest": "2026-09-10T11:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            },
+            {
+                "id": "01J8H1AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.group_admin_gained",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": {
+                    "kind": "group",
+                    "id": "g-hhnl-4f26b1c0",
+                    "hotel": "nl",
+                    "name": "Example Guild",
+                    "badge_code": "b0503Xs09114s05013s19114"
+                },
+                "before": {
+                    "is_admin": false
+                },
+                "after": {
+                    "is_admin": true
+                },
+                "timing": {
+                    "detected_at": "2026-09-09T11:00:00Z",
+                    "occurred_at": null,
+                    "basis": "confirmed",
+                    "earliest": "2026-09-08T11:00:00Z",
+                    "latest": "2026-09-09T11:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-10T11:00:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "group_membership_events",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-08",
+                "cadence_class": "warm"
+            },
+            "page": {
+                "count": 2,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

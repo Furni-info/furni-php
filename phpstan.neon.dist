@@ -1,0 +1,35 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+
+parameters:
+    level: max
+    # Analyse against the language floor, whatever PHP runs the analysis.
+    phpVersion: 80200
+    paths:
+        - src
+        - tests/Unit
+        - tests/Types
+        - tools
+        # Examples are listed one by one so analysis never walks a fansite's vendor/ or var/.
+        # examples/laravel is deliberately not listed: tools/verify-laravel-recipe.sh checks it inside a real Laravel app.
+        - examples/bundle-page.php
+        - examples/catalogue-grid.php
+        - examples/crafting-table.php
+        - examples/detail-page.php
+        - examples/outfit-tool.php
+        - examples/search-page.php
+        - examples/guides
+        - examples/reference-fansite/bin
+        - examples/reference-fansite/public
+        - examples/reference-fansite/src
+        - examples/reference-fansite/tests
+        - examples/reference-fansite/config.example.php
+        - examples/reference-fansite-v2/bin
+        - examples/reference-fansite-v2/lib
+        - examples/reference-fansite-v2/public
+        - examples/reference-fansite-v2/src
+        - examples/reference-fansite-v2/tests
+        - examples/reference-fansite-v2/bootstrap.php
+        - examples/reference-fansite-v2/config.example.php
+    tmpDir: build/phpstan
+    treatPhpDocTypesAsCertain: false

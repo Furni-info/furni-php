@@ -1,0 +1,81 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-97c33517269938ea34aa344994a09910\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "roombg_stars",
+    "name": "Sterrennacht"
+   },
+   "bundle_exclusive": false,
+   "bundle_count": 3,
+   "bundles": [
+    {
+     "bundle": {
+      "kind": "bundle",
+      "id": "rotating_roomdeal10"
+     },
+     "name": "Braziliaanse Carnaval Kamer",
+     "quantity": 1,
+     "furni_count": 19,
+     "price": {
+      "credits": 320,
+      "diamonds": 20
+     },
+     "exclusive_count": 2,
+     "first_release_seen_at": "2014-02-24T00:00:00Z"
+    },
+    {
+     "bundle": {
+      "kind": "bundle",
+      "id": "rotating_roomdeal7"
+     },
+     "name": "Sterrenkamer",
+     "quantity": 2,
+     "furni_count": 12,
+     "price": null,
+     "exclusive_count": 0,
+     "first_release_seen_at": null
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "bundles",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Bundle contents are observed in the NL catalogue."
+   },
+   "page": {
+    "count": 2,
+    "limit": 200,
+    "next_cursor": "YnVuZGxlczI",
+    "total": 3
+   }
+  }
+ }
+}

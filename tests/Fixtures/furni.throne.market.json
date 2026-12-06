@@ -1,0 +1,92 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+  "ETag": "W/\"m-3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "throne",
+    "name": "Throne"
+   },
+   "hotels": [
+    {
+     "hotel": "nl",
+     "state": "priced",
+     "current_price": 380,
+     "average_price": 385,
+     "sold_count": null,
+     "open_offers": 12,
+     "freshness": {
+      "as_of": "2026-09-28T10:11:02Z",
+      "as_of_kind": "observed",
+      "cadence_class": "near_realtime",
+      "cadence_s": 60,
+      "next_expected_at": null,
+      "age_s": 41,
+      "verified_at": null
+     }
+    },
+    {
+     "hotel": "com",
+     "state": "priced",
+     "current_price": 410,
+     "average_price": 402,
+     "sold_count": null,
+     "open_offers": 31,
+     "freshness": {
+      "as_of": "2026-09-28T10:10:31Z",
+      "as_of_kind": "observed",
+      "cadence_class": "near_realtime",
+      "cadence_s": 60,
+      "next_expected_at": null,
+      "age_s": 72,
+      "verified_at": null
+     }
+    },
+    {
+     "hotel": "fi",
+     "state": "no_offers",
+     "current_price": null,
+     "average_price": 395,
+     "sold_count": null,
+     "open_offers": 0,
+     "freshness": {
+      "as_of": "2026-09-28T04:30:09Z",
+      "as_of_kind": "observed",
+      "cadence_class": "near_realtime",
+      "cadence_s": 21600,
+      "next_expected_at": null,
+      "age_s": 20494,
+      "verified_at": null
+     }
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "freshness": {
+    "as_of": "2026-09-28T10:11:02Z",
+    "as_of_kind": "observed",
+    "cadence_class": "near_realtime",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 41,
+    "verified_at": null
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "hotels.freshness": "observed",
+     "hotels.state": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   }
+  }
+ }
+}

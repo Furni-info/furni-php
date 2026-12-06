@@ -1,0 +1,23 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600"
+ },
+ "body": {
+  "data": {
+   "classname": "throne", "revision": 61856, "behaviour": "toggle", "directions": [2, 4], "has_animation": true,
+   "states": [
+    { "id": 0, "animated": false, "frames": 1, "loop_ticks": 1, "delays_ms": [40] },
+    { "id": 1, "animated": true, "frames": 4, "loop_ticks": 8, "delays_ms": [80, 80, 80, 80] }
+   ],
+   "semantic_states": { "idle": 0, "active": 1 }, "transitions": [{ "from": null, "to": 1, "state": 101 }], "color_variants": [1, 2], "icon": true, "sizes": [64], "tick_ms": 40
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:00Z",
+   "freshness": { "as_of": "2026-09-17T09:45:00Z", "as_of_kind": "observed", "cadence_class": "batch", "cadence_s": 14400, "next_expected_at": "2026-09-17T13:45:00Z", "age_s": 900 },
+   "provenance": { "default": "fact", "fields": { "behaviour": "derived", "semantic_states": "derived" } },
+   "availability": { "state": "available" }
+  }
+ }
+}

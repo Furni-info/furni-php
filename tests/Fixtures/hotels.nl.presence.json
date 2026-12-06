@@ -1,0 +1,78 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+        "ETag": "W/\"c-55216b4a5698f69ae2d22b5c07b98f92\""
+    },
+    "body": {
+        "data": {
+            "hotel": "nl",
+            "online": {
+                "confirmed": 612,
+                "estimated": 790,
+                "capture_ratio": 0.77,
+                "window_s": 900,
+                "sample_n": 412
+            },
+            "rooms": {
+                "open_floor": 1402,
+                "all_rooms": 1488,
+                "room_count": 311
+            },
+            "timing": {
+                "detected_at": "2026-09-17T10:14:50Z",
+                "occurred_at": null,
+                "basis": "poll",
+                "earliest": "2026-09-17T10:13:15Z",
+                "latest": "2026-09-17T10:14:50Z"
+            },
+            "population": {
+                "scope": "presence_set",
+                "size": 19876,
+                "of": 412000,
+                "share": 0.048,
+                "as_of": "2026-09-17T10:14:50Z"
+            },
+            "method": {
+                "name": "presence-estimate",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/presence-estimate"
+            }
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:14:50Z",
+                "as_of_kind": "observed",
+                "cadence_class": "near_realtime",
+                "cadence_s": 120,
+                "next_expected_at": "2026-09-17T10:16:50Z",
+                "age_s": 12
+            },
+            "provenance": {
+                "default": "observed",
+                "fields": {
+                    "online.estimated": "derived",
+                    "online.capture_ratio": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "presence_set",
+                "size": 19876,
+                "of": 412000,
+                "share": 0.048,
+                "as_of": "2026-09-17T10:14:50Z"
+            },
+            "method": {
+                "name": "presence-estimate",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/presence-estimate"
+            }
+        }
+    }
+}

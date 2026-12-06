@@ -1,0 +1,73 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-7100dca4964d9fa40b35bbe220289092\""
+    },
+    "body": {
+        "data": [
+            {
+                "offer_id": 77120,
+                "pages": [
+                    {
+                        "page_id": 2019004,
+                        "name": "Strandkist"
+                    }
+                ],
+                "name": "Strandkist",
+                "price": {
+                    "credits": 12,
+                    "points": 0,
+                    "point_type": null
+                },
+                "club_level": 0,
+                "is_limited": false,
+                "limited": null,
+                "can_gift": true,
+                "products": [
+                    {
+                        "furni": {
+                            "kind": "furni",
+                            "id": "seaside_c26_chestb",
+                            "name": "Strandkist"
+                        },
+                        "amount": 1,
+                        "kind": "furni"
+                    }
+                ]
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T06:03:10Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 21600,
+                "next_expected_at": "2026-09-17T12:03:10Z",
+                "age_s": 14913
+            },
+            "provenance": {
+                "default": "fact"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "shop",
+                "hotels": [
+                    "nl"
+                ],
+                "since": "2026-05-01",
+                "cadence_class": "batch"
+            },
+            "page": {
+                "count": 1,
+                "limit": 100,
+                "next_cursor": null
+            }
+        }
+    }
+}

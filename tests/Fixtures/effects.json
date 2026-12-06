@@ -1,0 +1,71 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+  "ETag": "W/\"c-e0f1a2b3c4d5e6f708192a3b4c5d6e7f\""
+ },
+ "body": {
+  "data": [
+   {
+    "id": "1",
+    "lib": "Spotlight",
+    "type": "fx",
+    "has_art": true,
+    "name": "Spotlight",
+    "name_hotel": "nl",
+    "description": null
+   },
+   {
+    "id": "7",
+    "lib": "Hoverboard",
+    "type": "fx",
+    "has_art": true,
+    "name": "Hoverboard",
+    "name_hotel": "nl",
+    "description": "Glij over de vloer."
+   },
+   {
+    "id": "171",
+    "lib": "Fx171",
+    "type": "fx",
+    "has_art": false,
+    "name": null,
+    "name_hotel": null,
+    "description": null
+   },
+   {
+    "id": "dance.1",
+    "lib": "Dance1",
+    "type": "dance",
+    "has_art": true,
+    "name": null,
+    "name_hotel": null,
+    "description": null
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-11-30T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-11-30T04:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-12-01T04:00:00Z",
+    "age_s": 21606
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 4,
+    "limit": 4,
+    "next_cursor": null,
+    "total": 4
+   }
+  }
+ }
+}

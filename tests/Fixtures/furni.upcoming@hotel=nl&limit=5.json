@@ -1,0 +1,85 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-38b02458cd800d561d0ee19685f79907\""
+ },
+ "body": {
+  "data": [
+   {
+    "classname": "xmas_c26_giftpile",
+    "name": "Cadeaustapel",
+    "name_hotel": "com",
+    "type": "floor",
+    "category": "other",
+    "line": "xmas26",
+    "capabilities": {
+     "tradeable": true,
+     "rare": false,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": false
+    },
+    "release_year": 2026,
+    "discovered_at": "2026-09-14T06:10:00Z",
+    "color_count": 0
+   },
+   {
+    "classname": "xmas_c26_tree",
+    "name": "Kerstboom",
+    "name_hotel": "nl",
+    "type": "floor",
+    "category": "decoration",
+    "line": "xmas26",
+    "capabilities": {
+     "tradeable": true,
+     "rare": false,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": false
+    },
+    "release_year": 2026,
+    "discovered_at": "2026-09-13T22:00:00Z",
+    "color_count": 3
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 600,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "discovered_at": "observed",
+     "capabilities": "derived",
+     "release_year": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "shop",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "'never in shop' is judged against the NL catalogue only."
+   },
+   "page": {
+    "count": 2,
+    "limit": 5,
+    "next_cursor": null
+   }
+  }
+ }
+}

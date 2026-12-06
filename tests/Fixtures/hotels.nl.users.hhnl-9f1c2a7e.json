@@ -1,0 +1,105 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-b9407e901991953d2f1c72afa48ea246\""
+    },
+    "body": {
+        "data": {
+            "habbo_id": "hhnl-9f1c2a7e",
+            "hotel": "nl",
+            "name": "Example-Ana",
+            "figure": "hr-3871-35.hd-3091-1370.ch-3942-92-1410.lg-3526-110-1408",
+            "motto": "building things",
+            "gender": "M",
+            "online": true,
+            "member_since": "2004-08-14T12:01:33Z",
+            "profile_visible": true,
+            "observations": {
+                "first_seen_at": "2026-08-07T09:12:00Z",
+                "last_seen_at": "2026-09-17T10:13:40Z",
+                "last_seen_online_at": "2026-09-17T10:13:40Z",
+                "last_changed_at": "2026-09-10T18:02:44Z",
+                "visibility_checked_at": "2026-09-17T09:58:21Z",
+                "activity_class": "active"
+            },
+            "progression": {
+                "level": 41,
+                "level_percent": 62,
+                "experience": 128400,
+                "star_gems": 12,
+                "last_access_at": "2026-09-17T09:55:02Z",
+                "as_of": "2026-09-17T09:58:21Z"
+            },
+            "selected_badges": [
+                {
+                    "kind": "badge",
+                    "id": "ACH_Login100",
+                    "name": "Vaste klant"
+                },
+                {
+                    "kind": "badge",
+                    "id": "NL0FC",
+                    "name": "Fansite Crew"
+                }
+            ],
+            "counts": {
+                "friends": 212,
+                "groups": 9,
+                "badges": 497,
+                "rooms": 14,
+                "as_of": "2026-09-17T09:58:21Z"
+            },
+            "collected": {
+                "profile_at": "2026-09-17T09:58:21Z",
+                "badges_at": "2026-09-16T04:10:00Z",
+                "rooms_at": "2026-09-15T22:41:09Z",
+                "achievements_at": "2026-09-16T04:11:30Z"
+            }
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:13:40Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 82,
+                "groups": {
+                    "progression": {
+                        "as_of": "2026-09-17T09:58:21Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "batch",
+                        "cadence_s": null
+                    }
+                }
+            },
+            "provenance": {
+                "default": "fact",
+                "groups": {
+                    "observations": "observed",
+                    "counts": "observed",
+                    "collected": "observed"
+                },
+                "fields": {
+                    "observations.activity_class": "derived",
+                    "online": "observed"
+                }
+            },
+            "availability": {
+                "state": "available",
+                "groups": {
+                    "progression": {
+                        "state": "available"
+                    },
+                    "counts": {
+                        "state": "available"
+                    }
+                }
+            }
+        }
+    }
+}

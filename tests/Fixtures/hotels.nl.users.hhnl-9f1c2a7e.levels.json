@@ -1,0 +1,83 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-46a5ed7c307f6bb7840120c566aacf47\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8N1AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.level_up",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": null,
+                "before": {
+                    "level": 40,
+                    "experience": 121000
+                },
+                "after": {
+                    "level": 41,
+                    "experience": 128400
+                },
+                "timing": {
+                    "detected_at": "2026-09-16T04:00:00Z",
+                    "occurred_at": null,
+                    "basis": "confirmed",
+                    "earliest": "2026-09-12T04:00:00Z",
+                    "latest": "2026-09-16T04:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-16T04:00:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "level_history",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-5c5c97761919de6a30aa1eb4de12a4ef\""
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "seaside_c26_chestb",
+                    "name": "Strandkist"
+                },
+                "amount": 1,
+                "offer_id": 77120,
+                "pages": [
+                    {
+                        "page_id": 2019004,
+                        "name": "Strandkist"
+                    }
+                ],
+                "price": {
+                    "credits": 12,
+                    "points": 0,
+                    "point_type": null
+                },
+                "first_seen_at": "2026-07-02T00:04:19Z",
+                "last_seen_at": "2026-09-17T06:03:10Z",
+                "open": true,
+                "timing": {
+                    "detected_at": "2026-07-02T00:04:19Z",
+                    "occurred_at": null,
+                    "basis": "scrape_diff",
+                    "earliest": "2026-07-01T18:03:52Z",
+                    "latest": "2026-07-02T00:04:19Z"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T06:03:10Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 21600,
+                "next_expected_at": "2026-09-17T12:03:10Z",
+                "age_s": 14913
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "first_seen_at": "observed",
+                    "last_seen_at": "observed",
+                    "open": "observed",
+                    "timing": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "shop",
+                "hotels": [
+                    "nl"
+                ],
+                "since": "2026-05-01",
+                "cadence_class": "batch"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

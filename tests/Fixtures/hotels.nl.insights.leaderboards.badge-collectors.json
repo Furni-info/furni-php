@@ -1,0 +1,88 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-4ac79f499ddf50d618a39cf34f19fddb\""
+    },
+    "body": {
+        "data": {
+            "board": "badge-collectors",
+            "hotel": "nl",
+            "entries": [
+                {
+                    "rank": 1,
+                    "subject": {
+                        "kind": "user",
+                        "id": "hhnl-9f1c2a7e",
+                        "hotel": "nl",
+                        "name": "Example-Ana",
+                        "figure": "hr-3871-45.hd-3091-1370",
+                        "motto": "building things",
+                        "gender": "M",
+                        "online": false
+                    },
+                    "value": 497,
+                    "value_label": "badges",
+                    "as_of": "2026-09-15T04:12:00Z"
+                },
+                {
+                    "rank": 2,
+                    "subject": {
+                        "kind": "user",
+                        "id": "hhnl-12340000",
+                        "hotel": "nl",
+                        "name": "Example-Copperwind",
+                        "figure": "hr-3871-45.hd-3091-1370",
+                        "motto": "building things",
+                        "gender": "M",
+                        "online": true
+                    },
+                    "value": 481,
+                    "value_label": "badges",
+                    "as_of": "2026-09-16T21:40:00Z"
+                }
+            ]
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:00:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "batch",
+                "cadence_s": 3600,
+                "next_expected_at": "2026-09-17T11:00:00Z",
+                "age_s": 703
+            },
+            "provenance": {
+                "default": "derived",
+                "fields": {
+                    "entries.subject": "fact",
+                    "entries.value": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "enriched_users",
+                "size": 84210,
+                "of": 1981000,
+                "share": 0.043,
+                "as_of": "2026-09-17T10:00:00Z",
+                "note": "Ranks the players whose full badge set has been collected, not every player on the hotel."
+            },
+            "method": {
+                "name": "leaderboard:badge-collectors",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/leaderboards"
+            },
+            "page": {
+                "count": 2,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

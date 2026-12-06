@@ -1,0 +1,51 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Results\Page<Furni\Results\Bundles\BundleEntry> $page
+ * @var string $sort
+ * @var bool $shop
+ * @var bool $exclusive
+ * @var bool $first
+ * @var array<string, string> $query
+ */
+use FurniClub\Pages\BundlesPage;
+
+?>
+<header class="page-head">
+  <p class="eyebrow">Room bundles</p>
+  <h1>Rooms in a box</h1>
+  <p class="lede">A bundle is a room’s worth of furni sold together. Open one to see every piece, and how many of each.</p>
+</header>
+
+<form class="filters filters--compact" method="get" action="/bundles">
+  <input type="hidden" name="hotel" value="<?= $h->e($h->hotel->value) ?>">
+  <div class="field">
+    <label for="b-sort">Order</label>
+    <select id="b-sort" name="sort">
+      <?php foreach (BundlesPage::SORTS as $value => $label): ?>
+        <option value="<?= $h->e($value) ?>"<?= $sort === $value ? ' selected' : '' ?>><?= $h->e($label) ?></option>
+      <?php endforeach ?>
+    </select>
+  </div>
+  <label class="check"><input type="checkbox" name="shop" value="yes"<?= $shop ? ' checked' : '' ?>> Only ones seen in the shop</label>
+  <label class="check"><input type="checkbox" name="exclusive" value="yes"<?= $exclusive ? ' checked' : '' ?>> With bundle-only furni</label>
+  <div class="filters__actions"><button class="button button--primary" type="submit">Show bundles</button></div>
+</form>
+
+<div class="results-head">
+  <p><?php if ($page->total !== null): ?><b><?= $h->plural($page->total, 'bundle', 'bundles') ?></b><?php endif ?>
+  <?= $shop ? ' · “In the shop” means in the last observed NL catalogue.' : '' ?></p>
+</div>
+
+<?php if ($page->isEmpty()): ?>
+  <div class="empty-state"><h2>No bundles match that</h2><p>Try without the filters.</p></div>
+<?php else: ?>
+  <ul class="grid grid--bundles">
+    <?php foreach ($page as $bundle): ?>
+      <?= $view->render('partials/bundle-card', ['bundle' => $bundle]) ?>
+    <?php endforeach ?>
+  </ul>
+<?php endif ?>
+
+<?= $view->render('partials/pager', ['page' => $page, 'path' => '/bundles', 'query' => $query, 'first' => $first]) ?>

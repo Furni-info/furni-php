@@ -1,0 +1,19 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\Failure $failure
+ */
+?>
+<section class="oops oops--<?= $h->e($failure->kind) ?>">
+  <p class="eyebrow"><?= $h->e(match ($failure->kind) {
+      'unavailable', 'busy', 'no-data' => 'Temporarily unavailable',
+      'setup' => 'Not connected',
+      'bad-request' => 'Bad link',
+      'missing' => 'Not found',
+      default => 'Error',
+  }) ?></p>
+  <h1><?= $h->e($failure->title) ?></h1>
+  <p class="lede"><?= $h->e($failure->message) ?></p>
+  <?php if ($failure->retryAfter !== null): ?><p>Try again in about <?= $h->plural($failure->retryAfter, 'second', 'seconds') ?>.</p><?php endif ?>
+  <p><a class="button" href="<?= $h->e($h->link->to('/')) ?>">Back to discoveries</a></p>
+</section>

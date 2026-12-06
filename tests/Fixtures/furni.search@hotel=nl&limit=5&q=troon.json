@@ -1,0 +1,59 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-b5e9109f5481d7b84e53318974571f66\""
+ },
+ "body": {
+  "data": [
+   {
+    "classname": "throne",
+    "name": "Troon",
+    "name_hotel": "nl",
+    "type": "floor",
+    "category": "chair",
+    "line": "rare",
+    "capabilities": {
+     "tradeable": true,
+     "rare": false,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": false
+    },
+    "release_year": 2001,
+    "score": 0.97,
+    "matched_name": "Troon"
+   }
+  ],
+  "meta": {
+"page": { "count": 1, "limit": 5, "next_cursor": null },
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "score": "derived",
+     "capabilities": "derived",
+     "release_year": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "method": {
+    "name": "furni-search",
+    "version": "2026.11",
+    "url": "https://furni.info/docs/methods/furni-search"
+   }
+  }
+ }
+}

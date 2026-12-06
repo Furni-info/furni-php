@@ -1,0 +1,26 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-5d6e7f8091a2b3c4d5e6f708192a3b4c\""
+ },
+ "body": {
+  "data": {
+   "line": "UA",
+   "item_count": 7,
+   "items": [
+    { "classname": "clothing_bffshirt", "name": "BFF T-Shirt", "name_hotel": "nl", "type": "clothing", "category": "clothing",
+      "line": "UA", "capabilities": { "tradeable": true, "rare": false, "ltd": false, "nft": false, "is_clothing": true }, "release_year": 2018 }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:00Z",
+   "hotel": "nl",
+   "freshness": { "as_of": "2026-09-17T09:45:00Z", "as_of_kind": "observed", "cadence_class": "batch", "cadence_s": 14400, "next_expected_at": "2026-09-17T13:45:00Z", "age_s": 900 },
+   "provenance": { "default": "fact", "fields": { "items.capabilities": "derived", "items.release_year": "derived" } },
+   "availability": { "state": "available" },
+   "page": { "count": 1, "limit": 50, "next_cursor": "eyJvIjoxfQ", "total": 7 }
+  }
+ }
+}

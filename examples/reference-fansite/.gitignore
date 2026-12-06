@@ -1,0 +1,7 @@
+/vendor/
+/composer.lock
+# Local configuration holds credentials: never committed.
+/config.local.php
+# Cache and logs (outside public/).
+/var/
+/.phpunit.cache/

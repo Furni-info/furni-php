@@ -1,0 +1,50 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-c20bd64c53d09ac478aa927bd8f324c9\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "throne",
+    "name": "Troon"
+   },
+   "is_crackable": false,
+   "loot_table": null,
+   "drops_from": []
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "loot_table.packs.observed_drops": "observed"
+    }
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "no-loot-relations"
+   },
+   "coverage": {
+    "dataset": "crackables",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Loot pools are learned from deterministic packs sold on NL."
+   }
+  }
+ }
+}

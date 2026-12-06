@@ -1,0 +1,82 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-546c351525714e2cfa83ccce133b37ff\""
+    },
+    "body": {
+        "data": [
+            {
+                "started_at": "2026-09-17T09:41:05Z",
+                "ended_at": null,
+                "duration_s": null,
+                "timing": {
+                    "detected_at": "2026-09-17T09:41:05Z",
+                    "occurred_at": null,
+                    "basis": "poll",
+                    "earliest": "2026-09-17T09:35:05Z",
+                    "latest": "2026-09-17T09:41:05Z"
+                },
+                "precision_s": 360
+            },
+            {
+                "started_at": "2026-09-16T19:02:00Z",
+                "ended_at": "2026-09-16T21:40:10Z",
+                "duration_s": 9490,
+                "timing": {
+                    "detected_at": "2026-09-16T19:02:00Z",
+                    "occurred_at": null,
+                    "basis": "poll",
+                    "earliest": "2026-09-16T18:56:00Z",
+                    "latest": "2026-09-16T19:02:00Z"
+                },
+                "precision_s": 360
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T09:41:05Z",
+                "as_of_kind": "observed",
+                "cadence_class": "near_realtime",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "sessions",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm"
+            },
+            "population": {
+                "scope": "presence_set",
+                "size": 9400,
+                "as_of": "2026-09-17T10:13:40Z"
+            },
+            "page": {
+                "count": 2,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "status": 200,
+    "headers": {
+        "Cache-Control": "private, max-age=300"
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "fixture_pumpkin_chair",
+                    "name": "Pompoenstoel"
+                },
+                "hotel": "nl",
+                "velocity": 14,
+                "baseline_velocity": 3.5,
+                "acceleration": 4,
+                "current_price": 120,
+                "computed_at": "2026-09-17T10:00:00Z"
+            },
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "fixture_snow_globe",
+                    "name": "Sneeuwbol"
+                },
+                "hotel": "nl",
+                "velocity": 9.33,
+                "baseline_velocity": 4.67,
+                "acceleration": 2,
+                "current_price": 340,
+                "computed_at": "2026-09-17T10:00:00Z"
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:10:30Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:15:30Z",
+                "age_s": 73
+            },
+            "provenance": {
+                "default": "derived"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "acquired_items",
+                "size": 13569,
+                "as_of": "2026-09-17T08:00:00Z",
+                "note": "31 eligible items not reported by Habbo; 0 not yet checked; the market-active population is not stated.",
+                "of": 13600,
+                "share": 0.9977
+            },
+            "method": {
+                "name": "trending",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/trending"
+            },
+            "credits": [],
+            "page": {
+                "count": 2,
+                "limit": 2,
+                "next_cursor": "o2"
+            }
+        }
+    }
+}

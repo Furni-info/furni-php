@@ -1,0 +1,22 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-3b0c6f1e2d4a5b6c7d8e9f0a1b2c3d4e\""
+ },
+ "body": {
+  "data": [
+   { "line": "UA", "item_count": 7, "first_release_year": 2018 },
+   { "line": "alhambra", "item_count": 31, "first_release_year": 2010 }
+  ],
+  "meta": {
+   "generated_at": "2026-09-17T10:00:00Z",
+   "hotel": "nl",
+   "freshness": { "as_of": "2026-09-17T09:45:00Z", "as_of_kind": "observed", "cadence_class": "batch", "cadence_s": 14400, "next_expected_at": "2026-09-17T13:45:00Z", "age_s": 900 },
+   "provenance": { "default": "fact", "fields": { "first_release_year": "derived" } },
+   "availability": { "state": "available" },
+   "page": { "count": 2, "limit": 100, "next_cursor": "eyJsaW5lIjoiYWxoYW1icmEifQ", "total": 323 }
+  }
+ }
+}

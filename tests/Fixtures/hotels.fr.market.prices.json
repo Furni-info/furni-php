@@ -1,0 +1,64 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "3",
+  "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+  "ETag": "W/\"m-1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d\""
+ },
+ "body": {
+  "data": [
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "throne",
+     "name": "Troon"
+    },
+    "hotel": "fr",
+    "state": "priced",
+    "current_price": 395,
+    "average_price": 401,
+    "sold_count": null,
+    "open_offers": 7,
+    "freshness": {
+     "as_of": "2026-09-28T10:02:30Z",
+     "as_of_kind": "observed",
+     "cadence_class": "near_realtime",
+     "cadence_s": 60,
+     "next_expected_at": null,
+     "age_s": 553,
+     "verified_at": null
+    }
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "fr",
+   "freshness": {
+    "as_of": "2026-09-28T10:02:30Z",
+    "as_of_kind": "observed",
+    "cadence_class": "near_realtime",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 553,
+    "verified_at": null
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "freshness": "observed",
+     "state": "derived"
+    }
+   },
+   "availability": {
+    "state": "stale",
+    "reason": "price-head-stale"
+   },
+   "page": {
+    "count": 1,
+    "limit": 200,
+    "next_cursor": null,
+    "total": 1
+   }
+  }
+ }
+}

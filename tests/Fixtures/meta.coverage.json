@@ -1,0 +1,5 @@
+{ "data": [
+    { "hotel": "nl", "dataset": "shop", "state": "collected", "cadence_class": "batch", "cadence_s": 21600, "since": "2026-05-01", "last_success_at": "2026-09-17T06:02:00Z", "note": null },
+    { "hotel": "de", "dataset": "shop", "state": "not_collected", "cadence_class": "batch", "cadence_s": null, "since": null, "last_success_at": null, "note": "The in-game catalogue is collected on NL only." },
+    { "hotel": "de", "dataset": "offers", "state": "collected", "cadence_class": "warm", "cadence_s": 420, "since": "2026-06-17", "last_success_at": "2026-09-17T09:56:00Z", "note": null } ],
+  "meta": { "page": { "count": 3, "limit": 100, "next_cursor": null }, "generated_at": "2026-09-17T10:00:06Z", "freshness": { "as_of": "2026-09-17T09:59:50Z", "as_of_kind": "observed", "cadence_class": "near_realtime", "cadence_s": 30, "next_expected_at": "2026-09-17T10:00:20Z", "age_s": 16 }, "provenance": { "default": "observed" }, "availability": { "state": "available" } } }

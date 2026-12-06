@@ -1,0 +1,87 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-5d8356418ddc20c6b6e190e3eabe70d9\""
+    },
+    "body": {
+        "data": {
+            "room_id": "r-hhnl-88aa3d21",
+            "numeric_id": 39616466,
+            "hotel": "nl",
+            "name": "Example Showroom",
+            "description": "Museum.",
+            "owner": {
+                "kind": "user",
+                "id": "hhnl-9f1c2a7e",
+                "hotel": "nl",
+                "name": "Example-Ana"
+            },
+            "group": null,
+            "created_at": "2019-03-02T17:44:10Z",
+            "rating": 412,
+            "tags": [
+                "museum"
+            ],
+            "categories": [
+                "Kunst"
+            ],
+            "max_visitors": 25,
+            "thumbnail_url": "https://habbo-stories-content.s3.amazonaws.com/navigator-thumbnail/hhnl/39616466.png",
+            "observations": {
+                "first_seen_at": null,
+                "last_seen_at": "2026-09-15T22:41:09Z",
+                "rating_as_of": "2026-09-15T22:41:09Z"
+            },
+            "owner_card": {
+                "online": true,
+                "habbo_id": "hhnl-9f1c2a7e",
+                "hotel": "nl",
+                "name": "Example-Ana",
+                "figure": "hr-3871-35.hd-3091-1370.ch-3942-92-1410.lg-3526-110-1408",
+                "motto": "building things",
+                "gender": "M",
+                "member_since": "2004-08-14T12:01:33Z",
+                "profile_visible": true,
+                "observations": {
+                    "first_seen_at": "2026-08-07T09:12:00Z",
+                    "last_seen_at": "2026-09-17T10:13:40Z",
+                    "last_seen_online_at": "2026-09-17T10:13:40Z",
+                    "last_changed_at": "2026-09-10T18:02:44Z",
+                    "visibility_checked_at": "2026-09-17T09:58:21Z",
+                    "activity_class": "active"
+                }
+            },
+            "rename_count": 1,
+            "previous_name": "Example Gallery"
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-15T22:41:09Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 128033
+            },
+            "provenance": {
+                "default": "fact",
+                "groups": {
+                    "observations": "observed",
+                    "owner_card.observations": "observed"
+                },
+                "fields": {
+                    "rename_count": "observed",
+                    "previous_name": "observed",
+                    "owner_card.online": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            }
+        }
+    }
+}

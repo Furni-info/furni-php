@@ -1,0 +1,124 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+        "ETag": "W/\"c-7d17f9f9a124dafeefffcceec1b061da\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8EZ3AAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "market.offer_vanished",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "furni",
+                    "id": "throne",
+                    "name": "Troon"
+                },
+                "object": null,
+                "before": {
+                    "kind": "listing",
+                    "id": "918175534",
+                    "furni": {
+                        "kind": "furni",
+                        "id": "throne",
+                        "name": "Troon"
+                    },
+                    "hotel": "nl",
+                    "price": 380,
+                    "first_seen_at": "2026-09-16T08:12:00Z",
+                    "last_seen_at": "2026-09-17T10:01:03Z",
+                    "offer_id": "918175534",
+                    "serial": 212,
+                    "serial_of": 500,
+                    "time_left_s": null,
+                    "gaps": 0
+                },
+                "after": null,
+                "timing": {
+                    "detected_at": "2026-09-17T10:08:12Z",
+                    "occurred_at": null,
+                    "basis": "sweep_diff",
+                    "earliest": "2026-09-17T10:01:03Z",
+                    "latest": "2026-09-17T10:08:12Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            },
+            {
+                "id": "01J8EYQAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "market.price_dropped",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "furni",
+                    "id": "throne",
+                    "name": "Troon"
+                },
+                "object": null,
+                "before": {
+                    "current_price": 400
+                },
+                "after": {
+                    "current_price": 380
+                },
+                "timing": {
+                    "detected_at": "2026-09-17T10:05:00Z",
+                    "occurred_at": null,
+                    "basis": "scrape_diff",
+                    "earliest": "2026-09-17T10:04:00Z",
+                    "latest": "2026-09-17T10:05:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:08:12Z",
+                "as_of_kind": "observed",
+                "cadence_class": "near_realtime",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 211
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "market_events",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-02-03",
+                "cadence_class": "near_realtime",
+                "oldest_available": "2026-02-03T19:56:54Z",
+                "note": "Price and offer-count changes since 2026-02-03; individual listings appearing and vanishing since 2026-09-15."
+            },
+            "page": {
+                "count": 2,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

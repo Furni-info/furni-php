@@ -1,0 +1,92 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-54c4bafd5b30db12f9e8e51c38d2d70b\""
+    },
+    "body": {
+        "data": [
+            {
+                "group": {
+                    "group_id": "g-hhnl-4f26b1c0",
+                    "hotel": "nl",
+                    "name": "Example Guild",
+                    "description": null,
+                    "type": "closed",
+                    "badge_code": "b0503Xs09114s05013s19114",
+                    "colours": [
+                        "#1a1a1a",
+                        "#c0392b"
+                    ],
+                    "room": {
+                        "kind": "room",
+                        "id": "r-hhnl-88aa3d21",
+                        "hotel": "nl",
+                        "name": "Example Workshop"
+                    },
+                    "member_count": 1834,
+                    "observations": {
+                        "first_seen_at": "2026-08-07T11:00:00Z",
+                        "member_count_as_of": "2026-09-14T02:00:00Z"
+                    }
+                },
+                "score": 0.88
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:05:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:20:00Z",
+                "age_s": 602
+            },
+            "availability": {
+                "state": "available"
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "score": "derived",
+                    "group.member_count": "observed"
+                }
+            },
+            "coverage": {
+                "dataset": "groups",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm",
+                "note": "Groups are known when at least one tracked member has been observed in them."
+            },
+            "population": {
+                "scope": "discovered_groups",
+                "size": 412000,
+                "as_of": "2026-09-17T10:05:00Z"
+            },
+            "method": {
+                "name": "group-search",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/group-search"
+            },
+            "page": {
+                "count": 1,
+                "limit": 10,
+                "next_cursor": null
+            }
+        }
+    }
+}

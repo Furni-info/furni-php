@@ -1,0 +1,59 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-fdbf579f47d89865da34a8d8216f794e\""
+ },
+ "body": {
+  "data": [
+   {
+    "classname": "xmas_c20_angel",
+    "name": "Christmas Angel",
+    "name_hotel": "com",
+    "type": "floor",
+    "category": "decoration",
+    "line": "xmas20",
+    "capabilities": {
+     "tradeable": true,
+     "rare": false,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": false
+    },
+    "release_year": 2020,
+    "score": 0.82,
+    "matched_name": "Christmas Angel"
+   }
+  ],
+  "meta": {
+"page": { "count": 1, "limit": 1, "next_cursor": null },
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "score": "derived",
+     "capabilities": "derived",
+     "release_year": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "com",
+   "method": {
+    "name": "furni-search",
+    "version": "2026.11",
+    "url": "https://furni.info/docs/methods/furni-search"
+   }
+  }
+ }
+}

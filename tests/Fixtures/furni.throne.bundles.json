@@ -1,0 +1,53 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-1fe4ac066ffad79a68b94b56c5635080\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "throne",
+    "name": "Troon"
+   },
+   "bundle_exclusive": false,
+   "bundle_count": 0,
+   "bundles": []
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "not-in-any-bundle"
+   },
+   "coverage": {
+    "dataset": "bundles",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Bundle contents are observed in the NL catalogue."
+   },
+   "page": {
+    "count": 0,
+    "limit": 200,
+    "next_cursor": null,
+    "total": 0
+   }
+  }
+ }
+}

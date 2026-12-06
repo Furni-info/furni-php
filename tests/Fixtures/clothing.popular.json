@@ -1,0 +1,80 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-bfb2ce51606b553d366909ddae15c7f8\""
+    },
+    "body": {
+        "data": [
+            {
+                "rank": 1,
+                "furni": {
+                    "classname": "clothing_nt_shortfluffy",
+                    "name": "Slordige Haarkuif",
+                    "name_hotel": "nl",
+                    "type": "clothing",
+                    "category": "clothing",
+                    "line": null,
+                    "capabilities": {
+                        "tradeable": false,
+                        "rare": false,
+                        "ltd": false,
+                        "nft": false,
+                        "is_clothing": true
+                    },
+                    "release_year": 2020
+                },
+                "popularity": {
+                    "hotel": "nl",
+                    "owner_count": 75572,
+                    "wearer_count": 22530,
+                    "owner_share": 0.0372,
+                    "one_in": 27,
+                    "rank": 1,
+                    "of": 743,
+                    "label": "wildly_popular",
+                    "trend": null,
+                    "computed_at": "2026-09-17T09:45:00Z"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:00:00Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T09:45:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:00:00Z",
+                "age_s": 300
+            },
+            "provenance": {
+                "default": "derived",
+                "fields": {
+                    "furni": "fact"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "tracked_users",
+                "size": 2031400,
+                "as_of": "2026-09-17T09:45:00Z",
+                "note": "Counts are over the players we track on this hotel, not the hotel's population."
+            },
+            "method": {
+                "name": "clothing-popularity",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/clothing-popularity"
+            },
+            "page": {
+                "count": 1,
+                "limit": 25,
+                "next_cursor": "eyJyIjoxfQ"
+            }
+        }
+    }
+}

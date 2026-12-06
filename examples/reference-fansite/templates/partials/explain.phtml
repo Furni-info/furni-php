@@ -1,0 +1,32 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\Explain $explain
+ * @var bool $fixture
+ */
+?>
+<details class="how">
+  <summary><span class="how__icon" aria-hidden="true">{ }</span> How this page works</summary>
+  <div class="how__body">
+    <p class="how__lede">This page is built with the Furni.info PHP SDK. Here is what it asks for, and why it asks that way.</p>
+    <ul class="how__notes">
+      <?php foreach ($explain->notes as $note): ?>
+        <li><?= $h->e($note) ?></li>
+      <?php endforeach ?>
+    </ul>
+    <pre class="how__code"><code><?= $h->e($explain->code) ?></code></pre>
+    <?php foreach ($explain->runs() as $run): $r = $run['report']; ?>
+      <p class="how__run">
+        <span class="how__label">Just now · <?= $h->e($run['label']) ?></span>
+        <span><?= $h->plural($r->requests, 'request', 'requests') ?></span>
+        <span><?= $h->number($r->network) ?> sent<?= $fixture ? ' to the sample API' : '' ?></span>
+        <span><?= $h->number($r->cacheHits) ?> from cache</span>
+        <?php if ($r->revalidated > 0): ?><span><?= $h->number($r->revalidated) ?> revalidated (304)</span><?php endif ?>
+        <?php if ($r->coalesced > 0): ?><span><?= $h->number($r->coalesced) ?> shared</span><?php endif ?>
+        <span>cost <?= $h->number($r->cost) ?></span>
+        <span><?= $h->e(number_format($r->durationMs, 0)) ?> ms</span>
+      </p>
+    <?php endforeach ?>
+    <p class="how__fine">Counts come from the SDK’s <code>execution()</code> report. A cache hit is a request answered without the network, and costs nothing. Credentials and request details are never shown.</p>
+  </div>
+</details>

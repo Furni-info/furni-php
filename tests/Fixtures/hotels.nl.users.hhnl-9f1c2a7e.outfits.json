@@ -1,0 +1,135 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-7a822635d5a3835058004018401574bd\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8F3AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.outfit_changed",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": null,
+                "before": {
+                    "figure": "hr-3871-35.hd-3091-1370",
+                    "parts": [
+                        {
+                            "part": "hr",
+                            "part_name": "Hair",
+                            "set_id": 3871,
+                            "colors": [
+                                "F6D059"
+                            ],
+                            "furni": {
+                                "kind": "clothing",
+                                "id": "clothing_nt_shortfluffy",
+                                "name": "Slordige Haarkuif"
+                            },
+                            "furni_candidates": [
+                                {
+                                    "kind": "clothing",
+                                    "id": "clothing_nt_shortfluffy",
+                                    "name": "Slordige Haarkuif"
+                                }
+                            ],
+                            "capabilities": {
+                                "tradeable": false,
+                                "ltd": false,
+                                "nft": false
+                            }
+                        }
+                    ]
+                },
+                "after": {
+                    "figure": "hr-3871-35.hd-3091-1370.ch-3942-92-1410",
+                    "parts": [
+                        {
+                            "part": "hr",
+                            "part_name": "Hair",
+                            "set_id": 3871,
+                            "colors": [
+                                "F6D059"
+                            ],
+                            "furni": {
+                                "kind": "clothing",
+                                "id": "clothing_nt_shortfluffy",
+                                "name": "Slordige Haarkuif"
+                            },
+                            "furni_candidates": [
+                                {
+                                    "kind": "clothing",
+                                    "id": "clothing_nt_shortfluffy",
+                                    "name": "Slordige Haarkuif"
+                                }
+                            ],
+                            "capabilities": {
+                                "tradeable": false,
+                                "ltd": false,
+                                "nft": false
+                            }
+                        }
+                    ]
+                },
+                "timing": {
+                    "detected_at": "2026-09-10T18:02:44Z",
+                    "occurred_at": null,
+                    "basis": "confirmed",
+                    "earliest": "2026-09-10T12:30:11Z",
+                    "latest": "2026-09-10T18:02:44Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-10T18:02:44Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "outfit_history",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

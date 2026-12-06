@@ -1,0 +1,58 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-b2c3d4e5f60718293a4b5c6d7e8f90a1\""
+ },
+ "body": {
+  "data": [
+   {
+    "id": 1,
+    "has_art": true,
+    "carry_art": true,
+    "drink_art": true,
+    "modes": [
+     "crr",
+     "drk"
+    ],
+    "name": "Tea",
+    "name_hotel": "com"
+   },
+   {
+    "id": 2,
+    "has_art": true,
+    "carry_art": false,
+    "drink_art": true,
+    "modes": [
+     "drk"
+    ],
+    "name": "Juice",
+    "name_hotel": "nl"
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-12-03T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-12-03T04:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-12-04T04:00:00Z",
+    "age_s": 21606
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 2,
+    "limit": 2,
+    "next_cursor": null,
+    "total": 2
+   }
+  }
+ }
+}

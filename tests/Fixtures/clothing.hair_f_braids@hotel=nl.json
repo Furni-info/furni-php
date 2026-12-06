@@ -1,0 +1,98 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"c-0ed3dbc1db61688635780dfea9eff6d7\""
+ },
+ "body": {
+  "data": {
+   "classname": "hair_f_braids",
+   "name": "Vlechten",
+   "name_hotel": "nl",
+   "capabilities": {
+    "tradeable": true,
+    "rare": false,
+    "ltd": false,
+    "nft": false,
+    "wall_item": false,
+    "crackable": false,
+    "dropped_from_crackable": false,
+    "craftable": false,
+    "crafting_table": false,
+    "crafting_ingredient": false,
+    "in_bundles": false,
+    "has_revisions": false,
+    "has_visual": true,
+    "is_clothing": true
+   },
+   "gender": "F",
+   "parts": [
+    {
+     "part": "hr",
+     "set_id": 3890,
+     "gender": "F",
+     "colorable": true,
+     "color_slots": 2
+    }
+   ],
+   "palette": {
+    "id": 2,
+    "colorable": true,
+    "colors": [
+     {
+      "id": 45,
+      "hex": "F6D059"
+     },
+     {
+      "id": 61,
+      "hex": "2D2D2D"
+     }
+    ]
+   },
+   "promo_colors": [],
+   "hidden_layers": [
+    "ha"
+   ],
+   "sections": [
+    "hair"
+   ],
+   "catalog": {
+    "list_price": null,
+    "acquisition": null,
+    "release_year": null
+   },
+   "observations": {
+    "first_seen_at": "2026-01-30T00:00:00Z"
+   }
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-18T06:40:00Z",
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "capabilities": "derived",
+     "promo_colors": "derived",
+     "sections": "derived",
+     "catalog.acquisition": "derived",
+     "catalog.release_year": "derived"
+    },
+    "groups": {
+     "observations": "observed"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl"
+  }
+ }
+}

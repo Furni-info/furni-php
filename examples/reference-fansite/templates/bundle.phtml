@@ -1,0 +1,78 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Results\Bundles\Bundle $bundle
+ * @var FurniClub\Section<Furni\Results\Page<Furni\Results\Bundles\BundleEntry>> $others
+ */
+$d = $bundle->detail;
+$copies = array_sum(array_map(static fn($i): int => $i->quantity, $d->items));
+$v = $d->valuation;
+?>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="<?= $h->e($h->link->to('/bundles')) ?>">Bundles</a>
+</nav>
+
+<header class="page-head page-head--split">
+  <div>
+    <p class="eyebrow">Bundle notebook</p>
+    <h1><?= $h->e($d->name) ?></h1>
+    <p class="lede"><?= $h->e($d->description ?? 'Start with the whole picture, then get curious about the details.') ?></p>
+  </div>
+  <dl class="facts facts--panel">
+    <div><dt>What’s inside</dt><dd><b><?= $h->plural($d->furniCount, 'different furni', 'different furni') ?></b>, <?= $h->plural($copies, 'piece', 'pieces') ?> in all</dd></div>
+    <?php if ($d->exclusiveCount > 0): ?><div><dt>Bundle-only</dt><dd><?= $h->plural($d->exclusiveCount, 'furni', 'furni') ?> you can only get in bundles</dd></div><?php endif ?>
+    <div><dt>Price (NL shop)</dt><dd><?= $d->price === null ? 'Never seen priced' : $h->number($d->price->credits).' credits'.($d->price->diamonds > 0 ? ' + '.$h->number($d->price->diamonds).' diamonds' : '') ?></dd></div>
+    <div><dt>In the shop?</dt><dd><?= $d->inShop ? 'Yes, in the last observed NL catalogue' : 'Not in the last observed NL catalogue' ?></dd></div>
+    <?php if ($v !== null): ?>
+      <div><dt>Worth on <?= $h->hotelName($v->hotel) ?></dt><dd>
+        <?php if ($v->totalValue === null): ?>Unknown: none of its furni has a price there yet
+        <?php else: ?><?= $v->complete ? '' : 'At least ' ?><b><?= $h->number($v->totalValue) ?></b> credits<?= $v->complete ? '' : ' ('.$h->e($v->pricedItems).' of '.$h->e($d->furniCount).' furni priced)' ?><?php endif ?>
+      </dd></div>
+    <?php endif ?>
+  </dl>
+</header>
+<p class="note">A catalogue observation tells you what Furni.info saw. It doesn’t guarantee the bundle is on sale right now.</p>
+
+<section class="block" aria-labelledby="contents">
+  <h2 class="section-title" id="contents"><span>Contents</span> Piece by piece</h2>
+  <ul class="grid grid--cards">
+    <?php foreach ($d->items as $item): $name = $item->furni->name ?? $item->furni->id; ?>
+      <li class="card">
+        <a class="card__link" href="<?= $h->e($h->link->furni($item->furni->id)) ?>">
+          <?= $h->art($h->images->furni($item->furni->id), '', 'card', $name) ?>
+          <span class="card__name"><?= $h->e($name) ?></span>
+          <span class="card__meta"><span class="qty">×<?= $h->e($item->quantity) ?></span><?= $item->price !== null ? ' · '.$h->number($item->price).' credits each' : '' ?></span>
+          <?php if ($item->isExclusive): ?><span class="badges"><span class="badge badge--ltd">Bundle-only</span></span><?php endif ?>
+        </a>
+      </li>
+    <?php endforeach ?>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="releases">
+  <h2 class="section-title" id="releases"><span>History</span> When Furni.info saw it</h2>
+  <?php if ($d->releases === []): ?>
+    <p class="empty">No releases of this bundle have been seen.</p>
+  <?php else: ?>
+    <ul class="list">
+      <?php foreach ($d->releases as $release): ?>
+        <li>First seen by <?= $h->date($release->timing->latest) ?><?= $release->badge !== null ? ' <span class="muted">· badge '.$h->e($release->badge->name ?? $release->badge->id).'</span>' : '' ?></li>
+      <?php endforeach ?>
+    </ul>
+    <p class="fine">These are when Furni.info first saw each release, not when Habbo published it.</p>
+  <?php endif ?>
+</section>
+
+<aside class="block" aria-labelledby="more">
+  <h2 class="section-title" id="more"><span>More</span> Other fresh bundles</h2>
+  <?php if ($others->failure !== null): ?>
+    <?= $view->render('partials/state', ['failure' => $others->failure]) ?>
+  <?php elseif ($others->value !== null): ?>
+    <ul class="grid grid--bundles">
+      <?php foreach ($others->value as $entry): if ($entry->code === $d->code) { continue; } ?>
+        <?= $view->render('partials/bundle-card', ['bundle' => $entry]) ?>
+      <?php endforeach ?>
+    </ul>
+  <?php endif ?>
+</aside>

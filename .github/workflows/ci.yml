@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} (${{ matrix.dependencies }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+        dependencies: [highest]
+        # highest: Guzzle 8. lowest: Guzzle 7.15.2 and every other floor (psr/log 1.x, PSR-16 1.x).
+        include:
+          - php: '8.2'
+            dependencies: lowest
+          # Guzzle 7 at its newest, on the floor and the newest PHP: highest would otherwise pick 8.
+          - php: '8.2'
+            dependencies: guzzle-7
+          - php: '8.5'
+            dependencies: guzzle-7
+          # Guzzle 8 with its lowest dependency graph (promises 3.0.0, psr7 3.0.0).
+          - php: '8.2'
+            dependencies: guzzle-8-lowest
+          # The middle psr/log major (lowest gives 1.x, highest gives 3.x).
+          - php: '8.3'
+            dependencies: psr-log-2
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring
+          coverage: none
+      - name: Install dependencies
+        run: |
+          case "${{ matrix.dependencies }}" in
+            lowest)          flags="--prefer-lowest --prefer-stable" ;;
+            guzzle-7)        flags="--with guzzlehttp/guzzle:^7.15.2" ;;
+            guzzle-8-lowest) flags="--prefer-lowest --prefer-stable --with guzzlehttp/guzzle:^8.0.1" ;;
+            psr-log-2)       flags="--with psr/log:^2.0" ;;
+            *)               flags="" ;;
+          esac
+          composer update --no-interaction --no-progress $flags
+      - name: Installed HTTP and PSR stack
+        run: |
+          missing=0
+          for package in guzzlehttp/guzzle guzzlehttp/promises guzzlehttp/psr7 psr/http-message psr/log psr/simple-cache; do
+            version=$(composer show "$package" 2>/dev/null | sed -n 's/^versions : \* //p' || true)
+            if [ -z "$version" ]; then
+              echo "::error::$package is not installed"
+              missing=1
+            else
+              echo "$package $version"
+            fi
+          done
+          exit $missing
+      - name: Check the resolved Guzzle major
+        run: |
+          major=$(composer show guzzlehttp/guzzle | sed -n 's/^versions : \* v\{0,1\}\([0-9]*\).*/\1/p')
+          case "${{ matrix.dependencies }}" in lowest|guzzle-7) want=7 ;; *) want=8 ;; esac
+          if [ "$major" != "$want" ]; then echo "Expected Guzzle $want on this leg, resolved Guzzle $major."; exit 1; fi
+      - name: PHPUnit (unit, dx)
+        run: vendor/bin/phpunit --no-progress --testsuite unit,dx
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  # The reference fansites' own suites, against this commit of the SDK (their composer.json
+  # requires it through a path repository at ../..). Offline: they run on fixtures, never Furni.info.
+  fansites:
+    name: Fansite ${{ matrix.app }} (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [reference-fansite, reference-fansite-v2]
+        php: ['8.2', '8.5']
+    defaults:
+      run:
+        working-directory: examples/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring
+          coverage: none
+      - name: Install dependencies (the SDK from this checkout)
+        run: composer update --no-interaction --no-progress
+      - name: PHPUnit
+        run: vendor/bin/phpunit --no-progress
+
+  coding-style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - run: composer update --no-interaction --no-progress
+      - run: vendor/bin/php-cs-fixer fix --dry-run --diff
+        env:
+          PHP_CS_FIXER_IGNORE_ENV: '1'

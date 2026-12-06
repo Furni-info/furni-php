@@ -1,0 +1,10 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/build/
+# Local environment files hold credentials: never committed.
+/.env
+/.env.*
+# Archives of the workspace (review snapshots) can contain .env: never tracked.
+/*.zip

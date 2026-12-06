@@ -1,0 +1,84 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-af8e750420d1d59bd8e85d316b383ee0\""
+    },
+    "body": {
+        "data": [
+            {
+                "badge": {
+                    "kind": "badge",
+                    "id": "ACH_Login100",
+                    "name": "Vaste klant"
+                },
+                "name": "Vaste klant",
+                "description": "100 dagen ingelogd",
+                "achievement": {
+                    "base": "ACH_Login",
+                    "level": 100
+                },
+                "rarity_tier": "common",
+                "first_seen_at": "2026-08-07T09:14:02Z",
+                "timing": {
+                    "detected_at": "2026-08-07T09:14:02Z",
+                    "occurred_at": null,
+                    "basis": "first_sighting",
+                    "earliest": null,
+                    "latest": "2026-08-07T09:14:02Z"
+                },
+                "selected": true
+            },
+            {
+                "badge": {
+                    "kind": "badge",
+                    "id": "NL0FC",
+                    "name": "Fansite Crew"
+                },
+                "name": "Fansite Crew",
+                "description": "Lid van de fansite crew.",
+                "achievement": null,
+                "rarity_tier": "rare",
+                "first_seen_at": "2026-09-16T04:10:00Z",
+                "timing": {
+                    "detected_at": "2026-09-16T04:10:00Z",
+                    "occurred_at": null,
+                    "basis": "first_sighting",
+                    "earliest": "2026-09-09T03:58:12Z",
+                    "latest": "2026-09-16T04:10:00Z"
+                },
+                "selected": false
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-16T04:10:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 108302
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "first_seen_at": "observed",
+                    "rarity_tier": "derived",
+                    "achievement": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "page": {
+                "count": 2,
+                "limit": 100,
+                "next_cursor": "eyJiIjoiTkwwRkMifQ",
+                "total": 497
+            }
+        }
+    }
+}

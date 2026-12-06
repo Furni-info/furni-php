@@ -1,0 +1,72 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+  "ETag": "W/\"c-9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "wf_ltdproto_act_toggle_state",
+    "name": "Oude WIRED Reactie"
+   },
+   "hotel": "nl",
+   "ltd": {
+    "serial_of": 720
+   },
+   "offer_count": 1,
+   "cheapest": 46,
+   "offers": [
+    {
+     "kind": "listing",
+     "id": "918175534",
+     "offer_id": "918175534",
+     "furni": {
+      "kind": "furni",
+      "id": "wf_ltdproto_act_toggle_state",
+      "name": "Oude WIRED Reactie"
+     },
+     "hotel": "nl",
+     "price": 46,
+     "serial": 399,
+     "serial_of": 720,
+     "time_left_s": null,
+     "first_seen_at": "2026-09-13T21:40:48Z",
+     "last_seen_at": "2026-09-28T10:08:12Z",
+     "gaps": 0
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "nl",
+   "freshness": {
+    "as_of": "2026-09-28T10:08:12Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 420,
+    "next_expected_at": "2026-09-28T10:15:12Z",
+    "age_s": 211
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "offers.first_seen_at": "observed",
+     "offers.last_seen_at": "observed",
+     "offers.gaps": "observed",
+     "offer_count": "observed"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 1,
+    "limit": 100,
+    "next_cursor": null
+   }
+  }
+ }
+}

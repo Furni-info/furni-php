@@ -1,0 +1,71 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"c-bd6de6d980b060e2bd84625495afa2db\""
+ },
+ "body": {
+  "data": [
+   {
+    "code": "rotating_roomdeal10",
+    "name": "Braziliaanse Carnaval Kamer",
+    "furni_count": 3,
+    "price": {
+     "credits": 320,
+     "diamonds": 20
+    },
+    "exclusive_count": 1,
+    "first_release_seen_at": "2014-02-24T00:00:00Z",
+    "latest_release_seen_at": "2024-12-10T11:49:00Z",
+    "in_shop": false
+   },
+   {
+    "code": "rotating_roomdeal7",
+    "name": "Sterrenkamer",
+    "furni_count": 12,
+    "price": null,
+    "exclusive_count": 0,
+    "first_release_seen_at": null,
+    "latest_release_seen_at": null,
+    "in_shop": false
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-18T06:40:00Z",
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "in_shop": "observed"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "bundles",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Bundle contents are observed in the NL catalogue and are the same on every hotel; prices and shop presence are NL's."
+   },
+   "page": {
+    "count": 2,
+    "limit": 2,
+    "next_cursor": "YjM",
+    "total": 460
+   }
+  }
+ }
+}

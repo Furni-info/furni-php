@@ -1,0 +1,44 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+  "ETag": "W/\"c-c3d4e5f60718293a4b5c6d7e8f90a1b2\""
+ },
+ "body": {
+  "data": [],
+  "meta": {
+   "generated_at": "2026-11-30T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-11-30T04:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-12-01T04:00:00Z",
+    "age_s": 21606
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "coverage": {
+    "dataset": "figuredata",
+    "hotels": [
+     "com"
+    ],
+    "since": "2026-11-30",
+    "cadence_class": "batch",
+    "note": "One global figure data, fetched from habbo.com and used for every hotel."
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "no-match"
+   },
+   "page": {
+    "count": 0,
+    "limit": 500,
+    "next_cursor": null,
+    "total": 0
+   }
+  }
+ }
+}

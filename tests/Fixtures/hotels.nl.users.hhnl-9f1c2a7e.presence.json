@@ -1,0 +1,52 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+        "ETag": "W/\"c-b1b1da5fc5ea15f17f9bff67b0115a51\""
+    },
+    "body": {
+        "data": {
+            "habbo_id": "hhnl-9f1c2a7e",
+            "online": true,
+            "last_seen_online_at": "2026-09-17T10:13:40Z",
+            "session_started_at": "2026-09-17T09:41:05Z",
+            "timing": {
+                "detected_at": "2026-09-17T10:13:40Z",
+                "occurred_at": null,
+                "basis": "poll",
+                "earliest": "2026-09-17T10:07:40Z",
+                "latest": "2026-09-17T10:13:40Z"
+            },
+            "tracking": "minute"
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:13:40Z",
+                "as_of_kind": "observed",
+                "cadence_class": "near_realtime",
+                "cadence_s": 360,
+                "next_expected_at": null,
+                "age_s": 82
+            },
+            "provenance": {
+                "default": "observed",
+                "fields": {
+                    "tracking": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "presence_set",
+                "size": 9400,
+                "of": 2030000,
+                "share": 0.0046,
+                "as_of": "2026-09-17T10:13:40Z"
+            }
+        }
+    }
+}

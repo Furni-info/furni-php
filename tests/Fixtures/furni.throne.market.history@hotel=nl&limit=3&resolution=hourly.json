@@ -1,0 +1,93 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-adf805958c14758f64c0f2680d8dcd1e\""
+    },
+    "body": {
+        "data": {
+            "furni": {
+                "kind": "furni",
+                "id": "throne",
+                "name": "Troon"
+            },
+            "hotel": "nl",
+            "resolution": "hourly",
+            "points": [
+                {
+                    "bucket": "2026-09-21T10:00:00Z",
+                    "average_price": null,
+                    "sold_count": null,
+                    "credit_volume": null,
+                    "open_offers": 9,
+                    "min_price": 384,
+                    "max_price": 404,
+                    "samples": 8, "source": "furni.info", "credit": null
+                },
+                {
+                    "bucket": "2026-09-21T11:00:00Z",
+                    "average_price": null,
+                    "sold_count": null,
+                    "credit_volume": null,
+                    "open_offers": 10,
+                    "min_price": 387,
+                    "max_price": 408,
+                    "samples": 9, "source": "furni.info", "credit": null
+                },
+                {
+                    "bucket": "2026-09-21T12:00:00Z",
+                    "average_price": null,
+                    "sold_count": null,
+                    "credit_volume": null,
+                    "open_offers": 11,
+                    "min_price": 372,
+                    "max_price": 390,
+                    "samples": 7, "source": "furni.info", "credit": null
+                }
+            ]
+        },
+        "meta": {
+            "generated_at": "2026-09-28T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-28T09:00:00Z",
+                "as_of_kind": "closed",
+                "cadence_class": "batch",
+                "cadence_s": 3600,
+                "next_expected_at": "2026-09-28T11:00:00Z",
+                "age_s": 4303
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "points.samples": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "price_history",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-06-30",
+                "cadence_class": "batch"
+            },
+            "page": {
+                "count": 3,
+                "limit": 3,
+                "next_cursor": "o3"
+            }
+        }
+    }
+}

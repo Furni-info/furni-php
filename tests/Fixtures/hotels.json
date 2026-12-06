@@ -1,0 +1,254 @@
+{
+    "data": [
+        {
+            "hotel": "nl",
+            "name": "Habbo Netherlands",
+            "domain": "www.habbo.nl",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "collected",
+                    "cadence_class": "batch",
+                    "since": "2026-05-01",
+                    "last_success_at": "2026-09-17T06:02:11Z"
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "com",
+            "name": "Habbo",
+            "domain": "www.habbo.com",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "de",
+            "name": "Habbo Deutschland",
+            "domain": "www.habbo.de",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "es",
+            "name": "Habbo España",
+            "domain": "www.habbo.es",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "fr",
+            "name": "Habbo France",
+            "domain": "www.habbo.fr",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "fi",
+            "name": "Habbo Suomi",
+            "domain": "www.habbo.fi",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "it",
+            "name": "Habbo Italia",
+            "domain": "www.habbo.it",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "br",
+            "name": "Habbo Brasil",
+            "domain": "www.habbo.com.br",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        },
+        {
+            "hotel": "tr",
+            "name": "Habbo Türkiye",
+            "domain": "www.habbo.com.tr",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "not_collected",
+                    "cadence_class": "batch",
+                    "since": null,
+                    "last_success_at": null
+                }
+            ],
+            "population": null,
+            "activity": null,
+            "presence": null,
+            "market": null
+        }
+    ],
+    "meta": {
+"page": { "count": 9, "limit": 50, "next_cursor": null },
+        "generated_at": "2026-09-17T10:15:02Z",
+        "freshness": {
+            "as_of": "2026-09-17T10:14:55Z",
+            "as_of_kind": "observed",
+            "cadence_class": "near_realtime",
+            "cadence_s": 120,
+            "next_expected_at": null,
+            "age_s": 7
+        },
+        "provenance": {
+            "default": "fact",
+            "groups": {
+                "lanes": "observed",
+                "population": "derived",
+                "activity": "derived",
+                "presence": "observed",
+                "market": "derived"
+            }
+        },
+        "availability": {
+            "state": "available"
+        }
+    }
+}

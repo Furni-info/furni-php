@@ -1,0 +1,100 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-1081194b6a99fb833374c8ca40f8ab34\""
+    },
+    "body": {
+        "data": [
+            {
+                "room": {
+                    "room_id": "r-hhnl-88aa3d21",
+                    "numeric_id": 12345678,
+                    "hotel": "nl",
+                    "name": "Example Showroom",
+                    "description": "Museum.",
+                    "owner": {
+                        "kind": "user",
+                        "id": "hhnl-9f1c2a7e",
+                        "hotel": "nl",
+                        "name": "Example-Ana"
+                    },
+                    "group": null,
+                    "created_at": "2019-03-02T17:44:10Z",
+                    "rating": 412,
+                    "tags": [
+                        "museum"
+                    ],
+                    "categories": [
+                        "Kunst"
+                    ],
+                    "max_visitors": 25,
+                    "thumbnail_url": null,
+                    "observations": {
+                        "first_seen_at": null,
+                        "last_seen_at": "2026-09-15T22:41:09Z",
+                        "rating_as_of": "2026-09-15T22:41:09Z"
+                    }
+                },
+                "score": 0.82
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:05:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:20:00Z",
+                "age_s": 602
+            },
+            "availability": {
+                "state": "available"
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "score": "derived"
+                },
+                "groups": {
+                    "room.observations": "observed"
+                }
+            },
+            "coverage": {
+                "dataset": "rooms",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm",
+                "note": "Rooms are known for users whose profile has been collected in depth, and for rooms looked up by id."
+            },
+            "population": {
+                "scope": "discovered_rooms",
+                "size": 2600000,
+                "as_of": "2026-09-17T10:05:00Z"
+            },
+            "method": {
+                "name": "room-search",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/room-search"
+            },
+            "page": {
+                "count": 1,
+                "limit": 10,
+                "next_cursor": null
+            }
+        }
+    }
+}

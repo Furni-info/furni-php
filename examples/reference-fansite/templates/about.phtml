@@ -1,0 +1,35 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var bool $fixture
+ * @var bool $images
+ */
+?>
+<header class="page-head">
+  <p class="eyebrow">About</p>
+  <h1>A small fansite with curious intentions</h1>
+  <p class="lede">Furni Club is for people who like to look closely at Habbo furni: what a piece is called on every hotel, what it’s crafted from, and which room bundles it came in.</p>
+</header>
+
+<div class="prose">
+  <h2>Where the data comes from</h2>
+  <p>Everything about furni, bundles and crafting comes from <a href="https://furni.info">Furni.info</a>, through its official PHP SDK. Furni.info <em>observes</em> Habbo: dates are when it first saw something, not when Habbo published it, and “in the shop” means it was in the last catalogue Furni.info looked at. Bundle contents, shop presence and recipes are observed on Habbo.nl, and names are shown in your hotel’s language where one exists.</p>
+
+  <h2 id="modes">Live data and preview mode</h2>
+  <?php if ($fixture): ?>
+    <p><strong>You’re in preview mode.</strong> The site is running on a small <em>sample</em> dataset shipped with it, so it works offline. The furni are real Habbo furni, but the names, prices, counts, bundles and dates are made up for the preview. Nothing here is a Furni.info observation.</p>
+  <?php else: ?>
+    <p>This site is showing <strong>live data</strong> from Furni.info. If Furni.info can’t be reached, the site says so. It never swaps in sample data.</p>
+  <?php endif ?>
+
+  <h2>Pictures</h2>
+  <?php if ($images): ?>
+    <p>Furni pictures and room illustrations are drawn by Furni.info’s <em>experimental</em> lab renderer. It’s a preview of a feature that isn’t part of the stable API yet, so a picture may occasionally be missing. You’ll then see a placeholder instead.</p>
+  <?php else: ?>
+    <p>Pictures are switched off on this site, so every furni shows a placeholder.</p>
+  <?php endif ?>
+  <p>Habbo, its furni and their artwork are © Sulake. Furni Club isn’t affiliated with or endorsed by Sulake.</p>
+
+  <h2>For developers</h2>
+  <p>Furni Club is the reference example for the Furni.info PHP SDK. Most pages have a <strong>How this page works</strong> panel at the bottom. It shows the SDK calls behind the page and what they cost just now: how many requests were sent, answered from cache, or run concurrently.</p>
+</div>

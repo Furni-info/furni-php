@@ -1,0 +1,15 @@
+{
+    "status": 403,
+    "headers": {
+        "Cache-Control": "private, no-store",
+        "Content-Type": "application/problem+json"
+    },
+    "body": {
+        "type": "https://api.furni.info/errors/private-profile",
+        "title": "Private profile",
+        "status": 403,
+        "detail": "This Habbo has a private profile; only the basic card is served, at /v1/hotels/nl/users/hhnl-0b5e7d19.",
+        "instance": "/v1/hotels/nl/users/hhnl-0b5e7d19/badges",
+        "request_id": "01J8S3PRIVATEPROFILE000001"
+    }
+}

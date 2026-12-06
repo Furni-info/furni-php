@@ -1,0 +1,152 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-f9152ca49d818ca1bb97feb2f62c890a\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8G1AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.friend_removed",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": {
+                    "kind": "user",
+                    "id": "hhnl-12340000",
+                    "hotel": "nl",
+                    "name": "Example-Copperwind"
+                },
+                "before": {
+                    "since": "2026-08-07T09:12:00Z"
+                },
+                "after": null,
+                "timing": {
+                    "detected_at": "2026-09-14T03:20:10Z",
+                    "occurred_at": null,
+                    "basis": "missed_twice",
+                    "earliest": "2026-09-07T03:11:55Z",
+                    "latest": "2026-09-14T03:20:10Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            },
+            {
+                "id": "01J8H2AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.group_joined",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": {
+                    "kind": "group",
+                    "id": "g-hhnl-4f26b1c0",
+                    "hotel": "nl",
+                    "name": "Example Guild",
+                    "badge_code": "b0503Xs09114s05013s19114"
+                },
+                "before": null,
+                "after": {
+                    "is_admin": null
+                },
+                "timing": {
+                    "detected_at": "2026-09-10T11:00:00Z",
+                    "occurred_at": null,
+                    "basis": "first_sighting",
+                    "earliest": "2026-09-03T11:00:00Z",
+                    "latest": "2026-09-10T11:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            },
+            {
+                "id": "01J8J1AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.room_acquired",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": {
+                    "kind": "room",
+                    "id": "r-hhnl-88aa3d21",
+                    "hotel": "nl",
+                    "name": "Example Showroom"
+                },
+                "before": null,
+                "after": {
+                    "created_at": "2019-03-02T17:44:10Z"
+                },
+                "timing": {
+                    "detected_at": "2026-08-15T09:00:00Z",
+                    "occurred_at": "2019-03-02T17:44:10Z",
+                    "basis": "first_sighting",
+                    "earliest": "2019-03-02T17:44:10Z",
+                    "latest": "2026-08-15T09:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-14T03:20:10Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "user_events",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm",
+                "note": "Each event type has its own start date and cadence; read timing.basis per event."
+            },
+            "page": {
+                "count": 3,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

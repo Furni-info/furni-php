@@ -1,0 +1,78 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-a1b2c3d4e5f60718293a4b5c6d7e8f90\""
+ },
+ "body": {
+  "data": [
+   {
+    "id": 1,
+    "has_art": true,
+    "carry_art": true,
+    "drink_art": true,
+    "modes": [
+     "crr",
+     "drk"
+    ],
+    "name": "Tea",
+    "name_hotel": "com"
+   },
+   {
+    "id": 2,
+    "has_art": true,
+    "carry_art": false,
+    "drink_art": true,
+    "modes": [
+     "drk"
+    ],
+    "name": "Juice",
+    "name_hotel": "nl"
+   },
+   {
+    "id": 76,
+    "has_art": true,
+    "carry_art": true,
+    "drink_art": false,
+    "modes": [
+     "crr"
+    ],
+    "name": null,
+    "name_hotel": null
+   },
+   {
+    "id": 99,
+    "has_art": false,
+    "carry_art": false,
+    "drink_art": false,
+    "modes": [],
+    "name": "Mystery",
+    "name_hotel": "com"
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-12-03T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-12-03T04:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-12-04T04:00:00Z",
+    "age_s": 21606
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 4,
+    "limit": 4,
+    "next_cursor": null,
+    "total": 4
+   }
+  }
+ }
+}

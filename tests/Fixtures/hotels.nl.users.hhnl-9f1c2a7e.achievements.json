@@ -1,0 +1,72 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-f3118249541760be2396b0d7e688e7f6\""
+    },
+    "body": {
+        "data": {
+            "total_score": 8120,
+            "achievements": [
+                {
+                    "achievement": {
+                        "kind": "achievement",
+                        "id": "12",
+                        "hotel": "nl",
+                        "name": "Kamerbezoeker"
+                    },
+                    "name": "Kamerbezoeker",
+                    "category": "explore",
+                    "level": 9,
+                    "score": 1420,
+                    "max_level": 10,
+                    "next_level_score": 2000,
+                    "observed_at": "2026-09-16T04:11:30Z"
+                },
+                {
+                    "achievement": {
+                        "kind": "achievement",
+                        "id": "3",
+                        "hotel": "nl",
+                        "name": "Login"
+                    },
+                    "name": "Login",
+                    "category": "identity",
+                    "level": 100,
+                    "score": 4100,
+                    "max_level": 100,
+                    "next_level_score": null,
+                    "observed_at": "2026-09-16T04:11:30Z"
+                }
+            ]
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-16T04:11:30Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 28800,
+                "next_expected_at": null,
+                "age_s": 108212
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "achievements.observed_at": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "page": {
+                "count": 2,
+                "limit": 100,
+                "next_cursor": null,
+                "total": 61
+            }
+        }
+    }
+}

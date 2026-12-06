@@ -1,0 +1,107 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-ec48d242ae6291dafa7f3a6baf457875\""
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "kind": "clothing",
+                    "id": "clothing_r19_leatherjacket",
+                    "name": "Leren Jack"
+                },
+                "furni_candidates": [
+                    {
+                        "kind": "clothing",
+                        "id": "clothing_r19_leatherjacket",
+                        "name": "Leren Jack"
+                    }
+                ],
+                "part": "ch",
+                "set_id": 3942,
+                "colors": [
+                    "1E1E1E"
+                ],
+                "first_seen_at": "2026-09-10T18:02:44Z",
+                "worn_now": true
+            },
+            {
+                "furni": {
+                    "kind": "clothing",
+                    "id": "clothing_ltd23_firedemonoutfit",
+                    "name": "Vuurdemon Outfit"
+                },
+                "furni_candidates": [
+                    {
+                        "kind": "clothing",
+                        "id": "clothing_ltd23_firedemonoutfit",
+                        "name": "Vuurdemon Outfit"
+                    }
+                ],
+                "part": "ch",
+                "set_id": 4210,
+                "colors": [
+                    "FF4500"
+                ],
+                "first_seen_at": "2026-08-07T09:12:00Z",
+                "worn_now": false
+            },
+            {
+                "furni": null,
+                "furni_candidates": [],
+                "part": "hd",
+                "set_id": 3091,
+                "colors": [],
+                "first_seen_at": "2026-08-07T09:12:00Z",
+                "worn_now": true
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-10T18:02:44Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 576138
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "first_seen_at": "observed",
+                    "worn_now": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "wardrobe",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-07",
+                "cadence_class": "warm",
+                "note": "Items worn only while the user was not observed are unknown."
+            },
+            "page": {
+                "count": 3,
+                "limit": 100,
+                "next_cursor": null
+            }
+        }
+    }
+}

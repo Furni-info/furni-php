@@ -1,0 +1,71 @@
+{
+    "status": 200,
+    "headers": {
+        "Cache-Control": "private, max-age=300"
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "fixture_gold_throne",
+                    "name": "Gouden Troon"
+                },
+                "hotel": "nl",
+                "window": "7d",
+                "sold_count": 140,
+                "credit_volume": 588000,
+                "share_of_hotel_volume": 0.1842
+            },
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "fixture_ruby_chair",
+                    "name": "Robijnstoel"
+                },
+                "hotel": "nl",
+                "window": "7d",
+                "sold_count": 410,
+                "credit_volume": 287000,
+                "share_of_hotel_volume": 0.0899
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:10:30Z",
+                "as_of_kind": "computed",
+                "cadence_class": "batch",
+                "cadence_s": 86400,
+                "next_expected_at": "2026-09-17T10:15:30Z",
+                "age_s": 73
+            },
+            "provenance": {
+                "default": "derived"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "acquired_items",
+                "size": 13569,
+                "as_of": "2026-09-17T08:00:00Z",
+                "note": "31 eligible items not reported by Habbo; 0 not yet checked; the market-active population is not stated.",
+                "of": 13600,
+                "share": 0.9977
+            },
+            "method": {
+                "name": "volume",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/volume"
+            },
+            "credits": [],
+            "page": {
+                "count": 2,
+                "limit": 2,
+                "next_cursor": "o2"
+            }
+        }
+    }
+}

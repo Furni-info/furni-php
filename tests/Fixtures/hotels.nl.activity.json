@@ -1,0 +1,149 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-556e7b636553e308065d4cce07f316fc\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8F1KAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.badge_first_seen",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": {
+                    "kind": "badge",
+                    "id": "NL0FC",
+                    "hotel": "nl",
+                    "name": "Fansite Crew"
+                },
+                "before": null,
+                "after": {
+                    "code": "NL0FC"
+                },
+                "timing": {
+                    "detected_at": "2026-09-16T04:10:00Z",
+                    "occurred_at": null,
+                    "basis": "first_sighting",
+                    "earliest": "2026-09-09T03:58:12Z",
+                    "latest": "2026-09-16T04:10:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            },
+            {
+                "id": "01J8F1HAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.outfit_changed",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": null,
+                "before": {
+                    "figure": "hr-3871-35.hd-3091-1370"
+                },
+                "after": {
+                    "figure": "hr-3871-35.hd-3091-1370.ch-3942-92-1410"
+                },
+                "timing": {
+                    "detected_at": "2026-09-10T18:02:44Z",
+                    "occurred_at": null,
+                    "basis": "confirmed",
+                    "earliest": "2026-09-10T12:30:11Z",
+                    "latest": "2026-09-10T18:02:44Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            },
+            {
+                "id": "01J8F1GAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.came_online",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": null,
+                "before": {
+                    "online": false
+                },
+                "after": {
+                    "online": true
+                },
+                "timing": {
+                    "detected_at": "2026-09-10T09:41:05Z",
+                    "occurred_at": null,
+                    "basis": "poll",
+                    "earliest": "2026-09-10T09:35:05Z",
+                    "latest": "2026-09-10T09:41:05Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-16T04:10:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "activity",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-09-10",
+                "cadence_class": "warm"
+            },
+            "population": {
+                "scope": "public_profiles",
+                "size": 1980000,
+                "as_of": "2026-09-17T10:05:00Z"
+            },
+            "page": {
+                "count": 3,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

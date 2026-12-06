@@ -1,0 +1,41 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Results\Recipes\Recipe $recipe
+ */
+$d = $recipe->detail;
+$name = $d->output->name ?? $d->output->id;
+?>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="<?= $h->e($h->link->to('/crafting')) ?>">Crafting</a>
+  <span aria-hidden="true">/</span>
+  <a href="<?= $h->e($h->link->table($d->table->id)) ?>"><?= $h->e($d->table->name ?? $d->table->id) ?></a>
+</nav>
+
+<header class="page-head page-head--split">
+  <div>
+    <p class="eyebrow">Recipe</p>
+    <h1>How to craft <?= $h->e($name) ?></h1>
+    <p class="lede">One craft makes <b><?= $h->e($d->outputQuantity) ?></b>. <a href="<?= $h->e($h->link->furni($d->output->id)) ?>">See the furni →</a></p>
+  </div>
+  <div class="stage stage--small"><?= $h->art($h->images->furni($d->output->id, 2), $name, 'hero') ?></div>
+</header>
+
+<section class="block" aria-labelledby="main-recipe">
+  <h2 class="section-title" id="main-recipe"><span>The recipe</span> Ingredients and table</h2>
+  <div class="recipes">
+    <?= $view->render('partials/recipe', ['output' => $d->output, 'quantity' => $d->outputQuantity, 'table' => $d->table, 'ingredients' => $d->ingredients, 'valuation' => $d->valuation, 'showOutput' => false]) ?>
+  </div>
+</section>
+
+<?php if ($d->alternatives !== []): ?>
+<section class="block" aria-labelledby="alternatives">
+  <h2 class="section-title" id="alternatives"><span>Alternatives</span> Other ways to make it</h2>
+  <div class="recipes">
+    <?php foreach ($d->alternatives as $alt): ?>
+      <?= $view->render('partials/recipe', ['output' => $alt->output, 'quantity' => $alt->outputQuantity, 'table' => $alt->table, 'ingredients' => $alt->ingredients, 'valuation' => $alt->valuation, 'showOutput' => false]) ?>
+    <?php endforeach ?>
+  </div>
+</section>
+<?php endif ?>

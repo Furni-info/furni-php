@@ -1,0 +1,95 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+  "ETag": "W/\"c-8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "throne",
+    "name": "Troon"
+   },
+   "hotel": "com",
+   "ltd": null,
+   "offer_count": null,
+   "cheapest": 410,
+   "offers": [
+    {
+     "kind": "group",
+     "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+     "variant_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+     "furni": {
+      "kind": "furni",
+      "id": "throne",
+      "name": "Troon"
+     },
+     "hotel": "com",
+     "price": 410,
+     "representative": {
+      "offer_id": "820011002",
+      "price": 410,
+      "since": "2026-09-28T09:40:05Z"
+     },
+     "offer_count": 31,
+     "counted_at": "2026-09-28T10:08:12Z",
+     "first_seen_at": "2026-09-20T11:02:00Z",
+     "last_seen_at": "2026-09-28T10:08:12Z"
+    },
+    {
+     "kind": "group",
+     "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+     "variant_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+     "furni": {
+      "kind": "furni",
+      "id": "throne",
+      "name": "Troon"
+     },
+     "hotel": "com",
+     "price": 455,
+     "representative": {
+      "offer_id": "820019876",
+      "price": 455,
+      "since": "2026-09-28T08:12:40Z"
+     },
+     "offer_count": 4,
+     "counted_at": "2026-09-28T08:12:40Z",
+     "first_seen_at": "2026-09-27T22:30:00Z",
+     "last_seen_at": "2026-09-28T10:08:12Z"
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "com",
+   "freshness": {
+    "as_of": "2026-09-28T10:08:12Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 420,
+    "next_expected_at": "2026-09-28T10:15:12Z",
+    "age_s": 211
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "offers.first_seen_at": "observed",
+     "offers.last_seen_at": "observed",
+     "offers.offer_count": "observed",
+     "offers.counted_at": "observed",
+     "offer_count": "observed"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 2,
+    "limit": 100,
+    "next_cursor": null
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-4957740e30f34c8412ab365ab8b46855\""
+    },
+    "body": {
+        "data": {
+            "group_id": "g-hhnl-4f26b1c0",
+            "hotel": "nl",
+            "name": "Crime Club",
+            "description": "Sinds 2004.",
+            "type": "closed",
+            "badge_code": "b0503Xs09114s05013s19114",
+            "colours": [
+                "#1a1a1a",
+                "#c0392b"
+            ],
+            "room": {
+                "kind": "room",
+                "id": "r-hhnl-88aa3d21",
+                "hotel": "nl",
+                "name": "CC HQ"
+            },
+            "member_count": 1834,
+            "observations": {
+                "first_seen_at": "2026-08-07T11:00:00Z",
+                "member_count_as_of": "2026-09-14T02:00:00Z"
+            },
+            "counts": {
+                "members": 1834,
+                "admins": 6,
+                "online_members": null,
+                "as_of": "2026-09-14T02:00:00Z"
+            },
+            "inferred_owner": {
+                "kind": "user",
+                "id": "hhnl-0a0a6c55",
+                "hotel": "nl",
+                "name": "Example-Grumbleforth"
+            }
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-08-07T11:00:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 3539702,
+                "groups": {
+                    "counts": {
+                        "as_of": "2026-09-14T02:00:00Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "batch",
+                        "cadence_s": null
+                    }
+                }
+            },
+            "provenance": {
+                "default": "fact",
+                "groups": {
+                    "observations": "observed",
+                    "counts": "observed"
+                },
+                "fields": {
+                    "member_count": "observed",
+                    "inferred_owner": "derived"
+                }
+            },
+            "availability": {
+                "state": "available",
+                "groups": {
+                    "counts": {
+                        "state": "available"
+                    }
+                }
+            }
+        }
+    }
+}

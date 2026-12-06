@@ -1,0 +1,72 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"c-c6d88aebaabf99f27ef75b97fe1cf78f\""
+ },
+ "body": {
+  "data": [
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "hhistory_c24_goldtimecapsuleb",
+     "name": "Gouden Tijdcapsule"
+    },
+    "crack_count": 1,
+    "unique_drops": 30,
+    "pack_count": 8,
+    "source": "archive:habbodex",
+    "observed_drops": null
+   },
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "seaside_c26_chest",
+     "name": "Kist"
+    },
+    "crack_count": 1,
+    "unique_drops": 3,
+    "pack_count": 2,
+    "source": "furni",
+    "observed_drops": null
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-18T06:40:00Z",
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "observed_drops": "observed"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "crackables",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Loot pools are learned from deterministic packs sold on NL; archived pools predate our own observation."
+   },
+   "page": {
+    "count": 2,
+    "limit": 2,
+    "next_cursor": "YzM",
+    "total": 318
+   }
+  }
+ }
+}

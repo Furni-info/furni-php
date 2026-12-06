@@ -1,0 +1,77 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-41851fda6ba71e458abdcaa5d5450fd4\""
+    },
+    "body": {
+        "data": [
+            {
+                "achievement_id": 12,
+                "hotel": "nl",
+                "name": "Kamerbezoeker",
+                "category": "explore",
+                "state": "enabled",
+                "created_at": "2010-01-12T00:00:00Z",
+                "levels": [
+                    {
+                        "level": 1,
+                        "required_score": 10
+                    },
+                    {
+                        "level": 2,
+                        "required_score": 50
+                    },
+                    {
+                        "level": 10,
+                        "required_score": 5000
+                    }
+                ],
+                "badge_base": "ACH_RoomEntry"
+            },
+            {
+                "achievement_id": 3,
+                "name": "Login",
+                "category": "identity",
+                "badge_base": "ACH_Login",
+                "levels": [
+                    {
+                        "level": 1,
+                        "required_score": 1
+                    }
+                ],
+                "hotel": "nl",
+                "state": "enabled",
+                "created_at": "2010-01-12T00:00:00Z"
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T03:00:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 86400,
+                "next_expected_at": null,
+                "age_s": 26102
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "badge_base": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "page": {
+                "count": 2,
+                "limit": 200,
+                "next_cursor": null,
+                "total": 2
+            }
+        }
+    }
+}

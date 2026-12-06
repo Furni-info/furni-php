@@ -1,0 +1,110 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-da09206a107d295d3da1788b05a5edea\""
+    },
+    "body": {
+        "data": [
+            {
+                "bucket_start": "2026-09-16T18:00:00Z",
+                "bucket_s": 3600,
+                "open_floor": 812,
+                "all_rooms": 861,
+                "confirmed": 690,
+                "estimated": 842,
+                "samples": 30,
+                "freshness": {
+                    "as_of": "2026-09-16T18:00:00Z",
+                    "as_of_kind": "closed",
+                    "cadence_class": "batch",
+                    "cadence_s": 3600,
+                    "next_expected_at": null,
+                    "age_s": 0
+                }
+            },
+            {
+                "bucket_start": "2026-09-16T19:00:00Z",
+                "bucket_s": 3600,
+                "open_floor": null,
+                "all_rooms": null,
+                "confirmed": null,
+                "estimated": null,
+                "samples": 0,
+                "freshness": {
+                    "as_of": "2026-09-16T19:00:00Z",
+                    "as_of_kind": "closed",
+                    "cadence_class": "batch",
+                    "cadence_s": 3600,
+                    "next_expected_at": null,
+                    "age_s": 0
+                }
+            },
+            {
+                "bucket_start": "2026-09-16T20:00:00Z",
+                "bucket_s": 3600,
+                "open_floor": 903,
+                "all_rooms": 951,
+                "confirmed": 741,
+                "estimated": 910,
+                "samples": 12,
+                "freshness": {
+                    "as_of": "2026-09-16T20:00:00Z",
+                    "as_of_kind": "observed",
+                    "cadence_class": "batch",
+                    "cadence_s": 3600,
+                    "next_expected_at": null,
+                    "age_s": 0
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-16T20:31:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-16T20:30:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 3600,
+                "next_expected_at": null,
+                "age_s": 62
+            },
+            "provenance": {
+                "default": "observed",
+                "fields": {
+                    "estimated": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "presence_history",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-09-17",
+                "cadence_class": "batch"
+            },
+            "page": {
+                "count": 3,
+                "limit": 500,
+                "next_cursor": null
+            },
+            "method": {
+                "name": "presence-estimate",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/presence-estimate"
+            }
+        }
+    }
+}

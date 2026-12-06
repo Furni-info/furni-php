@@ -1,0 +1,4 @@
+{ "data": [ { "date": "2026-09-19", "version": "v1-draft.4", "kind": "added", "path": "errors/not-acceptable", "summary": "406 not-acceptable for Accept headers that exclude application/json; negotiation precedes auth and charging.", "sunset_at": null },
+            { "date": "2026-09-17", "version": "v1-draft.3", "kind": "changed", "path": "/hotels/{hotel}/presence", "summary": "Renamed from /online; history added.", "sunset_at": null } ],
+  "meta": { "generated_at": "2026-09-19T10:00:00Z", "freshness": { "as_of": "2026-09-17T00:00:00Z", "as_of_kind": "observed", "cadence_class": "batch", "cadence_s": null, "next_expected_at": null, "age_s": 36000 },
+            "provenance": { "default": "fact" }, "availability": { "state": "available" }, "page": { "count": 2, "limit": 50, "next_cursor": null, "total": 2 } } }

@@ -1,0 +1,66 @@
+{
+    "name": "furni/reference-fansite-v2",
+    "description": "Furni Club V2: the Furni.info SDK reference fansite as ordinary PHP pages",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "furni/furni-php": "@dev"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.4"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../..",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "autoload": {
+        "files": [
+            "lib/functions.php",
+            "lib/html.php",
+            "lib/market.php",
+            "lib/social.php",
+            "lib/hotel.php",
+            "lib/events.php",
+            "lib/shop.php",
+            "lib/stats.php",
+            "lib/marketlog.php",
+            "lib/render.php",
+            "lib/studio.php",
+            "lib/insights.php"
+        ],
+        "psr-4": {
+            "FurniClubV2\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FurniClubV2\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        },
+        "allow-plugins": false
+    },
+    "scripts": {
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php bin/serve.php"
+        ],
+        "test": [
+            "phpunit",
+            "node --test tests/js/autocomplete.test.cjs tests/js/market-live.test.cjs tests/js/market-log.test.cjs tests/js/presence-chart.test.cjs tests/js/embed.test.cjs"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,117 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var FurniClub\Catalogue\CatalogueFilters $filters
+ * @var Furni\Results\Page<Furni\Results\Furni\FurniEntry> $page
+ * @var FurniClub\Section<Furni\Results\ResultList<Furni\Data\Furni\Category>> $categories
+ * @var FurniClub\Section<Furni\Results\ResultList<Furni\Results\Furni\FurniMatch>>|null $suggestions
+ */
+use FurniClub\Catalogue\CatalogueFilters;
+
+$query = $filters->toQuery();
+?>
+<header class="page-head">
+  <p class="eyebrow">Catalogue · <?= $h->hotelName() ?></p>
+  <h1>Find that furni</h1>
+  <p class="lede">Every item <?= $h->hotelName() ?> carries, with names in its language. Search by name, or narrow it down.</p>
+</header>
+
+<form class="filters" method="get" action="/furni" role="search">
+  <input type="hidden" name="hotel" value="<?= $h->e($h->hotel->value) ?>">
+  <div class="field field--grow">
+    <label for="f-q">Name or classname</label>
+    <input id="f-q" type="search" name="q" value="<?= $h->e($filters->q) ?>" maxlength="60" placeholder="e.g. throne, dragon, bazaar" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="f-category">Category</label>
+    <?php if ($categories->value !== null): ?>
+      <select id="f-category" name="category">
+        <option value="">Any category</option>
+        <?php foreach ($categories->value as $category): ?>
+          <option value="<?= $h->e($category->category) ?>"<?= $filters->category === $category->category ? ' selected' : '' ?>><?= $h->label($category->category) ?> (<?= $h->number($category->itemCount) ?>)</option>
+        <?php endforeach ?>
+      </select>
+    <?php else: ?>
+      <input id="f-category" name="category" value="<?= $h->e($filters->category) ?>" placeholder="e.g. chair" aria-describedby="f-category-note">
+      <small id="f-category-note">The category list couldn’t load, so type one.</small>
+    <?php endif ?>
+  </div>
+  <div class="field">
+    <label for="f-type">Placement</label>
+    <select id="f-type" name="type">
+      <option value="">Floor and wall</option>
+      <option value="floor"<?= $filters->type === 'floor' ? ' selected' : '' ?>>Floor</option>
+      <option value="wall"<?= $filters->type === 'wall' ? ' selected' : '' ?>>Wall</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-kind">Kind</label>
+    <select id="f-kind" name="kind">
+      <option value="">Everything</option>
+      <?php foreach (CatalogueFilters::KINDS as $value => $label): ?>
+        <option value="<?= $h->e($value) ?>"<?= $filters->kind === $value ? ' selected' : '' ?>><?= $h->e($label) ?></option>
+      <?php endforeach ?>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-sort">Order</label>
+    <select id="f-sort" name="sort">
+      <?php foreach (CatalogueFilters::SORTS as $value => $label): ?>
+        <option value="<?= $h->e($value) ?>"<?= $filters->sort === $value ? ' selected' : '' ?>><?= $h->e($label) ?></option>
+      <?php endforeach ?>
+    </select>
+  </div>
+  <?php if ($filters->line !== null): ?>
+    <input type="hidden" name="line" value="<?= $h->e($filters->line) ?>">
+  <?php endif ?>
+  <div class="filters__actions">
+    <button class="button button--primary" type="submit">Show furni</button>
+    <?php if ($filters->isFiltered()): ?><a class="button button--ghost" href="<?= $h->e($h->link->to('/furni')) ?>">Clear</a><?php endif ?>
+  </div>
+</form>
+
+<div class="results-head">
+  <p>
+    <?php if ($page->total !== null): ?>
+      <b><?= $h->plural($page->total, 'furni', 'furni') ?></b> <?= $filters->isFiltered() ? 'match' : 'in this catalogue' ?>
+    <?php else: ?>
+      Showing <?= $h->plural(count($page), 'furni', 'furni') ?>
+    <?php endif ?>
+    <?php if ($filters->line !== null): ?> · from the <b><?= $h->e($filters->line) ?></b> line <a href="<?= $h->e($h->link->to('/furni', array_diff_key($query, ['line' => true]))) ?>">(remove)</a><?php endif ?>
+    <?php if ($filters->cursor !== null): ?> · a later page<?php endif ?>
+  </p>
+</div>
+
+<?php if ($page->isEmpty()): ?>
+  <div class="empty-state">
+    <?php if ($filters->isFiltered()): ?>
+      <h2>No furni match that on <?= $h->hotelName() ?></h2>
+      <p>This is the hotel’s own catalogue, so items it doesn’t carry aren’t listed. Try fewer filters<?= $filters->q !== null ? ', or another spelling' : '' ?>.</p>
+    <?php else: ?>
+      <h2>This catalogue has nothing to show right now</h2>
+      <p><?= $h->e($page->meta()->availability->reason ?? 'Furni.info returned an empty page.') ?></p>
+    <?php endif ?>
+    <?php if ($suggestions !== null): ?>
+      <?php if ($suggestions->failure !== null): ?>
+        <?= $view->render('partials/state', ['failure' => $suggestions->failure]) ?>
+      <?php elseif ($suggestions->value !== null && ! $suggestions->value->isEmpty()): ?>
+        <h3>Closest names, on any hotel</h3>
+        <p class="fine">A ranked, fuzzy search across every hotel’s names. Some may not be in <?= $h->hotelName() ?>’s catalogue.</p>
+        <ul class="grid grid--cards">
+          <?php foreach ($suggestions->value as $match): ?>
+            <?= $view->render('partials/furni-card', ['furni' => $match, 'note' => 'matched “'.$match->matchedName.'”']) ?>
+          <?php endforeach ?>
+        </ul>
+      <?php endif ?>
+    <?php endif ?>
+  </div>
+<?php else: ?>
+  <ul class="grid grid--cards">
+    <?php foreach ($page as $furni): ?>
+      <?= $view->render('partials/furni-card', ['furni' => $furni]) ?>
+    <?php endforeach ?>
+  </ul>
+<?php endif ?>
+
+<?= $view->render('partials/pager', ['page' => $page, 'path' => '/furni', 'query' => $query, 'first' => $filters->cursor === null]) ?>

@@ -1,0 +1,141 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+  "ETag": "W/\"c-a1b2c3d4e5f60718293a4b5c6d7e8f90\""
+ },
+ "body": {
+  "data": [
+   {
+    "type": "hr",
+    "set_id": 3322,
+    "gender": "U",
+    "palette_id": 2,
+    "selectable": true,
+    "preselectable": false,
+    "sellable": true,
+    "club": false,
+    "colorable": true,
+    "color_slots": 1,
+    "hidden_layers": [
+     "ha"
+    ],
+    "parts": [
+     {
+      "part": "hr",
+      "id": 3322,
+      "color_index": 1
+     }
+    ],
+    "catalogue": [
+     {
+      "kind": "clothing",
+      "id": "clothing_gatsby"
+     }
+    ]
+   },
+   {
+    "type": "hd",
+    "set_id": 180,
+    "gender": "M",
+    "palette_id": 1,
+    "selectable": true,
+    "preselectable": true,
+    "sellable": false,
+    "club": false,
+    "colorable": true,
+    "color_slots": 1,
+    "hidden_layers": [],
+    "parts": [
+     {
+      "part": "bd",
+      "id": 1,
+      "color_index": 1
+     },
+     {
+      "part": "hd",
+      "id": 180,
+      "color_index": 1
+     },
+     {
+      "part": "hd",
+      "id": 181,
+      "color_index": 0
+     }
+    ],
+    "catalogue": []
+   },
+   {
+    "type": "ch",
+    "set_id": 3030,
+    "gender": "F",
+    "palette_id": 2,
+    "selectable": true,
+    "preselectable": false,
+    "sellable": true,
+    "club": true,
+    "colorable": true,
+    "color_slots": 2,
+    "hidden_layers": [
+     "ls",
+     "rs"
+    ],
+    "parts": [
+     {
+      "part": "ch",
+      "id": 3030,
+      "color_index": 1
+     },
+     {
+      "part": "ch",
+      "id": 3031,
+      "color_index": 2
+     }
+    ],
+    "catalogue": [
+     {
+      "kind": "clothing",
+      "id": "clothing_springshirt"
+     },
+     {
+      "kind": "clothing",
+      "id": "clothing_springshirt2"
+     }
+    ]
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-11-30T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-11-30T04:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-12-01T04:00:00Z",
+    "age_s": 21606
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "coverage": {
+    "dataset": "figuredata",
+    "hotels": [
+     "com"
+    ],
+    "since": "2026-11-30",
+    "cadence_class": "batch",
+    "note": "One global figure data, fetched from habbo.com and used for every hotel."
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 3,
+    "limit": 500,
+    "next_cursor": "eyJrIjoxfQ",
+    "total": 5120
+   }
+  }
+ }
+}

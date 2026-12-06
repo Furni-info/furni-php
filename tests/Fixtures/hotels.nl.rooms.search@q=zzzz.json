@@ -1,0 +1,40 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-903baa4b85f1c9e4faf3e883ecb73ea7\""
+    },
+    "body": {
+        "data": [],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:05:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:20:00Z",
+                "age_s": 602
+            },
+            "availability": {
+                "state": "known_empty",
+                "reason": "no-match"
+            },
+            "provenance": {
+                "default": "fact"
+            },
+            "method": {
+                "name": "room-search",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/room-search"
+            },
+            "page": {
+                "count": 0,
+                "limit": 10,
+                "next_cursor": null
+            }
+        }
+    }
+}

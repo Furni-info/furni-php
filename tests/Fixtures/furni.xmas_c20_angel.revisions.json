@@ -1,0 +1,125 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-5e85216139e575bdaf0f467e3aba5ad4\""
+ },
+ "body": {
+  "data": {
+   "classname": "xmas_c20_angel",
+   "revision_count": 2,
+   "redraw_count": 0,
+   "revisions": [
+    {
+     "revision": 70000,
+     "timing": {
+      "detected_at": "2021-02-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2021-01-31T00:00:00Z",
+      "latest": "2021-02-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Christmas Angel",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "265f10e1bf87701b7aa597c197b6a25b0984777f3443a289d7a92aedd31fddcf",
+      "icon_sha256": "c5db19a19538a0f3f48e14fa981a3a76cd1bcc1b8668a029a9e7bef05d26f278",
+      "archived": true
+     },
+     "transition": {
+      "kind": "recropped",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 70001
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 70001,
+     "timing": {
+      "detected_at": "2021-02-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2021-01-31T00:00:00Z",
+      "latest": "2021-02-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [],
+     "state": {
+      "name": "Christmas Angel",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6a116b47a793ad258fe787f115bfa9374b2160981ff6345dfef4cd3acbe3f8b5",
+      "icon_sha256": "85645b4a07c0fe0ecadfb130c2b90ca0ba27c5b6a290abc5188bf381a3f306d1",
+      "archived": true
+     },
+     "transition": null,
+     "is_baseline": true
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "revisions.timing": "observed",
+     "revisions.transition": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "coverage": {
+    "dataset": "revisions",
+    "hotels": [
+     "nl",
+     "com",
+     "de",
+     "es",
+     "fr",
+     "fi",
+     "it",
+     "br",
+     "tr"
+    ],
+    "since": "2012-12-01",
+    "cadence_class": "batch",
+    "note": "Revisions before the first archive capture we hold are unknown."
+   },
+   "page": {
+    "count": 2,
+    "limit": 200,
+    "next_cursor": null,
+    "total": 2
+   }
+  }
+ }
+}

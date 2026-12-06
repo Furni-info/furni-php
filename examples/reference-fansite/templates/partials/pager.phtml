@@ -1,0 +1,18 @@
+<?php
+/**
+ * Cursor pagination: "Next" continues the same query; "First page" starts it over. There is no
+ * "Previous": a cursor only points forward.
+ *
+ * @var FurniClub\Html $h
+ * @var Furni\Results\Page<mixed> $page
+ * @var string $path
+ * @var array<string, string> $query the current choices, without cursor
+ * @var bool $first whether this is the first page
+ */
+?>
+<?php if (! $first || $page->hasMore): ?>
+<nav class="pager" aria-label="Pages">
+  <?php if (! $first): ?><a class="button button--ghost" href="<?= $h->e($h->link->to($path, $query)) ?>">← First page</a><?php endif ?>
+  <?php if ($page->hasMore): ?><a class="button" rel="next" href="<?= $h->e($h->link->to($path, $query + ['cursor' => $page->nextCursor])) ?>">Next page →</a><?php endif ?>
+</nav>
+<?php endif ?>

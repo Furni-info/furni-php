@@ -1,0 +1,12 @@
+{ "data": { "classname": "throne", "name": "Troon", "name_hotel": "nl", "description": "Alleen voor belangrijke Habbo's", "type": "floor",
+    "category": "chair", "line": "rare", "revision": 61856,
+    "capabilities": { "tradeable": true, "rare": false, "ltd": false, "nft": false, "wall_item": false, "crackable": false, "dropped_from_crackable": false,
+                      "craftable": false, "crafting_table": false, "crafting_ingredient": false, "in_bundles": false, "has_revisions": true, "has_visual": true, "is_clothing": false },
+    "catalog": { "list_price": null, "acquisition": "rare", "release_year": 2001, "is_rare": false, "is_tradeable": true, "is_nft": false, "is_ltd": false },
+    "facts": { "dimensions": { "x": 1, "y": 1, "z": 1.0 }, "behaviours": { "sit": true, "lay": false, "stand": false, "stack": false }, "directions": [0, 2, 4, 6], "special_type": null, "logic_type": "furniture_basic" },
+    "observations": { "first_seen_at": "2026-01-30T00:00:00Z", "revision_count": 3, "latest_revision_at": "2019-04-02T00:00:00Z" },
+    "hotels": ["nl","com","de","es","fr","fi","it","br","tr"] },
+  "meta": { "generated_at": "2026-09-17T10:00:00Z", "hotel": "nl",
+            "freshness": { "as_of": "2026-09-17T08:12:00Z", "as_of_kind": "observed", "cadence_class": "batch", "cadence_s": 14400, "next_expected_at": "2026-09-17T12:12:00Z", "age_s": 700 },
+            "provenance": { "default": "fact", "groups": { "observations": "observed" }, "fields": { "capabilities": "derived", "catalog.acquisition": "derived", "catalog.release_year": "derived" } },
+            "availability": { "state": "available" } } }

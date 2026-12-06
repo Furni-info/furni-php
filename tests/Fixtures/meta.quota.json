@@ -1,0 +1,5 @@
+{ "data": { "app": { "id": 5, "name": "Example app" }, "key": { "id": "01KZ0000000000000000000000", "name": "default", "env": "live", "exposure": "secret" }, "tier": "partner",
+    "limits": { "burst_capacity": 120, "burst_refill_per_s": 8, "daily_requests": 250000, "upstream_daily": 500, "stored_rooms": 5 },
+    "burst": { "capacity": 120, "remaining": 118, "refill_per_s": 8, "full_in_s": 1 }, "usage_today": { "requests": 156, "cost": 203 }, "resets_at": "2026-09-18T00:00:00Z" },
+  "meta": { "generated_at": "2026-09-17T10:00:00Z", "freshness": { "as_of": "2026-09-17T10:00:00Z", "as_of_kind": "observed", "cadence_class": "realtime", "cadence_s": null, "next_expected_at": null, "age_s": 0 },
+            "provenance": { "default": "observed" }, "availability": { "state": "available" } } }

@@ -1,0 +1,92 @@
+# 3. Search, exact lookups and enrichment
+
+## Search: ranked and bounded
+
+```php
+$matches = $client->hotel(Hotel::COM)->furni()->search('angel')->list();
+
+foreach ($matches as $match) {
+    echo "{$match->name} ({$match->classname}), matched “{$match->matchedName}”\n";
+}
+$best = $client->hotel(Hotel::COM)->furni()->search('angel')->first();   // one result, or null
+```
+
+A search returns the best matches, ranked by the hotel's names. It is **bounded**: the server
+default is 15 results, at most 25 with `take(25)`. It has no pages. To browse everything, use the
+catalogue (guide 4) with `filter(nameContains: …)`.
+
+## Exact lookups: get, find, many
+
+```php
+$item = $client->furni()->get('throne');       // throws NotFoundException if there is no such furni
+$item = $client->furni()->find('throne');      // null if there is no such furni
+
+$items = $client->hotel(Hotel::NL)->furni()->findMany(['throne', 'hc_chr', 'no_such_furni']);
+echo $items->get('hc_chr')?->name;             // null for a missing one
+```
+
+Use `get()` when the item must exist (a broken link is then an error). Use `find()` when absence is
+a normal answer (a URL typed by a visitor). `getMany()` and `findMany()` look several items up in
+one call: duplicates are requested once, and the lookups run concurrently.
+
+## Enrichment: declare the data you need
+
+The catalogue, search and lookups return an item's own data. Related data (its names on every
+hotel, its revision history, recipes, bundles, loot) comes from other endpoints. You ask for it
+with `with()`:
+
+```php
+use Furni\FurniData;
+
+$item = $client->hotel(Hotel::NL)->furni()
+    ->with(FurniData::Names, FurniData::Revisions, FurniData::Bundles)
+    ->get('throne');
+
+foreach ($item->names as $row) { /* every hotel's name */ }
+echo count($item->revisions).' revisions';
+echo $item->bundles->isEmpty() ? 'in no bundle' : "in {$item->bundles->bundleCount} bundles";
+```
+
+- **Nothing is fetched behind your back.** Reading `$item->revisions` without asking for it throws
+  `RelationNotLoadedException`, which says what to add to `with()`. It never makes a hidden request.
+- **Some relations cannot exist.** On an item that is not clothing, `FurniData::Clothing` is
+  `NotApplicable`: the SDK knows from the contract, and makes no request for it.
+- **Each relation is its own response**, with its own `meta()` (freshness, availability) and
+  `response()`.
+- **The state is inspectable without exceptions**:
+
+  ```php
+  $relation = $item->relation(FurniData::Revisions);
+  $relation->state;          // RelationState::Loaded | NotRequested | NotApplicable | Unavailable
+  $relation->isLoaded();     // the same as state === Loaded
+  $relation->valueOrNull();  // you choose to treat "not there" as null
+  $relation->reason();       // NotApplicable or Unavailable: why, in words
+  $relation->availability(); // Unavailable: what the server stated (not_collected, its reason…), if it stated anything
+  ```
+
+  "Empty" is not a state: a loaded relation with nothing in it is `Loaded`, and its value says so
+  (`$item->bundles->isEmpty()`). `Unavailable` means the data is not there to show, never that
+  there is none.
+
+## What enrichment costs
+
+`with()` on a list asks for the relation **for every entry**. Fifteen search results with
+`FurniData::Revisions` is 1 search plus up to 15 revision requests. The SDK:
+- asks for each distinct item only once;
+- serves fresh cache hits without a request;
+- runs the relation requests concurrently;
+- enforces a **fan-out limit** (100 relation requests per call by default). A plan whose known
+  fan-out exceeds it throws `FanOutLimitException` before anything is sent. Continuation pages
+  discovered later are checked as they appear.
+
+Enrich what the page shows, not everything it might show. `plan()` and `estimatedCost()` (guide 9)
+tell you what a query can cost before you run it.
+
+Other families have their own relations: `ClothingData`, `BundleData`, `RecipeData`,
+`CrackableData` and `HotelData`. Every `HotelData` case (`Presence`, `Population`, `Activity`,
+`Market`) is served by the server in the same request (`?include=presence,market`…), so any
+combination costs one request, not nine. When a group is collected on some hotels only, the others
+carry it as `null` and the relation is `Unavailable`, with the group's reason
+(`meta()->availability->group('market')`, `complete` false).
+
+Next: [Pagination and streaming](04-pagination-and-streaming.md).

@@ -1,0 +1,51 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Data\Recipes\CraftingTable $table
+ * @var FurniClub\Section<Furni\Results\Page<Furni\Data\Recipes\RecipeTable>> $others
+ */
+$name = $table->table->name ?? $table->table->id;
+?>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="<?= $h->e($h->link->to('/crafting')) ?>">Crafting</a></nav>
+
+<header class="page-head page-head--split">
+  <div>
+    <p class="eyebrow">Crafting table</p>
+    <h1><?= $h->e($name) ?></h1>
+    <p class="lede">
+      <?php if ($table->recipesNotRead()): ?>Furni.info hasn’t read this table’s recipes yet.
+      <?php else: ?>It knows <?= $h->plural($table->recipeCount, 'recipe', 'recipes') ?>.<?php endif ?>
+      <a href="<?= $h->e($h->link->furni($table->table->id)) ?>">See the table as furni →</a>
+    </p>
+  </div>
+  <div class="stage stage--small"><?= $h->art($h->images->furni($table->table->id, 2), $name, 'hero') ?></div>
+</header>
+
+<section class="block" aria-labelledby="makes">
+  <h2 class="section-title" id="makes"><span>Recipes</span> What it makes</h2>
+  <?php if ($table->recipesNotRead()): ?>
+    <div class="state state--no-data" role="status"><strong>Not read yet</strong><span>This doesn’t mean the table crafts nothing, only that its recipes haven’t been collected. Check back later.</span></div>
+  <?php elseif ($table->isEmpty()): ?>
+    <p class="empty">This table has no recipes.</p>
+  <?php else: ?>
+    <div class="recipes">
+      <?php foreach ($table->recipes as $r): ?>
+        <?= $view->render('partials/recipe', ['output' => $r->output, 'quantity' => $r->outputQuantity, 'table' => $r->table, 'ingredients' => $r->ingredients, 'valuation' => $r->valuation, 'showTable' => false]) ?>
+      <?php endforeach ?>
+    </div>
+  <?php endif ?>
+</section>
+
+<aside class="block" aria-labelledby="other-tables">
+  <h2 class="section-title" id="other-tables"><span>More</span> Other tables</h2>
+  <?php if ($others->failure !== null): ?>
+    <?= $view->render('partials/state', ['failure' => $others->failure]) ?>
+  <?php elseif ($others->value !== null): ?>
+    <ul class="list list--inline">
+      <?php foreach ($others->value as $other): if ($other->table->id === $table->table->id) { continue; } ?>
+        <li><a href="<?= $h->e($h->link->table($other->table->id)) ?>"><?= $h->e($other->table->name ?? $other->table->id) ?></a> <span class="muted"><?= $other->recipeCount === 0 ? 'not read yet' : $h->plural($other->recipeCount, 'recipe', 'recipes') ?></span></li>
+      <?php endforeach ?>
+    </ul>
+  <?php endif ?>
+</aside>

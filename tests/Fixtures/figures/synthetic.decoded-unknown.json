@@ -1,0 +1,97 @@
+{
+ "status": 200,
+ "headers": {
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-4f1d2e0b9a7c6d5e8f3a2b1c0d9e8f7a\"",
+  "X-RateLimit-Cost": "0"
+ },
+ "body": {
+  "data": {
+   "figure": "hr-3871-45-61.hd-180-1",
+   "gender": null,
+   "parts": [
+    {
+     "part": "hr",
+     "part_name": "Hair",
+     "set_id": 3871,
+     "colors": [
+      "F6D059",
+      "2D2D2D"
+     ],
+     "furni": {
+      "kind": "clothing",
+      "id": "clothing_harajukuhair",
+      "name": "Harajuku Hair"
+     },
+     "furni_candidates": [
+      {
+       "kind": "clothing",
+       "id": "clothing_harajukuhair",
+       "name": "Harajuku Hair"
+      }
+     ],
+     "capabilities": {
+      "tradeable": true,
+      "ltd": false,
+      "nft": false
+     },
+     "price": {
+      "hotel": "nl",
+      "state": "priced",
+      "current_price": 12,
+      "average_price": null,
+      "sold_count": null,
+      "open_offers": 3,
+      "freshness": {
+       "as_of": "2026-09-25T06:10:00Z",
+       "as_of_kind": "observed",
+       "cadence_class": "near_realtime",
+       "cadence_s": 21600,
+       "next_expected_at": null,
+       "age_s": 120,
+       "verified_at": null
+      }
+     }
+    },
+    {
+     "part": "hd",
+     "part_name": "Head",
+     "set_id": 180,
+     "colors": [
+      "FFCB98"
+     ],
+     "furni": null,
+     "furni_candidates": [],
+     "capabilities": null,
+     "price": null
+    }
+   ],
+   "unknown_parts": [
+    "zz-1-1",
+    "hr-999999-1"
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-01T00:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "static",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 1418406
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "gender": "derived",
+     "parts.capabilities": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl"
+  }
+ }
+}

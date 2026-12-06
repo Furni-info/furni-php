@@ -1,0 +1,77 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-c81ad76de15a472c12011c4281523bd1\""
+    },
+    "body": {
+        "data": [
+            {
+                "snapshot_date": "2026-09-07",
+                "rating": 405,
+                "timing": {
+                    "detected_at": "2026-09-07T03:00:00Z",
+                    "occurred_at": null,
+                    "basis": "snapshot",
+                    "earliest": null,
+                    "latest": "2026-09-07T03:00:00Z"
+                }
+            },
+            {
+                "snapshot_date": "2026-09-14",
+                "rating": 412,
+                "timing": {
+                    "detected_at": "2026-09-14T03:00:00Z",
+                    "occurred_at": null,
+                    "basis": "snapshot",
+                    "earliest": null,
+                    "latest": "2026-09-14T03:00:00Z"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-14T03:00:00Z",
+                "as_of_kind": "closed",
+                "cadence_class": "batch",
+                "cadence_s": 604800,
+                "next_expected_at": null,
+                "age_s": 284102
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "snapshot_date": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "room_ratings",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-10",
+                "cadence_class": "batch",
+                "note": "One sample per week; nothing between samples."
+            },
+            "page": {
+                "count": 2,
+                "limit": 104,
+                "next_cursor": null
+            }
+        }
+    }
+}

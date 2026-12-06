@@ -1,0 +1,49 @@
+{
+    "name": "furni/reference-fansite",
+    "description": "Furni Club: the Furni.info SDK's reference fansite, a small plain-PHP consumer of the SDK",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "furni/furni-php": "@dev"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.4"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../..",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "FurniClub\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FurniClub\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        },
+        "allow-plugins": false
+    },
+    "scripts": {
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php bin/serve.php"
+        ],
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

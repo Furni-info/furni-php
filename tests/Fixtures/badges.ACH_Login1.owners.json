@@ -1,0 +1,66 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-df6270fe8e4e7bb5e09450b4ed76f8c7\""
+    },
+    "body": {
+        "data": [
+            {
+                "user": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana",
+                    "figure": "hr-3871-35.hd-3091-1370",
+                    "motto": "building things",
+                    "gender": "M",
+                    "online": true
+                },
+                "first_seen_at": "2026-08-12T14:20:00Z",
+                "timing": {
+                    "detected_at": "2026-08-12T14:20:00Z",
+                    "occurred_at": null,
+                    "basis": "first_sighting",
+                    "earliest": null,
+                    "latest": "2026-08-12T14:20:00Z"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:00:00Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T09:30:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": 1800,
+                "next_expected_at": "2026-09-17T10:00:00Z",
+                "age_s": 400
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "first_seen_at": "observed",
+                    "timing": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "sampled",
+                "size": 1,
+                "of": 9,
+                "as_of": "2026-09-17T09:30:00Z",
+                "note": "A sample of the players whose badge sets we have collected. Ordering is by our first sighting, which mostly reflects when each player was first collected, not when the badge was earned."
+            },
+            "page": {
+                "count": 1,
+                "limit": 20,
+                "next_cursor": null
+            }
+        }
+    }
+}

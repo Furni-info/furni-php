@@ -1,0 +1,80 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"c-7da19c55aec803782a00a017378cb5c8\""
+ },
+ "body": {
+  "data": [
+   {
+    "classname": "clothing_harajukuhair",
+    "name": "Harajuku Haar",
+    "name_hotel": "nl",
+    "type": "clothing",
+    "category": "clothing",
+    "line": "harajuku",
+    "capabilities": {
+     "tradeable": true,
+     "rare": false,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": true
+    },
+    "release_year": 2019,
+    "parts": [
+     "hr"
+    ],
+    "gender": "U"
+   },
+   {
+    "classname": "hair_f_braids",
+    "name": "Vlechten",
+    "name_hotel": "nl",
+    "type": "clothing",
+    "category": "clothing",
+    "line": null,
+    "capabilities": {
+     "tradeable": true,
+     "rare": false,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": true
+    },
+    "release_year": 2019,
+    "parts": [
+     "hr"
+    ],
+    "gender": "F"
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-18T06:40:00Z",
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "capabilities": "derived",
+     "release_year": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "page": {
+    "count": 2,
+    "limit": 24,
+    "next_cursor": null,
+    "total": 2
+   }
+  }
+ }
+}

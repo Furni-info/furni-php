@@ -1,0 +1,40 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-e38af9d36a45912cda09ca83c4e7692b\""
+ },
+ "body": {
+  "data": [],
+  "meta": {
+"page": { "count": 0, "limit": 1, "next_cursor": null },
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "score": "derived",
+     "capabilities": "derived",
+     "release_year": "derived"
+    }
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "no-match"
+   },
+   "method": {
+    "name": "furni-search",
+    "version": "2026.11",
+    "url": "https://furni.info/docs/methods/furni-search"
+   }
+  }
+ }
+}

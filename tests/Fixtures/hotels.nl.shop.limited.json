@@ -1,0 +1,82 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-c873117c21e8196f29afba4b5a99ced0\""
+    },
+    "body": {
+        "data": [
+            {
+                "offer_id": 77301,
+                "pages": [
+                    {
+                        "page_id": 2019120,
+                        "name": "LTD"
+                    }
+                ],
+                "name": "Gouden Draak",
+                "price": {
+                    "credits": 25,
+                    "points": 25,
+                    "point_type": "diamonds"
+                },
+                "club_level": 0,
+                "is_limited": true,
+                "limited": {
+                    "total": 500,
+                    "remaining": 137
+                },
+                "can_gift": false,
+                "products": [
+                    {
+                        "furni": {
+                            "kind": "furni",
+                            "id": "ltd26_golddragon",
+                            "name": "Gouden Draak"
+                        },
+                        "amount": 1,
+                        "kind": "furni"
+                    }
+                ],
+                "sold_share": 0.726,
+                "first_seen_at": "2026-09-14T12:02:41Z"
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T06:03:10Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 21600,
+                "next_expected_at": "2026-09-17T12:03:10Z",
+                "age_s": 14913
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "sold_share": "derived",
+                    "first_seen_at": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "shop",
+                "hotels": [
+                    "nl"
+                ],
+                "since": "2026-05-01",
+                "cadence_class": "batch"
+            },
+            "page": {
+                "count": 1,
+                "limit": 100,
+                "next_cursor": null
+            }
+        }
+    }
+}

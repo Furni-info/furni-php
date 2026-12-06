@@ -1,0 +1,34 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Results\Page<Furni\Data\Recipes\RecipeTable> $page
+ * @var bool $first
+ */
+?>
+<header class="page-head">
+  <p class="eyebrow">Crafting</p>
+  <h1>The recipe notebook</h1>
+  <p class="lede">What goes into it? Every crafting table, what it makes, and the ingredients behind each recipe. Recipes are the same on every hotel.</p>
+  <p><a class="button button--ghost" href="<?= $h->e($h->link->to('/crafting/recipes')) ?>">Browse every recipe →</a></p>
+</header>
+
+<section class="block" aria-labelledby="tables">
+  <h2 class="section-title" id="tables"><span>Tables</span> Where the crafting happens</h2>
+  <?php if ($page->isEmpty()): ?>
+    <p class="empty">No crafting tables are known right now.</p>
+  <?php else: ?>
+    <ul class="grid grid--cards">
+      <?php foreach ($page as $table): $name = $table->table->name ?? $table->table->id; ?>
+        <li class="card">
+          <a class="card__link" href="<?= $h->e($h->link->table($table->table->id)) ?>">
+            <?= $h->art($h->images->furni($table->table->id), '', 'card', $name) ?>
+            <span class="card__name"><?= $h->e($name) ?></span>
+            <span class="card__meta"><?= $table->recipeCount === 0 ? 'Recipes not read yet' : $h->plural($table->recipeCount, 'recipe', 'recipes').' · '.$h->plural($table->outputCount, 'result', 'results') ?></span>
+          </a>
+        </li>
+      <?php endforeach ?>
+    </ul>
+  <?php endif ?>
+  <?= $view->render('partials/pager', ['page' => $page, 'path' => '/crafting', 'query' => [], 'first' => $first]) ?>
+</section>

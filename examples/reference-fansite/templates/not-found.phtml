@@ -1,0 +1,16 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var string $title
+ * @var string $message
+ */
+?>
+<section class="oops oops--missing">
+  <p class="eyebrow">Not found</p>
+  <h1><?= $h->e($title) ?></h1>
+  <p class="lede"><?= $h->e($message) ?></p>
+  <p class="oops__links">
+    <a class="button" href="<?= $h->e($h->link->to('/furni')) ?>">Search the catalogue</a>
+    <a class="button button--ghost" href="<?= $h->e($h->link->to('/')) ?>">Back to discoveries</a>
+  </p>
+</section>

@@ -1,0 +1,31 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+  "ETag": "W/\"c-7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d\""
+ },
+ "body": {
+  "data": null,
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "nl",
+   "freshness": {
+    "as_of": "2026-09-28T10:08:12Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 420,
+    "next_expected_at": "2026-09-28T10:15:12Z",
+    "age_s": 211
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "not_collected",
+    "reason": "grouped-entries-not-collected",
+    "detail": "Grouped offers for ordinary items are not collected yet."
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "3",
+  "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+  "ETag": "W/\"c-3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f\""
+ },
+ "body": {
+  "data": [
+   {
+    "kind": "listing",
+    "id": "771100223",
+    "offer_id": "771100223",
+    "furni": {
+     "kind": "furni",
+     "id": "wf_ltdproto_act_toggle_state",
+     "name": "Oude WIRED Reactie"
+    },
+    "hotel": "de",
+    "price": 52,
+    "serial": 12,
+    "serial_of": 720,
+    "time_left_s": null,
+    "first_seen_at": "2026-09-27T18:00:00Z",
+    "last_seen_at": "2026-09-28T09:20:00Z",
+    "gaps": 0
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "de",
+   "freshness": {
+    "as_of": "2026-09-28T09:20:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 420,
+    "next_expected_at": "2026-09-28T09:27:00Z",
+    "age_s": 3103
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "first_seen_at": "observed",
+     "last_seen_at": "observed",
+     "gaps": "observed"
+    }
+   },
+   "availability": {
+    "state": "stale",
+    "reason": "sweep-overdue",
+    "complete": false,
+    "detail": "unresolved-listings-omitted"
+   },
+   "page": {
+    "count": 1,
+    "limit": 200,
+    "next_cursor": null
+   }
+  }
+ }
+}

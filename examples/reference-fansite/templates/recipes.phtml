@@ -1,0 +1,39 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Results\Page<Furni\Results\Recipes\RecipeEntry> $page
+ * @var string|null $ingredient
+ * @var string|null $table
+ * @var string|null $output
+ * @var bool $first
+ */
+$query = array_filter(['ingredient' => $ingredient, 'table' => $table, 'output' => $output]);
+?>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="<?= $h->e($h->link->to('/crafting')) ?>">Crafting</a></nav>
+<header class="page-head">
+  <p class="eyebrow">Recipe notebook</p>
+  <?php if ($ingredient !== null): ?>
+    <h1>What you can make with it</h1>
+    <p class="lede">Every recipe that uses <a href="<?= $h->e($h->link->furni($ingredient)) ?>"><code><?= $h->e($ingredient) ?></code></a> as an ingredient. <a href="<?= $h->e($h->link->to('/crafting/recipes')) ?>">Show all recipes</a></p>
+  <?php elseif ($table !== null || $output !== null): ?>
+    <h1>Filtered recipes</h1>
+    <p class="lede"><a href="<?= $h->e($h->link->to('/crafting/recipes')) ?>">Show all recipes</a></p>
+  <?php else: ?>
+    <h1>Every recipe</h1>
+    <p class="lede">From ingredients to result, one table at a time.</p>
+  <?php endif ?>
+</header>
+
+<?php if ($page->isEmpty()): ?>
+  <div class="empty-state"><h2>No recipes here</h2><p><?= $ingredient !== null ? 'Nothing uses this furni as an ingredient.' : 'Furni.info returned no recipes for this list.' ?></p></div>
+<?php else: ?>
+  <?php if ($page->total !== null): ?><p class="results-head"><b><?= $h->plural($page->total, 'recipe', 'recipes') ?></b></p><?php endif ?>
+  <div class="recipes">
+    <?php foreach ($page as $entry): $s = $entry->summary; ?>
+      <?= $view->render('partials/recipe', ['output' => $s->output, 'quantity' => $s->outputQuantity, 'table' => $s->table, 'ingredients' => $s->ingredients, 'valuation' => $s->valuation]) ?>
+    <?php endforeach ?>
+  </div>
+<?php endif ?>
+
+<?= $view->render('partials/pager', ['page' => $page, 'path' => '/crafting/recipes', 'query' => $query, 'first' => $first]) ?>

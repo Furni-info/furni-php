@@ -1,0 +1,12 @@
+<?php
+/**
+ * A section that couldn't load, said honestly (not an empty box).
+ *
+ * @var FurniClub\Html $h
+ * @var FurniClub\Failure $failure
+ */
+?>
+<div class="state state--<?= $h->e($failure->kind) ?>" role="status">
+  <strong><?= $h->e($failure->title) ?></strong>
+  <span><?= $h->e($failure->message) ?></span>
+</div>

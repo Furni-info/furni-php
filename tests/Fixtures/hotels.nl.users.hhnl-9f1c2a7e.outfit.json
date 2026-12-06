@@ -1,0 +1,149 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+        "ETag": "W/\"c-3439043fe79f7ca16a8d72f9cb32814b\""
+    },
+    "body": {
+        "data": {
+            "habbo_id": "hhnl-9f1c2a7e",
+            "figure": "hr-3871-35.hd-3091-1370.ch-3942-92-1410",
+            "gender": "M",
+            "parts": [
+                {
+                    "part": "hr",
+                    "part_name": "Hair",
+                    "set_id": 3871,
+                    "colors": [
+                        "F6D059"
+                    ],
+                    "furni": {
+                        "kind": "clothing",
+                        "id": "clothing_nt_shortfluffy",
+                        "name": "Slordige Haarkuif"
+                    },
+                    "furni_candidates": [
+                        {
+                            "kind": "clothing",
+                            "id": "clothing_nt_shortfluffy",
+                            "name": "Slordige Haarkuif"
+                        }
+                    ],
+                    "capabilities": {
+                        "tradeable": false,
+                        "ltd": false,
+                        "nft": false
+                    },
+                    "price": null
+                },
+                {
+                    "part": "hd",
+                    "part_name": "Face",
+                    "set_id": 3091,
+                    "colors": [
+                        "FFCB98"
+                    ],
+                    "furni": null,
+                    "furni_candidates": [],
+                    "capabilities": null,
+                    "price": null
+                },
+                {
+                    "part": "ch",
+                    "part_name": "Shirt",
+                    "set_id": 3942,
+                    "colors": [
+                        "1E1E1E",
+                        "C0392B"
+                    ],
+                    "furni": {
+                        "kind": "clothing",
+                        "id": "clothing_r19_leatherjacket",
+                        "name": "Leren Jack"
+                    },
+                    "furni_candidates": [
+                        {
+                            "kind": "clothing",
+                            "id": "clothing_r19_leatherjacket",
+                            "name": "Leren Jack"
+                        }
+                    ],
+                    "capabilities": {
+                        "tradeable": true,
+                        "ltd": false,
+                        "nft": false
+                    },
+                    "price": {
+                        "hotel": "nl",
+                        "state": "priced",
+                        "current_price": 380,
+                        "average_price": 372,
+                        "sold_count": null,
+                        "open_offers": 12,
+                        "freshness": {
+                            "as_of": "2026-09-17T10:11:00Z",
+                            "as_of_kind": "observed",
+                            "cadence_class": "near_realtime",
+                            "cadence_s": 300,
+                            "next_expected_at": null,
+                            "age_s": 242,
+                            "verified_at": null
+                        }
+                    }
+                }
+            ],
+            "valuation": {
+                "hotel": "nl",
+                "total": 380,
+                "priced_parts": 1,
+                "unpriced_parts": 2,
+                "as_of": "2026-09-17T10:11:00Z"
+            },
+            "timing": {
+                "detected_at": "2026-09-10T18:02:44Z",
+                "occurred_at": null,
+                "basis": "confirmed",
+                "earliest": "2026-09-10T12:30:11Z",
+                "latest": "2026-09-10T18:02:44Z"
+            }
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:11:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "near_realtime",
+                "cadence_s": 300,
+                "next_expected_at": null,
+                "age_s": 242,
+                "groups": {
+                    "figure": {
+                        "as_of": "2026-09-17T10:13:40Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "warm",
+                        "cadence_s": null
+                    }
+                }
+            },
+            "provenance": {
+                "default": "fact",
+                "groups": {
+                    "valuation": "derived"
+                },
+                "fields": {
+                    "parts[].capabilities": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "method": {
+                "name": "outfit-valuation",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/outfit-valuation"
+            }
+        }
+    }
+}

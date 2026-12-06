@@ -1,0 +1,64 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-3bfb4a66a1923375765408ed7fc0b1f9\""
+    },
+    "body": {
+        "data": {
+            "board": "most-worn-clothing",
+            "hotel": "nl",
+            "entries": [
+                {
+                    "rank": 1,
+                    "subject": {
+                        "kind": "clothing",
+                        "id": "clothing_nt_shortfluffy",
+                        "name": "Slordige Haarkuif"
+                    },
+                    "value": 22530,
+                    "value_label": "wearers",
+                    "as_of": "2026-09-17T09:45:00Z"
+                }
+            ]
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:00:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "batch",
+                "cadence_s": 3600,
+                "next_expected_at": "2026-09-17T11:00:00Z",
+                "age_s": 703
+            },
+            "provenance": {
+                "default": "derived",
+                "fields": {
+                    "entries.subject": "fact",
+                    "entries.value": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "tracked_users",
+                "size": 2031400,
+                "as_of": "2026-09-17T09:45:00Z"
+            },
+            "method": {
+                "name": "leaderboard:most-worn-clothing",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/leaderboards"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

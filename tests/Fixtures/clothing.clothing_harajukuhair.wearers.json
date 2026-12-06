@@ -1,0 +1,62 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-c991ab35f6cf5f1109b85f03c5b82d8e\""
+    },
+    "body": {
+        "data": [
+            {
+                "user": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana",
+                    "figure": "hr-3871-45.hd-3091-1370",
+                    "motto": "building things",
+                    "gender": "M",
+                    "online": false
+                },
+                "colors": [
+                    "F6D059"
+                ],
+                "observed_at": "2026-09-16T21:04:00Z"
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:00:00Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T09:58:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:13:00Z",
+                "age_s": 120
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "observed_at": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "sampled",
+                "size": 1,
+                "of": 6902,
+                "share": 0.0001,
+                "as_of": "2026-09-17T09:58:00Z",
+                "note": "A bounded sample of public profiles; the underlying scope is tracked_users."
+            },
+            "page": {
+                "count": 1,
+                "limit": 20,
+                "next_cursor": null
+            }
+        }
+    }
+}

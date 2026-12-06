@@ -1,0 +1,105 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-e16763b855b2424c6969bf221fa4bc43\""
+ },
+ "body": {
+  "data": {
+   "classname": "throne",
+   "name": "Troon",
+   "name_hotel": "nl",
+   "description": "Alleen voor belangrijke Habbo's",
+   "type": "floor",
+   "category": "chair",
+   "line": "rare",
+   "revision": 61856,
+   "capabilities": {
+    "tradeable": true,
+    "rare": false,
+    "ltd": false,
+    "nft": false,
+    "wall_item": false,
+    "crackable": false,
+    "dropped_from_crackable": false,
+    "craftable": false,
+    "crafting_table": false,
+    "crafting_ingredient": false,
+    "in_bundles": false,
+    "has_revisions": true,
+    "has_visual": true,
+    "is_clothing": false
+   },
+   "catalog": {
+    "list_price": null,
+    "acquisition": "rare",
+    "release_year": 2001,
+    "is_rare": false,
+    "is_tradeable": true,
+    "is_nft": false,
+    "is_ltd": false
+   },
+   "facts": {
+    "dimensions": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "behaviours": {
+     "sit": true,
+     "lay": false,
+     "stand": false,
+     "stack": false
+    },
+    "directions": [
+     2,
+     4
+    ],
+    "special_type": null,
+    "logic_type": "furniture_basic"
+   },
+   "observations": {
+    "first_seen_at": "2026-01-30T00:00:00Z",
+    "revision_count": 3,
+    "latest_revision_at": "2019-04-02T00:00:00Z"
+   },
+   "hotels": [
+    "nl",
+    "com",
+    "de",
+    "es",
+    "fr",
+    "fi",
+    "it",
+    "br",
+    "tr"
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "capabilities": "derived",
+     "catalog.acquisition": "derived",
+     "catalog.release_year": "derived"
+    },
+    "groups": {
+     "observations": "observed"
+    }
+   },
+   "availability": {
+    "state": "available"
+   }
+  }
+ }
+}

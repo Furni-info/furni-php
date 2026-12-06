@@ -1,0 +1,21 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var Furni\Results\Bundles\BundleEntry $bundle
+ */
+$s = $bundle->summary;
+?>
+<li class="bcard">
+  <a class="bcard__link" href="<?= $h->e($h->link->bundle($s->code)) ?>">
+    <span class="bcard__box" aria-hidden="true"><span><?= $h->e($s->furniCount) ?></span></span>
+    <span class="bcard__body">
+      <span class="bcard__name"><?= $h->e($s->name) ?></span>
+      <span class="bcard__meta"><?= $h->plural($s->furniCount, 'different furni', 'different furni') ?><?= $s->exclusiveCount > 0 ? ' · '.$h->number($s->exclusiveCount).' bundle-only' : '' ?></span>
+      <span class="bcard__meta">
+        <?= $s->price === null ? 'Never priced' : $h->number($s->price->credits).' credits'.($s->price->diamonds > 0 ? ' + '.$h->number($s->price->diamonds).' diamonds' : '') ?>
+        <?= $s->latestReleaseSeenAt !== null ? ' · last seen '.$h->date($s->latestReleaseSeenAt) : '' ?>
+      </span>
+      <?php if ($s->inShop): ?><span class="badges"><span class="badge badge--shop" title="Present in the last observed NL catalogue">In the shop (last seen)</span></span><?php endif ?>
+    </span>
+  </a>
+</li>

@@ -1,0 +1,124 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"c-54ae74e82ed33288aab8b549c24c70d9\""
+ },
+ "body": {
+  "data": {
+   "code": "rotating_roomdeal10",
+   "name": "Braziliaanse Carnaval Kamer",
+   "description": null,
+   "furni_count": 3,
+   "price": {
+    "credits": 320,
+    "diamonds": 20
+   },
+   "exclusive_count": 1,
+   "first_release_seen_at": "2014-02-24T00:00:00Z",
+   "latest_release_seen_at": "2024-12-10T11:49:00Z",
+   "in_shop": false,
+   "items": [
+    {
+     "furni": {
+      "kind": "furni",
+      "id": "roombg_stars",
+      "name": "Sterrennacht"
+     },
+     "quantity": 1,
+     "is_exclusive": false,
+     "price": 40
+    },
+    {
+     "furni": {
+      "kind": "furni",
+      "id": "carnival_c14_drum",
+      "name": "Carnavalstrom"
+     },
+     "quantity": 2,
+     "is_exclusive": true,
+     "price": null
+    },
+    {
+     "furni": {
+      "kind": "furni",
+      "id": "carnival_c14_confetti",
+      "name": "Confetti"
+     },
+     "quantity": 4,
+     "is_exclusive": false,
+     "price": 5
+    }
+   ],
+   "releases": [
+    {
+     "timing": {
+      "detected_at": "2014-02-24T00:00:00Z",
+      "occurred_at": null,
+      "basis": "capture",
+      "earliest": null,
+      "latest": "2014-02-24T00:00:00Z"
+     },
+     "badge": {
+      "kind": "badge",
+      "id": "BRC01",
+      "name": "Carnaval"
+     }
+    },
+    {
+     "timing": {
+      "detected_at": "2024-12-10T11:49:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2024-12-10T07:49:00Z",
+      "latest": "2024-12-10T11:49:00Z"
+     },
+     "badge": null
+    }
+   ],
+   "valuation": {
+    "hotel": "nl",
+    "total_value": 60,
+    "complete": false,
+    "priced_items": 2
+   }
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-18T06:40:00Z",
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "releases.timing": "observed",
+     "in_shop": "observed",
+     "first_release_seen_at": "observed",
+     "latest_release_seen_at": "observed"
+    },
+    "groups": {
+     "valuation": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "bundles",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Bundle contents are observed in the NL catalogue and are the same on every hotel; prices and shop presence are NL's."
+   }
+  }
+ }
+}

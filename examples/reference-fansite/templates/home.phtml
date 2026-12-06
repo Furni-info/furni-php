@@ -1,0 +1,101 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var FurniClub\Section<Furni\Results\Bundles\Bundle|null> $featured
+ * @var FurniClub\Section<Furni\Results\ResultList<Furni\Results\Furni\FurniEntry>> $upcoming
+ * @var FurniClub\Section<Furni\Results\Page<Furni\Results\Bundles\BundleEntry>> $newest
+ * @var string|null $room
+ */
+$bundle = $featured->value;
+?>
+<section class="intro">
+  <div>
+    <p class="eyebrow">A little curiosity goes a long way</p>
+    <h1>There’s more to every furni.</h1>
+    <p class="lede">Find a favourite, see what it’s made of, and plan your next room. Everything here is about <?= $h->hotelName() ?>.</p>
+  </div>
+  <p class="intro__edition">The collector’s corner</p>
+</section>
+
+<section class="feature" aria-labelledby="feature-title">
+  <?php if ($featured->failure !== null): ?>
+    <div class="feature__copy feature__copy--solo">
+      <p class="tag">In the spotlight · Room bundles</p>
+      <h2 id="feature-title">Today’s featured bundle is resting</h2>
+      <?= $view->render('partials/state', ['failure' => $featured->failure]) ?>
+    </div>
+  <?php elseif ($bundle === null): ?>
+    <div class="feature__copy feature__copy--solo">
+      <p class="tag">In the spotlight · Room bundles</p>
+      <h2 id="feature-title">No featured bundle today</h2>
+      <p>The bundle we meant to feature isn’t known to Furni.info. <a href="<?= $h->e($h->link->to('/bundles')) ?>">Browse every bundle instead →</a></p>
+    </div>
+  <?php else: $d = $bundle->detail; $copies = array_sum(array_map(static fn($i): int => $i->quantity, $d->items)); ?>
+    <div class="feature__art">
+      <?php if ($room !== null): ?>
+        <?= $h->art($room, 'An illustrated room arranged from the furni in '.$d->name, 'room') ?>
+      <?php else: ?>
+        <ul class="collage" aria-label="Some of the furni in <?= $h->e($d->name) ?>">
+          <?php foreach (array_slice($d->items, 0, 9) as $item): ?>
+            <li><?= $h->art($h->images->furni($item->furni->id), $item->furni->name ?? $item->furni->id, 'collage') ?></li>
+          <?php endforeach ?>
+        </ul>
+      <?php endif ?>
+    </div>
+    <div class="feature__copy">
+      <p class="tag">In the spotlight · Room bundle</p>
+      <h2 id="feature-title"><?= $h->e($d->name) ?></h2>
+      <p><?= $h->e($d->description ?? 'A room’s worth of furni in one box. Take a closer look at what makes it work.') ?></p>
+      <ul class="facts-inline">
+        <li><b><?= $h->number($d->furniCount) ?></b> different furni</li>
+        <li><b><?= $h->number($copies) ?></b> pieces in all</li>
+        <?php if ($d->price !== null): ?><li><b><?= $h->number($d->price->credits) ?></b> credits<?= $d->price->diamonds > 0 ? ' + <b>'.$h->number($d->price->diamonds).'</b> diamonds' : '' ?></li><?php endif ?>
+      </ul>
+      <p class="fine"><?= $d->inShop ? 'Seen in the last observed NL catalogue.' : 'Not in the last observed NL catalogue.' ?> That’s what Furni.info saw, not a promise it’s on sale right now.</p>
+      <a class="button button--primary" href="<?= $h->e($h->link->bundle($d->code)) ?>">Explore the bundle →</a>
+      <?php if ($room !== null): ?><p class="caption">Illustration: a room we arranged from this bundle’s furni, drawn by Furni.info’s experimental renderer.</p><?php endif ?>
+    </div>
+  <?php endif ?>
+</section>
+
+<section class="block" aria-labelledby="explore">
+  <h2 class="section-title" id="explore"><span>01 / Explore</span> Follow your curiosity</h2>
+  <ul class="paths">
+    <li><a class="path path--cyan" href="<?= $h->e($h->link->to('/furni')) ?>"><span class="path__icon" aria-hidden="true">⌂</span><strong>Find that furni</strong><span>From familiar classics to your next room’s finishing touch.</span><span class="go">Browse the catalogue →</span></a></li>
+    <li><a class="path path--green" href="<?= $h->e($h->link->to('/crafting')) ?>"><span class="path__icon" aria-hidden="true">⚒</span><strong>Make something</strong><span>See the ingredients and the table behind every recipe.</span><span class="go">Open the recipe notebook →</span></a></li>
+    <li><a class="path path--violet" href="<?= $h->e($h->link->to('/bundles')) ?>"><span class="path__icon" aria-hidden="true">▣</span><strong>Rooms in a box</strong><span>Room bundles, piece by piece: what’s inside, and how many.</span><span class="go">Unpack the bundles →</span></a></li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="spotted">
+  <h2 class="section-title" id="spotted"><span>02 / Spotted</span> Not in the shop yet</h2>
+  <p class="section-lede">Furni.info found these in the catalogue, but has never seen them priced or in the shop. Keep an eye out.</p>
+  <?php if ($upcoming->failure !== null): ?>
+    <?= $view->render('partials/state', ['failure' => $upcoming->failure]) ?>
+  <?php elseif ($upcoming->value === null || $upcoming->value->isEmpty()): ?>
+    <p class="empty">Nothing unreleased has been spotted on <?= $h->hotelName() ?> right now.</p>
+  <?php else: ?>
+    <ul class="grid grid--cards">
+      <?php foreach ($upcoming->value as $furni): ?>
+        <?= $view->render('partials/furni-card', ['furni' => $furni, 'note' => $furni->discoveredAt === null ? null : 'Spotted '.$furni->discoveredAt->format('j M Y')]) ?>
+      <?php endforeach ?>
+    </ul>
+  <?php endif ?>
+</section>
+
+<section class="block" aria-labelledby="fresh">
+  <h2 class="section-title" id="fresh"><span>03 / Fresh</span> Newest room bundles</h2>
+  <?php if ($newest->failure !== null): ?>
+    <?= $view->render('partials/state', ['failure' => $newest->failure]) ?>
+  <?php elseif ($newest->value === null || $newest->value->isEmpty()): ?>
+    <p class="empty">No bundles to show right now.</p>
+  <?php else: ?>
+    <ul class="grid grid--bundles">
+      <?php foreach ($newest->value as $entry): if ($bundle !== null && $entry->code === $bundle->code) { continue; } ?>
+        <?= $view->render('partials/bundle-card', ['bundle' => $entry]) ?>
+      <?php endforeach ?>
+    </ul>
+    <p class="more"><a href="<?= $h->e($h->link->to('/bundles')) ?>">All room bundles →</a></p>
+  <?php endif ?>
+</section>

@@ -1,0 +1,7261 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-b699acaebf09ae7cac4421449d409fef\""
+ },
+ "body": {
+  "data": {
+   "classname": "hc_chr",
+   "revision_count": 450,
+   "redraw_count": 0,
+   "revisions": [
+    {
+     "revision": 90000,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ac911e4a8f2b48c071ce0fbb434c039c48e60e8d96dff768f69daa740af0c3bb",
+      "icon_sha256": "4abbecc3f098e6e148c915680435c46cfa933301d6dbc08e15893cc8994d0f3a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89999
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89999,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7497110ebe2ff66bf5d2e46623a467a0321614f93afa6c0e4f61f3daa5ba64ca",
+      "icon_sha256": "1059ed1071cc3fb83553293c84cdf151fe04f62f3f8114bfd1d12f4f4dafead3",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89998
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89998,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7a3a55fc181c7da3de7957cd609cc27a132574eaf1701fa92c1b905d99465957",
+      "icon_sha256": "a1185db424e3b19c71fcab4e8e560f2762eeb9038428d9bec7bb9eaf1f2e1fa3",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89997
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89997,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2602f3ef5ed1317ada367ae12be0bf37b7f78d5768e94399f885bc7427925d6d",
+      "icon_sha256": "9de8d6fef5ef48c25a463db08b27c7316c7971ed7c859a949ebe3d60e2691ce0",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89996
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89996,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d30f6627bee7a2396b87a46b004bec31911493aa3def892dddd826425eba960c",
+      "icon_sha256": "b50cb6558a50f335c24881eca21b2d019afb405ca33dd2e9b5c94b84aacfb063",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89995
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89995,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2cf16b63688c47e787427280d8eb9ce614049b09ff138ac1603a28f0309b92cf",
+      "icon_sha256": "baff30225685d9788f816b869d730f941acbf29ff8d1395693dea0d4e4d10261",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89994
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89994,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "f158ac9c713e4e7e99b61b4e5858511622bb607e493bcf062f31a32b5f71719c",
+      "icon_sha256": "a632fd21d248885c1509f84350c4b733ba34e9e63f2620988b2703bc96c10be2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89993
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89993,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "5e484e61e34379cc0c800ff593c1fb78ca5a6f5ae82e922f1ab626bf774bfa66",
+      "icon_sha256": "141ecc2893201a59beb4bb94e181cb408bc3a44a7d4d372771f31d6ea74983e7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89992
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89992,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d2bc4fae3c02628da54ef87c9258bd97dedeec7a87a4066065654721cb7b9519",
+      "icon_sha256": "cb00895322e54469c8debe96f1deefc2042e79ad5bb5b063839c517a4f7d20a4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89991
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89991,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "8e46ad64e384a341a68615789ab0e9ae98fc5702e2725775e64003d2fd33598b",
+      "icon_sha256": "8cebc10c96c57c26c6f56697600494c11301991182943646e44e82d9f9389cf2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89990
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89990,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4407d7407f98d1910bda35c08f9b7c53376554fafd3925bd8f41ab60896d6a27",
+      "icon_sha256": "e7f42b3fa2fdeb03f7d5f888cc48ca4b673392dcd92d0c386ea358ad37f62640",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89989
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89989,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "59ad455bbce9e759782a799e121024b955eba8a225b2d737d8b422d0a6c9ad41",
+      "icon_sha256": "58498e2a115ddf06c602a69c4d32bddf7f8a7f112216f60cc53d3e6538e43fe5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89988
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89988,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ae1c53a96c0123d1be13a42f177da90d60bec7603500f6f9811bbb3e3bc9c00e",
+      "icon_sha256": "8f4fe6a5b2837509ee745b5494070d9e3c3dea19e2b147cd8888edfd8caeb98d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89987
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89987,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "95cdaa847ce5cbec4cd158a6fbb3adabc8fbe849e5210c0ab5ad2fd19008e66c",
+      "icon_sha256": "597e4c7db69a2f34c4ba2ee8cf0df8c37747e1ef6bb5bd62ba5595ca471c6de5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89986
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89986,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "8f5b2dcef8a1599770a4a4211d508659600998201191c2c7cc951a9f1eb65fb0",
+      "icon_sha256": "ad87ec66ed30a5a3cbb35a06ad1ba814cc71a2e395b56426c880defca488e3b7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89985
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89985,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6664f61244acee425c4976c2a581267dad6734f357cc6bfae9f3ec9ee5df3105",
+      "icon_sha256": "1bc1368c6d15aaae30bd4070f64a243573ef2308a86e120f38a76d783202fbaa",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89984
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89984,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4b809e12b4f76f9012f6298dd97d949b2cd1362a3ab0d8c2d1bc1d492d9f3724",
+      "icon_sha256": "0e5ce452f6f69ffca34153d48bde1b1755a2157204debe02e93bfa68f9a08b1e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89983
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89983,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "235288d6e5fbff69a608a0234986b04a3ee9f64df1b39aad89f7662ca987d50a",
+      "icon_sha256": "602002bf09a98d3abbca644f82f77f9ddfcd71a1514cbe75ddba10f2ef692692",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89982
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89982,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "5d0ad14bdd9405e8e5c5b52ff602c9e45020dd0e4beae4add655fcf141c33eb2",
+      "icon_sha256": "6e92344ae7fa67975d49a916f2c6aea26b88cd0dac0d976b2aec51a2d12266df",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89981
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89981,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6f2003bf087a5611ed165f23bd456707291fb8e006a8ba36e79fe880ba77f0e8",
+      "icon_sha256": "3f4f222f922137f85a20bbf7951b9bda5759ba8637a1947111d4c7471298355b",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89980
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89980,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b08d9303bd28574e0b0c460128c2e34450283a65cee9d612b7fd3969b6b7ad97",
+      "icon_sha256": "f515b39266d6b11bc4e9762d00e3b97d8d0042d06f9fe51e21b88d1f2c82fda0",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89979
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89979,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "35f18c92edaf07ab4ce2bf61186d44b0703d3a150079774dfdcfc89e4140e1ac",
+      "icon_sha256": "622d0e3d9c414a099700b1ac99d298e521e71f96831b21d4e7f315fc7e4c05e1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89978
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89978,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "bcfc0ac67546e7069f36b4be420997ade9c6636f54f11b3a6d14147ddca3dd9e",
+      "icon_sha256": "8f95b68ad81590c61ae366a79df168dfd43d9c237026760c0605fe33baa770d0",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89977
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89977,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "320bd6fae7dd28a92ae65568464d8609531a5f96eea1c04e3ec61c70f969475e",
+      "icon_sha256": "9056f67d219380850acb823ac0463005340a865bfc628b34e61d0dcb649eaac5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89976
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89976,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "646496ca452e9569e6ce6818c568d30980b78b38b073276560b869042b1abce0",
+      "icon_sha256": "b7af733597de7592e5cc8c82c07df5a604c27c0cc195f9a4629f1916bd3186e6",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89975
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89975,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9c11361398678240895caea3eadd790dab748a3d39a977732161594db5b70a8e",
+      "icon_sha256": "dc37e00bffa36f50fee8fcef148849acb01cc20a5da598d2138d121e83bbb24e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89974
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89974,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "27ed808f6687af2cbf4cded4c17dc8f3d61ff262f0e41f76b54370dbb87a3f05",
+      "icon_sha256": "c39d564a47e0bb4d27afc9667e4c3fe67c865cf0310066c5b6523348e672f92f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89973
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89973,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1c585b99883bf65905b794071a82986e7f8e889536204af5c6b9d0473f8e3201",
+      "icon_sha256": "bf85674966aa1766530ae2fd52774344c34cae361f765cf7f6d02ff7c6a813ba",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89972
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89972,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2fdea4ea3ef512ee678658d42a81ac0dc5c00a23c12c468784def8467bbc00eb",
+      "icon_sha256": "0e3774e8948818dfd910a44a09c388cc3ee90e801eda245c010b783e1806e03c",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89971
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89971,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c40457a607c5d8a9775cb16506c7ac99cef12140235e4511a24ece8cc54d3c94",
+      "icon_sha256": "90ea095f5800a310590c9bdbe16b8ec8aa223afd6f3fca8f9459ce1878848b61",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89970
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89970,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "448d27bc9d1457736e9ebcce69174350b3fd5b6f14e6aacb9025ed16847fb577",
+      "icon_sha256": "fd5c16782a6eab8524930a8b70af0359a2fb059d84ad77158415b2d185aa7fd8",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89969
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89969,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "8322fbf1bef6449d11af2eb5f4f1ca9b35dc9ce0faac4e18387688100d3147db",
+      "icon_sha256": "47cea7d3d4a2093db26766c4d89e2aef83ed9bde3f3340ce8dc6ba158a6823f2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89968
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89968,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "70dc2203353b44ae6d1113f12130c93b99ea4a0faa612a61212d924cb2e72017",
+      "icon_sha256": "b5f246ae8f5aa43b6bbf64ba96a5663fdd6f43d3a0b05f78a68156f20678de20",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89967
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89967,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "489146dbf06b4c5f9c59891f26cca697174f3eec1bc7155d742e46561d95ca85",
+      "icon_sha256": "a15e4b7a4230511203844be23b0a616cf5a902a8aaccdc3bf5080b6004e01ced",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89966
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89966,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "aed421b4431d2464fdc705d7dcbe0ff127fe6e2513fe8510b6e2225b5088931c",
+      "icon_sha256": "c004c166143dc17f2e25fc73c1f0456bb7d3a512811fb7773f687498f93944da",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89965
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89965,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "367e36c6acf5897cf6daee359a885af0c6b634a674cd163ab87c68b1bfffe242",
+      "icon_sha256": "1b514c4c83980c37ca333f652f36c9f0db38cd9355e136eb25d46d75305cdd5a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89964
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89964,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d4481a7de3817f7124371e77a63f43e8b32025e1876b6ddeec862119b6850f57",
+      "icon_sha256": "e8a52be4280d24b2e5460ec6deddd321c0ef2440867314d0c69919bda8424677",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89963
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89963,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6706fd4a55e3bd93ffac1a7b80d4b116bf1ca8e510e1ee48e073f8b710ba3208",
+      "icon_sha256": "9b64a6da2e70a5d5ee94a445e3117cce9aa5641c40101c883cea27e039197108",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89962
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89962,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ffb298fc5157f7ad1b0d1495c153f09094dfef7515f9aab6cb8bf99bde6272f8",
+      "icon_sha256": "5cdf5c55148c2d888a8ee9f4c43a8aab61de82433df540add65ac2767a95e28f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89961
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89961,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "f4d1fa22c7e6bf391f52b0ae884cb6411a6c0466e16424e0b10906314b12f62f",
+      "icon_sha256": "ae0d50a56848bfa20158171f85e103c46d61aefed3e1a0163faf89edc6e6b0da",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89960
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89960,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a1d4399ceb05c5b78997f9ba67fc1a3233a318ac1c902cad764f1a6b3bbfdc1b",
+      "icon_sha256": "633217227d764c9736fb840e4f7c5e484e4cb6ea4d751d9314c54161642f7e51",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89959
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89959,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "25937de91f0b32680e2a7f2d944f31f8b92840ca1007534b47b3ad7dce6e9756",
+      "icon_sha256": "61b35f2a3bf3bde68bfbfbd0e44641e669b926351cb0764291e41636635ca068",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89958
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89958,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "86e8a8677dfdb0efd4349aec0ad6f44c0628161d5b18304f039c7e01e7ec2e2f",
+      "icon_sha256": "bf6da74fd9e0954f7ad47a33845988ec99906e5d9f7a0e37a4abb59d6fdc70f4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89957
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89957,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4548faced0fa170d6f85f163dfe5b72ae737a4a5f04dc03087d968be8766c950",
+      "icon_sha256": "79609ae08b2c3bd0c8143f9894e04c4caa761ec36a5bdc6aa9622fa124bbf51d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89956
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89956,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "68073ab5e501858216512881587d352cf9b1720de79c94a6d0f10d364bf6c797",
+      "icon_sha256": "eae8c6fb7c3bd742d58dd51b7ad2337aae33c949706982960375282d79d8067f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89955
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89955,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e07f464a33ec067b1c8488e2baf033b09737b8e317c5f7bea7cb9f60dd9df1ed",
+      "icon_sha256": "d38b313225e0e5707c82531f392183315efcf931839c27de65aefa564fe892f4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89954
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89954,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "f0b3fc5e536ba71d3063b831890becc7f34391a7403766e2e4c145d7e1fa121a",
+      "icon_sha256": "28a8d054e56d2596af86484f5f9d50f2cecfde801303e5b5502de070f0f26641",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89953
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89953,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "f13f7433426369102ae70142b0f843841b154ff3ce1fbbf0cc3fd1e4322457f6",
+      "icon_sha256": "92c93dd3c768faa045580639dab9c0525bcee8132f03b2f04c529dba8e1be588",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89952
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89952,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "affdd51b868d37d6f09fde32580f7a1abc4b14fef31132d71a5e3b776e5ebd91",
+      "icon_sha256": "9bb8a0e9bac9e9a06a309bdd7855bfb685fa63a88fa942df11a99bc128bc5bfc",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89951
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89951,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a4f28a96588513329dbcf90b381686b0b80cef12aa54994e2bbcdce13441d1c9",
+      "icon_sha256": "de7155c1b5ddc618eaa89a8d8d80ba257ec70fd62ba69d43132fb4350c5fda3b",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89950
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89950,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4abd75cfd17bfea732d40dd84616366ed3d52b03cd199bcb6b9ba149e54865fd",
+      "icon_sha256": "9e73a63bff6aed93c2ee23bf689c82c92ad9d880be5a8cd4df780aff50e84fb9",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89949
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89949,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "445fd3a97a986f691616791a236e1e37de35a2b2f80be8663bad2cabccf7c310",
+      "icon_sha256": "cd6b0b45b13a88ddae1894293ea8cf46f00724570be4b15cfaa6e03fb7e697eb",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89948
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89948,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "050477f5a70ad4e8cc64dabde026da81816b5b30112416ffdcea9c0bfffe8a6b",
+      "icon_sha256": "215d23914f2c0fdddb67717fd4c5cef3338d5387e9b28653051e062d538f5709",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89947
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89947,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2d12bf92f17744e27881f1659df5b352430dbf1168635e354ad7943ca8b586d3",
+      "icon_sha256": "267a9f52697ec10acac689d4ec1aca284a979971e6b61e7bf2b61fbb429eeb27",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89946
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89946,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9c375640cb8ebf373d3b95223e7a9b739c98a1cac3a3e6a3f7463999776657a6",
+      "icon_sha256": "ec96a805c3ce367fabce5552b2c11fba449e13e5735d210ffad8c747c9de4066",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89945
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89945,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c4e3bf39c243074dd559237511f658115406d2c48fad820201ceb7ab0076223e",
+      "icon_sha256": "cdace5e1189b98012cb8cc582032373b14a4acbae1a19ac3fe753d2b3c6b1b88",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89944
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89944,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d4edfa6684c62eabbd81c61b93783c6e2b2da53f52ee148957484a3764200c2c",
+      "icon_sha256": "0cacd42ce984bfb53378d817eafed7d40a2c5c0e21b001bf4d9815d498bceb8d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89943
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89943,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1e7162f948a15d5fdfeb700ab7506db07baa37f2235492dc8383931a27217218",
+      "icon_sha256": "13a8e0a147c8e8165d92a5bd295cad4d8662d7b4f4f6d9b72536c6272463ee84",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89942
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89942,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b893c87186a6b348e0f68b28978af7afc16ff42190fa52187b56a1dff5100a2e",
+      "icon_sha256": "df31a358467c7a43f859da700516d9be3a39ee4b68a9f5a9b5779f11039edafd",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89941
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89941,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "f3fb14d491c2456d28e48b3505b64c4fb1f01e16fa3184cc317cd0ce98386448",
+      "icon_sha256": "b2afae3e01a1924b4fa7796721e0933f41e2d299594d925665349aceb3d21f86",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89940
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89940,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d59df3c1074d266435b0bb75d61fbf6fe7f35c0469c88001ecfe9550f1fef60d",
+      "icon_sha256": "a9983f958db42485e601a00813faeed7f4e720b6706f197803359da932496f93",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89939
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89939,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ad532a63d1bbf81f3d55ceba3e3472ec3c6c43da28267c9323e2cba3e611eb31",
+      "icon_sha256": "15c5978a504f4f89dc6fcfcad3a030233cd76366b8ddc925f392c9173622a0f0",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89938
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89938,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "90f521137fe4acc501e5b5e4043801c3dd1714baa09ddbc00d9d0476e3532c4d",
+      "icon_sha256": "a64d2bf39f1572ecd68056691bf0b08a1ea416205aca007da5076d568185e8ce",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89937
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89937,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "62f44b1eedf18121935fe6721c6e6f47542841b97f1808586630346108a9a88f",
+      "icon_sha256": "3353109ff32abb63c8ee1d1b9b65cbfb7d84c6ab81145de76504c579612de2f1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89936
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89936,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3d725e9f3fe62a46a1fd62fec18efcbb5390a9d57b77932f5cf25085a841ae9a",
+      "icon_sha256": "f8d80de56b7548bae6792efc2003ca2f10ef1377ef9bef9a1c044f81b553545d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89935
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89935,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3fabfef1ef14208ba946f4891ed945fba5c968f62340686ca967d3fef09a838a",
+      "icon_sha256": "b18c244fb4271494f618987acb34e5e9eb0db965bbabcd7e2ea09bec9ab55e6b",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89934
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89934,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a3023eca71aa2de5a44a5a6145e96de2d27866d540d7ef192c82d1979951d1f0",
+      "icon_sha256": "a4827aba16d36be921df5d4b3aa97ea8f4ee427fed1309af80e6ee1cd5bc9849",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89933
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89933,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3bac75f2a21b47e706742eccc78d0cdc0f2514f0c7dfed95ff9e7ca9c92b29f5",
+      "icon_sha256": "1d9051516140f3bb2e937151956b1e612bd9da97742e3262bda2cf475ef43a25",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89932
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89932,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a7442cb81846d466089627492204946917ef0a4ad56b026beccf65303b5fdeb3",
+      "icon_sha256": "87c3d2a6ddd79ee729397d530e75826a6b2fe34a2cce8dce6a391ddbcf6a9542",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89931
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89931,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "88d6a9baf9235a3c65e2838843cceb8f09ce4e21f4851d7b7d55ad9aef84cb7d",
+      "icon_sha256": "82f485555f92d1b6a3b0cbd1ab6e6ba3f4594aa33d9134a68938efc2f90cf9ff",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89930
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89930,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "333759ffe04ea5a2fbb739dfed4fd212b4e759cad5a99833c397c159226d202d",
+      "icon_sha256": "d27e42f47925f23c54210ab8ad44952eebb1b2f8493ef1f7e64c953af6c1460a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89929
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89929,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9b31b49346fbf3514c0d9f91f0c4b9ef07cc1422e0131cdc4b09eb8f7a881745",
+      "icon_sha256": "4f281f25cecb18648c8fad50e8a8271d5c0cad12969e167dc1ed3136e122b2b9",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89928
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89928,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "cccab193ab4317dd6d45349a1e635a2bb03f901bc79aee7c7bd84fd04127d46e",
+      "icon_sha256": "31b24a1c2c8027c3a787fb69fbb51fcae6eb60e0954c273e819d540daab54089",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89927
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89927,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3a2f4b31276619aeb46e47f1026920a61357faaf53d6f04085ff7d85911a3eb9",
+      "icon_sha256": "eab94a9ef547f93d7b22364d4ad7ebbe96109724d94c88741d72a2879930ee7c",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89926
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89926,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "07401c949d1fc33152acfa671d07103e396e04d4cce6b46e6e42622647c883a1",
+      "icon_sha256": "4008527ddd9e420336d7df554eec8a57a12c1541eeb480ebe03093edc0ee9c09",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89925
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89925,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "cb64e15b6b8ae51d2b6f0bdcfc44e003988ce02d5229eaf183b292cafa7351bc",
+      "icon_sha256": "94c49a31a9454f19b323450751b08cfb1d6b24e5da2733c71a821056bb1484f7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89924
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89924,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9604926d6d7ed5ea7376a4f7139e0adae46460cc839f54ab629c45017e3e1908",
+      "icon_sha256": "a054752adb98286fb6d56f05baf0d9ca59e1304b69037bcc5669e1793b7f9804",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89923
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89923,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c571d5a262d62e80bf740077faab02f4786800116e8b31f41593f8f5018800e6",
+      "icon_sha256": "a9a48b16650cda520b4c52692fe353e023fa16e129a6c8d0b9996561e6288b48",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89922
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89922,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ba849e124bd424a60355b4c2c73b01ff8c8715cdaa36e06dd52896c865afd1e9",
+      "icon_sha256": "0a164e43af7bc2d423625c335029155244941c8d9e6cf8b1dbe10c7bb4749fe5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89921
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89921,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "aff4c1ded20e580e4fe3176482f4450731fe6b9095369ce9a91e0356aed7d9c6",
+      "icon_sha256": "5853b4ddecb7e876c742b962fc999e33aaa502ecb9ea89f92302e0dde6318cbb",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89920
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89920,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "15caeaa41501569fb91e726c0116d799c0b4dca5872d829c4556634bb9b70f9a",
+      "icon_sha256": "8c26d833aeb3f85658e11391d2863447083880ab35cd1b43699068e686f1ab0f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89919
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89919,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "958ce39130ebc1138b9e2f2c51fd4aab1c552620b7295ca1095f19dbfb275ccb",
+      "icon_sha256": "3ec9a248884be25ef001fc316a9976a00573ba29a162ae16922ad70ff4bca3d3",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89918
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89918,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b8c2cc604e83f96df19b6a0c3b0d763ae07abd52ac90c6598ff0296edf44b7cb",
+      "icon_sha256": "3cf14dd54bb92af31841184489ba0d277a7c64ab5422efc099f52d01ef5983c5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89917
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89917,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2786968c1431003008612737b8296530556c4646f6539456ff0e94716976120a",
+      "icon_sha256": "d5494e194a79f6d6af60e46b523e5d61cd58effc93b590d9236e0fd91a836bf6",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89916
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89916,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4281a8b54c52a805365d17cf3af43f45f60424e18e854f2e0936c90c45515ffe",
+      "icon_sha256": "15bcb512754711cd9bd0dc07563c671fdd4fad3b888c5f7eb22ff088b527a2c9",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89915
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89915,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "cb3571659ac9215807364826290543e241c89c0d7cacbf207e1f65710b754cd5",
+      "icon_sha256": "90565fab77397133fb9a6068c7714bcbfdf326b1aa611b6b2d7a1dc9711edeba",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89914
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89914,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "195f0be917ed1d8be8a439f4c0d533e6fd2ada2990823651141eadd53a234141",
+      "icon_sha256": "9445de4da3aa569f0cc86cd6b46b816827750f5389d0891a9b69ce3c9472619c",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89913
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89913,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "13ad37e20fc44372c6e60d0cbcee03af5f793104afe9e989254f496d46d9c83b",
+      "icon_sha256": "76d44752f2f1729a212919090fbb02b1093e8d6003d9508a45e2121d75a229e4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89912
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89912,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "39ba2ec3d0f725a2a045f77ea30e7ae6659f4449a623dc8adfdf45f2a5b28158",
+      "icon_sha256": "48024fa3a260f669122bdcd03c71db796f218bdfd8bbeeffa4a1c30f1fb06cd0",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89911
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89911,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ab9c7adf15230da0a9b0f75cfa37c7b14df8714dccd6ba93026f85e5b7f03432",
+      "icon_sha256": "3396cee5b7676ed3771d3ab137ed19682ac850a98dbc862b8f9c9dc62784ad18",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89910
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89910,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e207de9847559b5d8ff2658e2cae4f9296010e23e0dab15bdfdf337a30e5fdeb",
+      "icon_sha256": "c5e02c0595a05d29700b1014c786f91073928ecd85d1fce3c1e55e392788f5b1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89909
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89909,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "0ec1f171a2b3945e77509b7a0e4d940dc2d2f090e4b9d2a4bb696bee807bf2be",
+      "icon_sha256": "1feed66f1efa651d2f7101af263d0003de3c742561c300d7946b5be2efa11c09",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89908
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89908,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2a5f83ff547d37278524eab1d614cecf61ce9e3586a983d5c5de554bedafb4d9",
+      "icon_sha256": "28304e36868c81b0d2a543547b862ce694e234decea7f44d5502890239063d5e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89907
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89907,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a9a891e85036f5225acf066b5d0e1b679e2d95bec48e7e415e94db6a583c4169",
+      "icon_sha256": "81948a9434b5bc1453cf8101580c20bba5f72cbbb6ea9f46b6c428c404420d93",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89906
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89906,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "5944b1eaa02837cebed3cdf4ab9c2c92b362fac4b4358e6f4e8d7a1f76436373",
+      "icon_sha256": "bc6a54b5b9c17692684e246893b49db1e1c55f670c2299e33c954c598a1959dc",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89905
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89905,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "cd3cc011d435cc28266e0d429e179e89d0e8712344a1c694d19262182d2fb8d8",
+      "icon_sha256": "028670794365067af12eaa654d35738400cc2247d78dc9435f24fbfddd243f41",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89904
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89904,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7f6996348a0ea99f02be16128f80a980e81bbdb421f86e004b9292809dd26361",
+      "icon_sha256": "78359ab2f6b4ec577a97a1d6b095a32d257f4b8739873f41e7c44a39d890a94e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89903
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89903,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d464ee5887aeab3fc6973b6aba44094b3f70ee20cdddd54026170bc7a4e2ef04",
+      "icon_sha256": "e7e342eccf6bb9ede47eee18979cbaabf9de7bb6e0e3ee37fd03b0c8d6c53c47",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89902
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89902,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "91a9808276b6187795a0c88b87dc89abe6375931053aa2d1e5237a4528e50cda",
+      "icon_sha256": "89876c47ff0195ddaef9cbab51d1e657506723807e0a6cc5c8097448361abc5e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89901
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89901,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c6203c2db1a28c26fc704f23ad641266bd29633e8d6a1ce89927283cc492743d",
+      "icon_sha256": "d633b678bed54520cfb6b9c93b0b163f8c823dcb70fc8a9703b9c8b23e144b5a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89900
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89900,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "771255767b5ce707e9b0014a5c39b10b34ab08b8ea954d18d7f660a0464b9fe8",
+      "icon_sha256": "8844282b516bc36a1c1798505602fc439c7aa589c2e130bc75b526b445f897e4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89899
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89899,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "59882fc507c509cef6948dca3d573e1c85becb5b20ab37f88da021343c4d99e3",
+      "icon_sha256": "e5b2606c5534c57c11bd2495d9f06b226df3a5a82cdc15c99a880d32b670bebb",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89898
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89898,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "070b0313515610fa7636ff71f6579df6e2dc5069c28ca5815c61915bab5e1cab",
+      "icon_sha256": "a924ec0dc3c5c28e276c74f89d3938ac3197e350e44cbf1b86227433807ff366",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89897
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89897,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1f3fe82d3ae401ad499322d7244e00f4620a958a3ef1be1d7064df1d61476f2a",
+      "icon_sha256": "46474c87c017fd3f58fa16abb1e7f12a5c331cf700632fdf196a796f2bccd136",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89896
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89896,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "5f5933f20146bab1311e63cdad4760d2d1312ddf108de9120977d401e7d22e02",
+      "icon_sha256": "5081e3efac70b05018118ff2a975b2cd5edfae32e5eb01cbc46204acd9741e74",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89895
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89895,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c5c000f5e7029ef3d3863ffb58826715ac338287d3aefd56cfe94e600a11e6d9",
+      "icon_sha256": "c98afafbb14d7564adf6ea9973d05f080a4db7f4050e1804a967b1533c67a776",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89894
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89894,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "83d45def4a6f0866fdbb3569b85098be8edf0d03d8ac0a5f9cc3024cb64dd6aa",
+      "icon_sha256": "c51f92fefcb4972fbc1eb14047671227dc96974c2752cb1e6cb0742865348bf9",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89893
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89893,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7e8b2aceffb3880212145e8ae74fd5205785ae3cdf85a1242c5cca0ba58d851d",
+      "icon_sha256": "c35571f02aa6f233256d5243421cd9cc54975c184ff751afeaa5895dc7e8ae7a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89892
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89892,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6685383ebf5a73e6f1ada7b3271c4823a2d37b7a9435b9b7edbd0878bc8d3d8a",
+      "icon_sha256": "d8cdf376a28d4ffbb02aeb922f67985468016586c1487746a4d6f6ec50005a2d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89891
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89891,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7b2d70bfc780992b9055918085477dd75d114b1093f37e8f611193afbb22adf9",
+      "icon_sha256": "320d572233c208dbc03cfc372c0955bd383cdfaf0e1ab91dbabf587f1d23344e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89890
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89890,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ab2691d154775abca19c7cf2561425ba08570db6902ba14eeba17ee519146bff",
+      "icon_sha256": "4729fdfe1e77ccaa44a480fd933947a35a5ec0a13d6ad8e1e623f67409a4011b",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89889
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89889,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "f0934ac475aab6dca9030720a12e067cfd529acaec872864ffdd0f931613f17c",
+      "icon_sha256": "f722851750682e5b46318ce8c890c7595fed1d83345066f16a6d7daa83150c99",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89888
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89888,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "23c1073cdfd053a4d26163db3a0313fbf486dcbc8c4201926642ff0b4ad4d919",
+      "icon_sha256": "00260d3b36cb89088c2e52b4c8dc6049295253a8b46be5faecd8b01b7ac9f13a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89887
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89887,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1a6b881b693527081fdf188d8d506819b4e78be64f7b99a8b4ddddc97162cc41",
+      "icon_sha256": "19fa25494a5677324908a1002dfae16d22d57f92e162f27582183fbc98ba5ec6",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89886
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89886,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "979afc226d6d401dc9538c0c2ad79f1653df14f1dacfc4abe20aea4c2add1692",
+      "icon_sha256": "aa5dde09965ff998a6cad6ad3fcc373a86901beb79db071c5c06816c49ff74f9",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89885
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89885,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "568101b6281ee28a820ad8e7b459523db9425a527c3efb63f91753be1efab834",
+      "icon_sha256": "64d52b54025e71346b6a4f23ab3125616452ca57eed8f561cc32603beb5ffb10",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89884
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89884,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1df763bb3c795cbebf1fa46482e652d0481408bcba6412ffc9dc8f58853a7ee0",
+      "icon_sha256": "7d24769dd347fd15ffa763d8fb1fff915d80c7137eb24d68afc9df51a31299a2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89883
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89883,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "dd6e58742686190a8c5229ba61507f4c680dcb026b039ef608cfa7b9be8e5c00",
+      "icon_sha256": "1b110629002ed4461c19c5f5fea3b688f3c7b774c444e2459115516ae8ec16f1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89882
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89882,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3ea1e925b5467c516d132e99ce31ab843292d7e257c62483f1d302b6d01e84f9",
+      "icon_sha256": "120f6943fb21aa0b922dcedc9d01d3aee7d1a92d77d9da423876cf74b08ba814",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89881
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89881,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "dfbcf1633ad120c6015b539742070790d89ccc2d62c13a01964927d6e6a56b36",
+      "icon_sha256": "1c31fd2ebb7110b6120c2740ce2312fcfb068693a8c588e698e2251cb177ecca",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89880
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89880,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7dd140b417205f369f966b584eeb38ae91c4b98b179905bcba40c369ea2829fd",
+      "icon_sha256": "ecb341dff226ff2e46c74caf5b5f41d5fdc489b50643a74857b9782b0394a84f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89879
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89879,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "0495e8899adf57871167bcf0de94817079c58934d6b83d4d0c2e8e0038a2b4d2",
+      "icon_sha256": "08e0e06431bdd16adbeef31711344e21566330bdb5983700d24c10d52bef761c",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89878
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89878,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "0a2359afe70c47d69d31a3e20b05fb165bfea504bec986ad7018ae16a642be74",
+      "icon_sha256": "f1159ce608b3a62770402c44148d2aa722c2a8ce7f724f560ddbe1313a170f18",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89877
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89877,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e3f6a04f1d05e840e806635aaa41a50bcee95ce99aab4f162f304935d1cb468f",
+      "icon_sha256": "35d069f41db0bb96640a80e0cf0671540fc4f984bfa72505f834559a4dc956ff",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89876
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89876,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "44ded28c4776823488500020a0b0597be3a708fe144d087a8c401c49307cd679",
+      "icon_sha256": "2c8d716744510937fdbe50e70c618929e3d5d2734eaddb6f795d98e9ad498f08",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89875
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89875,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "80f3872d0e04b724b083974edd4d26e5f481f4f51a959f624656f06dbc283557",
+      "icon_sha256": "af023d0987818026ace8681f881f0f0a8cf8477aed02392688a454a73189fadf",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89874
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89874,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3b25f0f417e064111498bb85e58b75d83da3eb46fc9e30ee6b94df6374a5f8ca",
+      "icon_sha256": "d72b6c9dc53635fb3ed6f1588493c94acdc49a73ff1e376603bb5aede441c88a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89873
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89873,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9e61a0130d3c3985deaae5260d1c264902dddaf61b6dc0e306414b55ee9d7aa3",
+      "icon_sha256": "d6712b0c2200bd58468f951c6d1c968b7a136485fc20128d27f35eb45966630f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89872
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89872,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e8aba142b631c6767da97f8edf298a06a2e4346ca4e5d3d00f6ebe978e0dfb3f",
+      "icon_sha256": "dbcf72b4deeaeb2233755ac3075948aa9c6f8b7d8b2d8bc440767ff558fd7fc5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89871
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89871,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "70d2b9ecf975824f93123225078458bda7df4fbf854e66efbe76fec419fe105f",
+      "icon_sha256": "15bb3bd88a0130f222701ff1318dff41f2ab8e903a4f2e7991ec6690f43b5ab2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89870
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89870,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9f38ac4fb246898b95aafb2ec6851307c5b12bcf67d2dcfc55b756191d843791",
+      "icon_sha256": "770e3992f23f6b6d01bd2223831a5c279399eeed6853e89a7b58f60bcb8ae9df",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89869
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89869,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c54e24d3c5880f686df1a6def7c59d2bd5b394bba5815e37a8ae8bc136b4540a",
+      "icon_sha256": "080dd0c42f3c482e482cb1054b951b9fd0cea3bf4da387317f2d2d02b448f625",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89868
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89868,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "255e5720c8a8f205a47e816a935d6972cc913833a34e14580bcf6fe3258b4b8a",
+      "icon_sha256": "95b49271ac3dd4e8fd5a55e6c3cd12eb211aaacee7af2187cfe5531cde7808e4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89867
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89867,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e5149ecf60b0939368887e7862bc0399f96c47247e09f495485bdbca99179948",
+      "icon_sha256": "9b01893b3efdc35e972a32af77c8e89da9006ba402cda95495da0bba4b79b20c",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89866
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89866,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "abe37f6c8f1873bd7e158f684608c87328a89952388c146773d699b98fd2b498",
+      "icon_sha256": "aba961e73b12daf45ac234994f143f8c87ef9b3f090698065a29a7f357e89907",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89865
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89865,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "cd592320bcf6fbfdf2fdcd16ee47a176a4546b1d50be11fb39162c199d9d349e",
+      "icon_sha256": "e50a9230cae84a75cab25251749109f33b6f5a2ab6270c9942a2f74c285d38a0",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89864
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89864,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "271ccedb8633d5788c11bd1e3a600d2b9269708a1cac08fbebb3ff020607ae48",
+      "icon_sha256": "65c5178ebc428946a60c8dd233ce7bc8651d097f940beb543b0479478223c719",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89863
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89863,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1ca9a822f1207a1dd33dc60729decd1f54e0b7bf7c87d686713f78e41e2afd88",
+      "icon_sha256": "e37388cd5cf6378788c1790566a397d424cc0d7317576916eaecbbcb66af68cd",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89862
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89862,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b3d85dc0662ad9a3c1b149871cd89464cad5b59d74b9c7e7fd62046292baa2cb",
+      "icon_sha256": "ce55e622a97b9a37304dad22a8c5d1f9eda6778f064d1d73b620ccf6a300c593",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89861
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89861,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7abc7445374bbe19fcdfda1ba15b1a21a1cc0de1cc705460f8a1f9163c150f48",
+      "icon_sha256": "567f31e9ad3549a8a6c5ca061f90e058a7a6498ef3bdc02f6421b4c4909ce9c7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89860
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89860,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d75d931e6e8d36016c4f4bc345d8c6569b1069810b348d76ad45739f9f17454f",
+      "icon_sha256": "b1549218801f86efa76a9f67605681aa6d7044356026b7594f4f62071fafe134",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89859
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89859,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4a8552aaf32494572e32de66df55b678bcf1b1912302ca89c2613198a17c56db",
+      "icon_sha256": "fdb811c363d0fe3351f35ad5cc2ce4795fefcbb6ae5cd649aa001ddebef0ac3c",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89858
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89858,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b110e08aeb71ef03aaa03ec276248efddd7141d1e015eacf065bccb1995254f0",
+      "icon_sha256": "d0a2fed5bcf6ce3f24fb525080b3b8462f5690ebe6a5658ca312250bdd30a0b1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89857
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89857,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "80f579535f33cf9420244ce47720791fd4a54b2e0da15852df38b76bc95beb08",
+      "icon_sha256": "6f60f29cc3d883acbdcd573e7a7200d81c3c9a9e3d0bf88985f9874580a52881",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89856
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89856,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b1f38e8b23ca235f3bc5ccc4cf7513f28d7b22b2ff6b5126c0f32fc028ed0546",
+      "icon_sha256": "a97fd54b70a3c6eba83024e682d27377873f5f8d69d9837a9bd5009ab8721b34",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89855
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89855,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "746c09f5fe673fdb064754fd4fe0b942f3fe45ff4e638fbe4ed623b9dc98f5d4",
+      "icon_sha256": "d07ceee4158e67e1e93964082063565c1ab50280ca990909773e17f13f0475a5",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89854
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89854,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "ad2c60438710f7184ee83913b36ba7c0a967598abdacf4e5c1fda6fb56109f81",
+      "icon_sha256": "a7f79afd9a3bb0266c6dc1c491b6c88561875a2496543f2551df4cffbcad19aa",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89853
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89853,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6538bc2a9126e461a12e33c600fd36ab099ba2c95bd6ead2990d97919e741ecb",
+      "icon_sha256": "c0c7d4f804f6862d057315195cab6e3dfd269a566e2a10cbabc30beb197eac89",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89852
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89852,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d46b6c77a55a98289e880bc902f7196ccd83443037fe90873edcecf31358274b",
+      "icon_sha256": "9cab3661eafa1f3c45cf395d5887be3f6c92cb044cd6e66d0e673de20d9325a2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89851
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89851,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "0d5c48cff6ce638d5a6497fefa18e9796b34425cdd6aa37e208a7ced45896abd",
+      "icon_sha256": "44c9d32bdd961e2718bf6876d3a9dfc95513016d9459bdf21273559ed99423c2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89850
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89850,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9fb93dba692c5010bcc5a6f294ea39478ecb4ae9bac9deb2135e2935c1b672c4",
+      "icon_sha256": "f99b153013eedbee64a9931bcf34af0e8b64491f87547ba8dae53e012c38bc8e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89849
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89849,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "effc660615df229eb554217677ccc28311f1833ed063442541158bdfcc3834a6",
+      "icon_sha256": "ca5c8fda632c0d18eb3b276f92bfc27c59e92fc79206ca993eaea70416b0aedb",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89848
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89848,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3414f429b9ca0ee621fb8b1c8b0f6112b33be193b181c2191c9188096900aa7a",
+      "icon_sha256": "8d51aba70bdfef14a1806b138135af2a3fb9e2e1abd16e04e1c19e4d4592bb31",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89847
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89847,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "82621b4e0d0e3d77838150a4e74050e1b0a5ae9ca8d069e1d53643e4ca853ee2",
+      "icon_sha256": "f95892c135942e48ab9b687159456f44fadc606c2d8b08bd583ab8e4ec93a281",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89846
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89846,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "602d1955b58288cf0f0afba53d83d60e7341a75e01123b64400d5d5adf37e17f",
+      "icon_sha256": "cb649e8d4e88a5a4ccfcce5350e1e3f8b8189acbb225d8e19d7846add7507b89",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89845
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89845,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9cf6eb699af5ddf49805166609a3b5a55250fd54d76017925a7902147545326e",
+      "icon_sha256": "a548cb169a8372ffca6921ccc1f107248ed0a4ea83106449c423b6c771ec0606",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89844
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89844,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "85e8786f1346278e8f961efc4703ec94a1441e91e13375de20ca66610dafe477",
+      "icon_sha256": "49c4e852d08287566f69ec04454d93b299be4e8f973fb3a68ebf7dab2df779e7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89843
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89843,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "970c823c2c143c4ef045a43cbd894e274fffda9fbcce9fa27d45a75dd6406390",
+      "icon_sha256": "773ed0f284180d20e404536d03a971ffab6f1c5f10f08e329b3bfe70f6b51458",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89842
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89842,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a527723b1974f745c435736f16b2230c926d082a746fbbb7a70edbcd23d2ae0a",
+      "icon_sha256": "4ced31df68fe59f272cc13617f0688293720ebe4626bdb8d6a0ffb63ac70664e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89841
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89841,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "bf057766cc31ad9d2f13e01566d1b685517e01ef825cab7d23c2572962e25a0c",
+      "icon_sha256": "8889b2138fa85d395d586a94cc943b6983adcf98f90dba26fda0cb527247ef32",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89840
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89840,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "9adb1f75f99a16fd84a0e51c7f015aeaffc1a8a1d864dcb840ace4dccabdc459",
+      "icon_sha256": "c6f5269b772696ae474c7b3e550e9cc7bb0801189bfe2e73a63efd4d9ab3212a",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89839
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89839,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c4cbe93eef789df470e68dd655e10110be8bbfa4f4566e9e3a1006a6316210db",
+      "icon_sha256": "afaff817c8a43b935786d83ef6f22d7b9bbe89e693fdd710b560cb400fd86299",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89838
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89838,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c317a777cde3c96e34b8d76699c68fbe41e3469d2b452bae713b7624503854af",
+      "icon_sha256": "63341bc056ee8f279e99c59533aad63a7c3e19c6b83c61bbeec387b91a6fc959",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89837
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89837,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "0cb2eb7c08e6674c64ea2c1383e045a94c20119f688676bbf2c3994cca47b7c0",
+      "icon_sha256": "edebd2dddb27051c856cc53419108bb131f5b3dc4d3a94e40666a0464e5cc262",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89836
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89836,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e30bc50fa831d668bbc6ef3d4df37a61e9bf82d52fb2f7e70be3194bb34eb6a5",
+      "icon_sha256": "17c68f8615de4a4f8ccd13d469150992831af5a65c7dd75672e3a9aca2b6d3e7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89835
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89835,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3e0081c20e330561835af96768dd9517d93041b11168bf6d3b70e6bba5e75857",
+      "icon_sha256": "2aff38a9b38f5051c5bf884bcc64bb1fff489a9f67b434126b101acd0d8db3b2",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89834
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89834,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "85d05a17602d56353cce94a5600d0c608d9e7214fa8c2dd5e9124bc9b855eb97",
+      "icon_sha256": "2d0e761d07e22b978e7c6b5f7b2c50f827676fa24e6aa726515eafb1036ba856",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89833
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89833,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c4184ee7535f6aa349a0fe78b4033d3a880e1a5802f05f8b129fc579d1bf6a60",
+      "icon_sha256": "0a706932565ae52d5fdb01e65520e38585634589f94d3478f879c9275f25d717",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89832
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89832,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "325c9aab77c2b15e32696a9c2ca50d57890f8bb40e4596187952514697684656",
+      "icon_sha256": "e5e980551c52e18f2180d23a45a8ea3ba650ec0936ed09454421e86868b622f1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89831
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89831,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "068edcd718866a710ab8ca2dac74586b76a6ff5b4e8392755f83f52128b01637",
+      "icon_sha256": "8edf240ba639639765a3a18c61e990d4e3067dae26b2e4068175fccf60c2d7b3",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89830
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89830,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4a5349c7806d4efc532af1ed884b7a5d378bd67ac532376ef873ac1ac5664886",
+      "icon_sha256": "7cd6c22b8e7d6bef15b8872218d19863bbc09d693be4f4c9cee7ddb126553800",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89829
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89829,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "07b68386e650040d9d2f6cc80996bbb122a38090087847a93de31b01f7bd9981",
+      "icon_sha256": "9289b9250f7fef5087e5cf64beafc0b4e19851db27ff6c46c4f0a84b2f181fcc",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89828
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89828,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4fd8a8681b088358fa62d1f4b35307f8da99f16a6f9729ad768ce4370d386464",
+      "icon_sha256": "ccbd2d417775f47ff074b78a69ccdc2e90227936d5ec1d7f1e0e5daa0e95a6bc",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89827
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89827,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "cc90fefcba7e6084eaca2e3366668e8869a384399525f63f7de101177541b8cd",
+      "icon_sha256": "dc1513a07d600a275f9b0c3dc506e753b95d59a2917b6a5ef47216a15ddab369",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89826
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89826,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "1a80c498156b222ff7c4bdec7f02a9a811ec0d0c078541201a63b591a938e80c",
+      "icon_sha256": "31849e4969122a3f8bbc01fed37f45193af1e2a5fd105e3787495922a13bd714",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89825
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89825,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "30baf53518a7d333bee3cd75eafe4d954cdf13b1bd0dae41dce32d519b1f9d73",
+      "icon_sha256": "c3c04546dcee2e43487f77f40dbb4149cae9ee3c6bf2f1f495e7320fb6e296e4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89824
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89824,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "6fb7d5b6595b92a08b8241e4d5f2130cce3de79cf43c038171da7b70e0afbd1f",
+      "icon_sha256": "80388c227c1e864d5e96bde4515a90820005cba531fca5b05e298a222e3df79d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89823
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89823,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "2ad308d9eddcac4ff68fa1088ed58ea663b051370976f3adb41aab56d254a24b",
+      "icon_sha256": "29272b3e02bdc35bea0b3deb79d993a1a609f10f7c12683397f590f8f39ee52d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89822
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89822,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "61082edd37adf7d7915849c8742d2cea754e27eb0ceaeac07ec30d2a9a99ba5c",
+      "icon_sha256": "56e2561844d6a68c23615a0c676ad1d24e3c853464feac445131f2896f2af0b4",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89821
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89821,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "e61e7840ee3f9360d305624c7848757bea4503153f1ec976ebff382d62b659d9",
+      "icon_sha256": "9f00b92c11bdb51e6a233e7b11acd8316246d75ef3ef69160f224e8003b0fae1",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89820
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89820,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "23d76a3cec4679c0864b2ae90cf5b635d0755bb5cea5f0fae9639dc5b6043826",
+      "icon_sha256": "cddea9f901c8ff6158429807dc7d636cc6d4829fa4366cda5575a135591e03aa",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89819
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89819,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "c9aa412083cc93ab99875c019da1f8c3235cd429e4fe4a923175c166cf9855fc",
+      "icon_sha256": "b3121214c2bd9d45d6c8d80ace2f8bc971169adf46820ba53f4964691a08719e",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89818
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89818,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "426ad24e092d873aa7630f70c3a25e376636ae0eb5477411a1d751b708fe9975",
+      "icon_sha256": "843c5435063188b38a74a70a4a27159e0c33bd6a9eb3a3a14ee9c10eccfc26aa",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89817
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89817,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "3cace133dde2f499e9247e2263e127c9d989410f083505766b20b99fdc600853",
+      "icon_sha256": "4a0ba36f039478cb1660a6758163fc0a438a1a460a898821b54d639cc9c40614",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89816
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89816,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "46be690c388fecb0101262c28b959b96bc9ce94c4c4b929cefacd19dc3743fea",
+      "icon_sha256": "34feff6d28bc1e98bf6f10bac0d25156d39b28d30a91ed8bd710f72bfb1e9194",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89815
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89815,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "20da999601b8cbef4858337b2efe10f380b276c40a4a026dfdc916abcd9bcc12",
+      "icon_sha256": "51472dd8f0e76c5b087861fa7768db62559af1ac9f0dcdd7c970b6575e136393",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89814
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89814,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a4bce49b545d6ea7b117a3897c12d372ce9d3c7b64f34fd03ff6c1f7a16ca7eb",
+      "icon_sha256": "4c181a2e1622c165ed18dbd046866eccd7bfe8013950bd364b8dbdb42a04b031",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89813
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89813,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "52e5b2a527334a6f069893040dbdd2d4f9790bbc2334e72fb795eb06023da3ea",
+      "icon_sha256": "a8ba1321593526b0b55ed38f76758d720a24d61b97b9aa2aff2125069e743151",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89812
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89812,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "13d4c81e4d083c8a033ce598eb1838bee4c4ba5296fb95b35b07424973033849",
+      "icon_sha256": "0a9854e64ca4efaa1325fc4adc461b22a34f1017a7c567515b8174e26673c71d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89811
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89811,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "4f8455fc239775f0c349b93a95a800b85366d4e8f740c19b2d59755a7fa7afd4",
+      "icon_sha256": "49ae3b9d3e55c2e76e3bb4d8b45f7cea86f36046d63fb6f88f7f9f7afb4b928d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89810
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89810,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "456c17c0699955c3a4fb8a947959db417b15d8c9598947176b2910736721e53a",
+      "icon_sha256": "f78f0c0d00fab3807a2b2b2f0284df1bf598de78581e6e6aba67bd62e63da0b7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89809
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89809,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "762573e4c806720b3a8f3c87b6ae29cadb28ce56dadc02572007336b7cdbf1f8",
+      "icon_sha256": "f8d56622afd2ebc1dd2c1745ed6da482816862957fc5f05c03b303d268eaa64f",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89808
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89808,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "7b402ff43c26bcc9d389d377141d7ff11388653d822a8d8a09281c89cb87f9de",
+      "icon_sha256": "2d8d8df3674d700e0c45bacd5d5c109804561ee88b5da193c9ff4d99bc69d41b",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89807
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89807,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d59e6dfc588924dcf3f7801067aaff420068ed2a86a4a82a38c730de81ec0f4d",
+      "icon_sha256": "cd93f4dcc682df91bc539a778eade301f82268d7fea039203b1124c706bc2bef",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89806
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89806,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "a8c372f522babf7a0747f679dae2d8b9e344b472b8e542ce9529d2e0fe24dbe8",
+      "icon_sha256": "050284c88f2398afd0cb6c270711e4041deefdcfa98a7ed01abe3ca3f675d5d7",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89805
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89805,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "d98a3e3dd084a0e6a11020ecf885777ce79c1d1906149597aafbe52e9b7418f1",
+      "icon_sha256": "15d53a37c8cf525c26f63b9ee4cf9e88051fb05d578a10f17144706b6a62112d",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89804
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89804,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "595a41d7b6488bc3ff6ccd50d6b81dc97ba617739fc11e4321a1446f9422f79c",
+      "icon_sha256": "08f35b6e60661b8ec7b8eb2e4562c8a6de63421d300a6c8678e08d9f09b605be",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89803
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89803,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "b6189a99b5946f7e27bb4063268328946b4de312f191178ae64a8173f4436521",
+      "icon_sha256": "55cbeaf67ecb543f74c979ed4388984d33208e42dd207feb0a86e509c10113fb",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89802
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89802,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "68a7adeab1373cc3449cf2c4f2854cb5aad6cf17bb3923011aef4e0bacd4b2eb",
+      "icon_sha256": "293b0c2341035d387a9d1578271303c1d54afa9599824d592843b1f54f3bd6a9",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89801
+     },
+     "is_baseline": false
+    },
+    {
+     "revision": 89801,
+     "timing": {
+      "detected_at": "2026-06-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "first_sighting",
+      "earliest": "2026-05-31T00:00:00Z",
+      "latest": "2026-06-01T00:00:00Z"
+     },
+     "source": "furni",
+     "changed_fields": [
+      "description"
+     ],
+     "state": {
+      "name": "Club Chair",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "272b020f05674d06b0a46352bd9c20cf45ca766429cfcbdc0f8df1274f638ca1",
+      "icon_sha256": "47ea116f412fec31ccbc95a8269f215d5fe3d6f84ba68ccc1f9693615aaeee73",
+      "archived": true
+     },
+     "transition": {
+      "kind": "metadata_only",
+      "sprites_added": 0,
+      "sprites_removed": 0,
+      "sprites_redrawn": 0,
+      "from_revision": 89800
+     },
+     "is_baseline": false
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "revisions.timing": "observed",
+     "revisions.transition": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "coverage": {
+    "dataset": "revisions",
+    "hotels": [
+     "nl",
+     "com",
+     "de",
+     "es",
+     "fr",
+     "fi",
+     "it",
+     "br",
+     "tr"
+    ],
+    "since": "2012-12-01",
+    "cadence_class": "batch",
+    "note": "Revisions before the first archive capture we hold are unknown."
+   },
+   "page": {
+    "count": 200,
+    "limit": 200,
+    "next_cursor": "cDI",
+    "total": 450
+   }
+  }
+ }
+}

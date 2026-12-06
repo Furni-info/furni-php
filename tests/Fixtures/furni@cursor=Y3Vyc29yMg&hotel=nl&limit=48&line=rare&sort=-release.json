@@ -1,0 +1,72 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-f29ac750ac55ac825d4a38727701f3bb\""
+ },
+ "body": {
+  "data": [
+   {
+    "classname": "rare_parasol",
+    "name": "Parasol",
+    "name_hotel": "nl",
+    "type": "floor",
+    "category": "decoration",
+    "line": "rare",
+    "capabilities": {
+     "tradeable": true,
+     "rare": true,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": false
+    },
+    "release_year": 2002
+   },
+   {
+    "classname": "rare_beehive_bulb",
+    "name": "Bijenkorflamp",
+    "name_hotel": "nl",
+    "type": "floor",
+    "category": "lamp",
+    "line": "rare",
+    "capabilities": {
+     "tradeable": true,
+     "rare": true,
+     "ltd": false,
+     "nft": false,
+     "is_clothing": false
+    },
+    "release_year": null
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "capabilities": "derived",
+     "release_year": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "page": {
+    "count": 2,
+    "limit": 48,
+    "next_cursor": null,
+    "total": 5
+   }
+  }
+ }
+}

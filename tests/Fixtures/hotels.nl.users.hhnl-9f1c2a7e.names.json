@@ -1,0 +1,81 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-12d637f4036509bc5ec9f1611bacb88a\""
+    },
+    "body": {
+        "data": [
+            {
+                "id": "01J8L1AAAAAAAAAAAAAAAAAAAA",
+                "revision": 1,
+                "type": "user.renamed",
+                "hotel": "nl",
+                "subject": {
+                    "kind": "user",
+                    "id": "hhnl-9f1c2a7e",
+                    "hotel": "nl",
+                    "name": "Example-Ana"
+                },
+                "object": null,
+                "before": {
+                    "name": "Example-Anah"
+                },
+                "after": {
+                    "name": "Example-Ana"
+                },
+                "timing": {
+                    "detected_at": "2026-09-05T08:00:00Z",
+                    "occurred_at": null,
+                    "basis": "confirmed",
+                    "earliest": "2026-09-04T20:00:00Z",
+                    "latest": "2026-09-05T08:00:00Z"
+                },
+                "provenance": {
+                    "kind": "observed",
+                    "source": "furni"
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-05T08:00:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": null,
+                "next_expected_at": null,
+                "age_s": 600
+            },
+            "provenance": {
+                "default": "observed"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "name_history",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2026-08-08",
+                "cadence_class": "warm"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

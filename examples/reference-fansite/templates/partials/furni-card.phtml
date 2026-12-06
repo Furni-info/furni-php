@@ -1,0 +1,25 @@
+<?php
+/**
+ * Any furni result: a catalogue entry, a search match or an upcoming entry.
+ *
+ * @var FurniClub\Html $h
+ * @var Furni\Results\Furni\FurniEntry|Furni\Results\Furni\FurniMatch $furni
+ * @var string|null $note an extra line (e.g. "spotted 14 Sep 2026")
+ */
+$summary = $furni->summary;
+$note ??= null;
+?>
+<li class="card">
+  <a class="card__link" href="<?= $h->e($h->link->furni($furni->classname)) ?>">
+    <?= $h->art($h->images->furni($furni->classname), '', 'card', $furni->name) ?>
+    <span class="card__name"><?= $h->e($furni->name !== '' ? $furni->name : $furni->classname) ?></span>
+    <span class="card__meta"><?= $h->label($furni->category) ?><?= $summary->releaseYear !== null ? ' · '.$h->e($summary->releaseYear) : '' ?></span>
+    <?php if ($note !== null): ?><span class="card__meta"><?= $h->e($note) ?></span><?php endif ?>
+    <span class="badges">
+      <?php if ($summary->capabilities->rare): ?><span class="badge badge--rare">Rare</span><?php endif ?>
+      <?php if ($summary->capabilities->ltd): ?><span class="badge badge--ltd">LTD</span><?php endif ?>
+      <?php if ($summary->capabilities->nft): ?><span class="badge">NFT</span><?php endif ?>
+      <?php if ($furni->nameHotel !== $h->hotel): ?><span class="badge badge--soft" title="No name in this hotel’s language yet; showing the <?= $h->e(strtoupper($furni->nameHotel->value)) ?> name">name: <?= $h->e(strtoupper($furni->nameHotel->value)) ?></span><?php endif ?>
+    </span>
+  </a>
+</li>

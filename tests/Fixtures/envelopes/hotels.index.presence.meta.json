@@ -1,0 +1,5 @@
+{ "page": { "count": 9, "limit": 50, "next_cursor": null }, "generated_at": "2026-09-17T10:15:02Z",
+  "freshness": { "as_of": "2026-09-17T10:14:55Z", "as_of_kind": "observed", "cadence_class": "near_realtime", "cadence_s": 120, "next_expected_at": null, "age_s": 7,
+                 "groups": { "presence": { "as_of": "2026-09-17T10:14:50Z", "as_of_kind": "observed", "cadence_class": "near_realtime", "cadence_s": null } } },
+  "provenance": { "default": "fact", "groups": { "lanes": "observed", "population": "derived", "activity": "derived", "presence": "observed", "market": "derived" }, "fields": { "presence.online.estimated": "derived" } },
+  "availability": { "state": "available", "groups": { "presence": { "state": "not_collected", "reason": "presence-not-started" }, "market": { "state": "unavailable" } } } }

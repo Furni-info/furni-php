@@ -1,0 +1,146 @@
+<?php
+/**
+ * @var FurniClub\Html $h
+ * @var FurniClub\View $view
+ * @var Furni\Results\Furni\FurniItem $item
+ */
+use Furni\FurniData;
+use Furni\RelationState;
+use FurniClub\Failure;
+
+$d = $item->detail;
+$facts = $d->facts;
+$caps = $d->capabilities;
+$names = $item->relation(FurniData::Names);
+$recipes = $item->relation(FurniData::Recipes);
+$bundles = $item->relation(FurniData::Bundles);
+$price = $d->catalog->listPrice;
+$priceParts = $price === null ? [] : array_filter([
+    $price->credits > 0 ? $h->number($price->credits).' credits' : null,
+    $price->diamonds > 0 ? $h->number($price->diamonds).' diamonds' : null,
+    $price->duckets > 0 ? $h->number($price->duckets).' duckets' : null,
+]);
+$factsReason = $d->factsAvailability()?->reason;
+?>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="<?= $h->e($h->link->to('/furni')) ?>">Catalogue</a>
+  <span aria-hidden="true">/</span>
+  <a href="<?= $h->e($h->link->to('/furni', ['category' => $d->category])) ?>"><?= $h->label($d->category) ?></a>
+</nav>
+
+<article class="detail">
+  <div class="detail__art">
+    <div class="stage stage--item"><?= $h->art($h->images->furni($d->classname, 2), $item->name, 'hero') ?></div>
+    <?php if ($h->images->enabled()): ?>
+      <figure class="stage stage--room">
+        <?= $h->art($h->images->showcase($d->classname), $item->name.' in a small room', 'showcase') ?>
+        <figcaption>In a room, drawn by Furni.info’s experimental renderer.</figcaption>
+      </figure>
+    <?php endif ?>
+  </div>
+
+  <div class="detail__copy">
+    <p class="eyebrow"><?= $h->label($d->category) ?><?= $d->line !== null ? ' · <a href="'.$h->e($h->link->to('/furni', ['line' => $d->line])).'">'.$h->e($d->line).' line</a>' : '' ?></p>
+    <h1><?= $h->e($item->name !== '' ? $item->name : $d->classname) ?></h1>
+    <p class="classname"><code><?= $h->e($d->classname) ?></code></p>
+    <span class="badges">
+      <?php if ($caps->rare): ?><span class="badge badge--rare">Rare</span><?php endif ?>
+      <?php if ($caps->ltd): ?><span class="badge badge--ltd">LTD</span><?php endif ?>
+      <?php if ($caps->nft): ?><span class="badge">NFT</span><?php endif ?>
+      <?php if ($caps->tradeable): ?><span class="badge badge--soft">Tradeable</span><?php endif ?>
+      <?php if ($caps->craftable): ?><span class="badge badge--craft">Craftable</span><?php endif ?>
+      <?php if ($caps->craftingTable): ?><span class="badge badge--craft">Crafting table</span><?php endif ?>
+    </span>
+    <p class="description"><?= $d->description === null ? '<span class="muted">No description in this hotel’s language.</span>' : $h->e($d->description) ?></p>
+    <?php if ($d->nameHotel !== $h->hotel): ?>
+      <p class="note">This furni has no name in <?= $h->hotelName() ?>’s language yet, so you’re seeing its <?= $h->e(strtoupper($d->nameHotel->value)) ?> name.</p>
+    <?php endif ?>
+    <?php if (! $d->isCarriedBy($h->hotel)): ?>
+      <p class="note note--warn"><?= $h->hotelName() ?>’s catalogue doesn’t carry this item, as last observed.</p>
+    <?php endif ?>
+
+    <dl class="facts">
+      <div><dt>Catalogue price</dt><dd><?= $price === null ? 'No catalogue price' : ($priceParts === [] ? 'Free' : $h->e(implode(' + ', $priceParts))) ?></dd></div>
+      <div><dt>How it’s obtained</dt><dd><?= $d->catalog->acquisition === null ? 'Unknown' : $h->label($d->catalog->acquisition->value) ?> <small>(estimate)</small></dd></div>
+      <div><dt>Released</dt><dd><?= $d->catalog->releaseYear === null ? 'Unknown' : 'Around '.$h->e($d->catalog->releaseYear) ?></dd></div>
+      <div><dt>Placement</dt><dd><?= $h->label($d->type->value) ?></dd></div>
+      <div><dt>Size</dt><dd><?= $facts === null ? 'Unknown'.($factsReason !== null ? ' ('.$h->e($factsReason).')' : '') : $h->e($facts->dimensions->x.' × '.$facts->dimensions->y.' tiles, '.rtrim(rtrim(number_format($facts->dimensions->z, 2), '0'), '.').' high') ?></dd></div>
+      <?php if ($facts !== null): $b = $facts->behaviours; $can = array_keys(array_filter(['sit on' => $b->sit, 'lie on' => $b->lay, 'stand on' => $b->stand, 'stack on' => $b->stack])); ?>
+        <div><dt>You can</dt><dd><?= $can === [] ? 'Just admire it' : $h->e(ucfirst(implode(', ', $can))) ?></dd></div>
+        <div><dt>Rotations</dt><dd><?= $facts->directions === null ? 'Unknown' : ($facts->directions === [] ? 'None declared' : $h->e(count($facts->directions))) ?></dd></div>
+      <?php endif ?>
+      <div><dt>First spotted by Furni.info</dt><dd><?= $h->date($d->observations->firstSeenAt) ?></dd></div>
+      <div><dt>Asset revisions</dt><dd><?= $h->number($d->observations->revisionCount) ?></dd></div>
+    </dl>
+  </div>
+</article>
+
+<section class="block" aria-labelledby="crafting">
+  <h2 class="section-title" id="crafting"><span>Crafting</span> Made with, made from</h2>
+  <?php if ($recipes->state !== RelationState::Loaded): ?>
+    <?= $view->render('partials/state', ['failure' => Failure::ofRelation($recipes)]) ?>
+  <?php elseif ($item->recipes->isEmpty()): ?>
+    <p class="empty">No crafting recipes involve this furni<?= $item->recipes->meta()->availability->isKnownEmpty() ? '' : ' that Furni.info knows of' ?>.</p>
+  <?php else: $ctx = $item->recipes; ?>
+    <?php if ($ctx->asOutput !== []): ?>
+      <h3>How to craft it</h3>
+      <div class="recipes">
+        <?php foreach ($ctx->asOutput as $r): ?>
+          <?= $view->render('partials/recipe', ['output' => $r->output, 'quantity' => $r->outputQuantity, 'table' => $r->table, 'ingredients' => $r->ingredients, 'valuation' => $r->valuation, 'showOutput' => false]) ?>
+        <?php endforeach ?>
+      </div>
+    <?php endif ?>
+    <?php if ($ctx->asIngredient !== []): ?>
+      <h3>What it helps make</h3>
+      <div class="recipes">
+        <?php foreach (array_slice($ctx->asIngredient, 0, 6) as $r): ?>
+          <?= $view->render('partials/recipe', ['output' => $r->output, 'quantity' => $r->outputQuantity, 'table' => $r->table, 'ingredients' => $r->ingredients, 'valuation' => $r->valuation]) ?>
+        <?php endforeach ?>
+      </div>
+      <p class="more"><a href="<?= $h->e($h->link->to('/crafting/recipes', ['ingredient' => $d->classname])) ?>">Every recipe that uses it (<?= $h->number(count($ctx->asIngredient)) ?>) →</a></p>
+    <?php endif ?>
+    <?php if ($ctx->isTable): ?>
+      <p class="more"><a href="<?= $h->e($h->link->table($d->classname)) ?>">It’s a crafting table: see what it makes →</a></p>
+    <?php endif ?>
+  <?php endif ?>
+</section>
+
+<section class="block" aria-labelledby="bundles">
+  <h2 class="section-title" id="bundles"><span>Bundles</span> Found in these room bundles</h2>
+  <?php if ($bundles->state !== RelationState::Loaded): ?>
+    <?= $view->render('partials/state', ['failure' => Failure::ofRelation($bundles)]) ?>
+  <?php elseif ($item->bundles->isEmpty()): ?>
+    <p class="empty">Not part of any bundle Furni.info has seen.</p>
+  <?php else: ?>
+    <p class="section-lede">In <?= $h->plural($item->bundles->bundleCount, 'bundle', 'bundles') ?><?= $item->bundles->bundleExclusive ? ', and only obtainable through bundles' : '' ?>. Bundle contents are observed on NL.</p>
+    <ul class="list">
+      <?php foreach ($item->bundles as $m): ?>
+        <li><a href="<?= $h->e($h->link->bundle($m->bundle->id)) ?>"><?= $h->e($m->name) ?></a>
+          <span class="muted"> — <?= $h->e($m->quantity) ?>× in a bundle of <?= $h->plural($m->furniCount, 'different furni', 'different furni') ?><?= $m->firstReleaseSeenAt !== null ? ', first seen '.$h->date($m->firstReleaseSeenAt) : '' ?></span></li>
+      <?php endforeach ?>
+    </ul>
+  <?php endif ?>
+</section>
+
+<section class="block" aria-labelledby="names">
+  <h2 class="section-title" id="names"><span>Around the hotels</span> What it’s called elsewhere</h2>
+  <?php if ($names->state !== RelationState::Loaded): ?>
+    <?= $view->render('partials/state', ['failure' => Failure::ofRelation($names)]) ?>
+  <?php else: ?>
+    <div class="table-wrap">
+      <table class="names">
+        <thead><tr><th scope="col">Hotel</th><th scope="col">Name</th><th scope="col">Furni id</th></tr></thead>
+        <tbody>
+          <?php foreach ($item->names as $row): ?>
+            <tr<?= $row->hotel === $h->hotel ? ' class="is-current"' : '' ?>>
+              <th scope="row"><?= $h->hotelName($row->hotel) ?></th>
+              <td><?= $row->name === null ? '<span class="muted">No name in this language yet</span>' : $h->e($row->name) ?></td>
+              <td><?= $row->furniId === null ? '<span class="muted">—</span>' : $h->e($row->furniId) ?></td>
+            </tr>
+          <?php endforeach ?>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Hotels that don’t carry this furni aren’t listed. Each hotel numbers its furni differently.</p>
+  <?php endif ?>
+</section>

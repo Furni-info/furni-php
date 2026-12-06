@@ -1,0 +1,75 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-9a49d90f4728f7825d7b27005dfb96cb\""
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "kind": "furni",
+                    "id": "hween26_pumpkinthrone",
+                    "name": "Pompoentroon"
+                },
+                "hotel": "nl",
+                "window": "24h",
+                "price_from": 120,
+                "price_to": 185,
+                "change": 0.542,
+                "direction": "up",
+                "sold_count_window": null,
+                "freshness": {
+                    "as_of": "2026-09-17T10:10:02Z",
+                    "as_of_kind": "observed",
+                    "cadence_class": "near_realtime",
+                    "cadence_s": 60,
+                    "next_expected_at": "2026-09-17T10:11:02Z",
+                    "age_s": 101
+                }
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:10:30Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 300,
+                "next_expected_at": "2026-09-17T10:15:30Z",
+                "age_s": 73
+            },
+            "provenance": {
+                "default": "derived",
+                "fields": {
+                    "furni": "fact",
+                    "price_from": "fact",
+                    "price_to": "fact",
+                    "sold_count_window": "fact",
+                    "freshness": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "priced_items",
+                "size": 4120,
+                "as_of": "2026-09-17T10:10:30Z",
+                "note": "24h window: no 24-hour sales fact exists, so min_sold is not applied and sold_count_window is null; min_price applies."
+            },
+            "method": {
+                "name": "movers",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/movers"
+            },
+            "page": {
+                "count": 1,
+                "limit": 50,
+                "next_cursor": null
+            }
+        }
+    }
+}

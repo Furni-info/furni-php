@@ -1,0 +1,77 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-bef78cc04fa026726adc7f5ca1316a21\""
+    },
+    "body": {
+        "data": {
+            "furni": {
+                "kind": "clothing",
+                "id": "clothing_harajukuhair",
+                "name": "Harajuku Haar"
+            },
+            "wearer_count": 7557,
+            "colorways": [
+                {
+                    "part": "hr",
+                    "color_ids": [
+                        45
+                    ],
+                    "colors": [
+                        "F6D059"
+                    ],
+                    "wearer_count": 3104,
+                    "share": 0.41,
+                    "rank": 1
+                },
+                {
+                    "part": "hr",
+                    "color_ids": [
+                        61
+                    ],
+                    "colors": [
+                        "2D2D2D"
+                    ],
+                    "wearer_count": 1988,
+                    "share": 0.26,
+                    "rank": 2
+                }
+            ]
+        },
+        "meta": { "page": { "count": 2, "limit": 20, "next_cursor": null, "total": 2 },
+            "generated_at": "2026-09-17T10:00:00Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T09:45:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:00:00Z",
+                "age_s": 300
+            },
+            "provenance": {
+                "default": "observed",
+                "fields": {
+                    "colorways.share": "derived",
+                    "colorways.rank": "derived"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "tracked_users",
+                "size": 2031400,
+                "as_of": "2026-09-17T09:45:00Z",
+                "note": "Counts are over the players we track on this hotel, not the hotel's population."
+            },
+            "method": {
+                "name": "clothing-popularity",
+                "version": "2026.11",
+                "url": "https://furni.info/docs/methods/clothing-popularity"
+            }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-d5b59c855353159ae6446f51ba0b6a57\""
+    },
+    "body": {
+        "data": {
+            "hotel": "nl",
+            "publication_observed_at": "2026-09-17T06:03:10Z",
+            "pages": [
+                {
+                    "page_id": 2018996,
+                    "parent_id": null,
+                    "name": "Zomer",
+                    "layout": "default_3x3",
+                    "icon": 31,
+                    "order": 4,
+                    "offer_count": 0,
+                    "children": [
+                        {
+                            "page_id": 2019004,
+                            "parent_id": 2018996,
+                            "name": "Strandkist",
+                            "layout": "default_3x3",
+                            "icon": 31,
+                            "order": 1,
+                            "offer_count": 9,
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T06:03:10Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 21600,
+                "next_expected_at": "2026-09-17T12:03:10Z",
+                "age_s": 14913
+            },
+            "provenance": {
+                "default": "fact"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "coverage": {
+                "dataset": "shop",
+                "hotels": [
+                    "nl"
+                ],
+                "since": "2026-05-01",
+                "cadence_class": "batch"
+            }
+        }
+    }
+}

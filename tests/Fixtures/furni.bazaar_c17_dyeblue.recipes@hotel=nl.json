@@ -1,0 +1,93 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-46db01a9518706c4300bacde9c38ee93\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "bazaar_c17_dyeblue",
+    "name": "Blauwe verf"
+   },
+   "craftable": false,
+   "is_ingredient": true,
+   "is_table": false,
+   "as_output": [],
+   "table_recipes": [],
+   "as_ingredient": [
+    {
+     "output": {
+      "kind": "furni",
+      "id": "bazaar_c17_curtainblue",
+      "name": "Blauw Bazaar Gordijn"
+     },
+     "output_quantity": 1,
+     "table": {
+      "kind": "furni",
+      "id": "bazaar_c17_colourbucket",
+      "name": "Verfemmer"
+     },
+     "ingredients": [
+      {
+       "furni": {
+        "kind": "furni",
+        "id": "bazaar_c17_curtain",
+        "name": "Bazaar Gordijn"
+       },
+       "quantity": 1,
+       "price": 12
+      },
+      {
+       "furni": {
+        "kind": "furni",
+        "id": "bazaar_c17_dyeblue",
+        "name": "Blauwe verf"
+       },
+       "quantity": 1,
+       "price": 3
+      }
+     ],
+     "valuation": {
+      "hotel": "nl",
+      "ingredient_cost": 15,
+      "output_price": 40,
+      "complete": true
+     }
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "groups": {
+     "valuation": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "recipes",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Recipes are the same on every hotel but are observed on NL."
+   }
+  }
+ }
+}

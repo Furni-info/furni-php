@@ -1,0 +1,129 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "3",
+  "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
+  "ETag": "W/\"m-5c1f0e9a7b3d4e2f8a6c0b1d2e3f4a5b\""
+ },
+ "body": {
+  "data": [
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "throne",
+     "name": "Troon"
+    },
+    "hotel": "nl",
+    "state": "priced",
+    "current_price": 380,
+    "average_price": 385,
+    "sold_count": null,
+    "open_offers": 12,
+    "freshness": {
+     "as_of": "2026-09-28T10:11:02Z",
+     "as_of_kind": "observed",
+     "cadence_class": "near_realtime",
+     "cadence_s": 60,
+     "next_expected_at": null,
+     "age_s": 41,
+     "verified_at": null
+    }
+   },
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "rare_fan*6",
+     "name": "Zilveren Ventilator"
+    },
+    "hotel": "nl",
+    "state": "no_offers",
+    "current_price": null,
+    "average_price": 1150,
+    "sold_count": null,
+    "open_offers": 0,
+    "freshness": {
+     "as_of": "2026-09-28T06:40:00Z",
+     "as_of_kind": "observed",
+     "cadence_class": "near_realtime",
+     "cadence_s": 21600,
+     "next_expected_at": null,
+     "age_s": 12703,
+     "verified_at": null
+    }
+   },
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "prizetrophy3",
+     "name": "Bronzen Trofee"
+    },
+    "hotel": "nl",
+    "state": "unknown",
+    "current_price": null,
+    "average_price": null,
+    "sold_count": null,
+    "open_offers": null,
+    "freshness": {
+     "as_of": "2026-09-28T09:58:31Z",
+     "as_of_kind": "observed",
+     "cadence_class": "near_realtime",
+     "cadence_s": 21600,
+     "next_expected_at": null,
+     "age_s": 792,
+     "verified_at": null
+    }
+   },
+   {
+    "furni": {
+     "kind": "furni",
+     "id": "sound_machine_pro",
+     "name": "Trax Machine Pro"
+    },
+    "hotel": "nl",
+    "state": "expired",
+    "current_price": null,
+    "average_price": null,
+    "sold_count": null,
+    "open_offers": null,
+    "freshness": {
+     "as_of": "2026-08-03T14:02:10Z",
+     "as_of_kind": "observed",
+     "cadence_class": "near_realtime",
+     "cadence_s": null,
+     "next_expected_at": null,
+     "age_s": 4824532,
+     "verified_at": null
+    }
+   }
+  ],
+  "meta": {
+   "generated_at": "2026-09-28T10:11:43Z",
+   "hotel": "nl",
+   "freshness": {
+    "as_of": "2026-09-28T10:11:02Z",
+    "as_of_kind": "observed",
+    "cadence_class": "near_realtime",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 41,
+    "verified_at": null
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "freshness": "observed",
+     "state": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "page": {
+    "count": 4,
+    "limit": 4,
+    "next_cursor": "cHJpY2VzMg",
+    "total": 13236
+   }
+  }
+ }
+}

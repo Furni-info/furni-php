@@ -1,0 +1,53 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-d508ab9e464305d9a1e6893d3f885b67\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "throne",
+    "name": "Troon"
+   },
+   "craftable": false,
+   "is_ingredient": false,
+   "is_table": false,
+   "as_output": [],
+   "as_ingredient": [],
+   "table_recipes": []
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "groups": {
+     "valuation": "derived"
+    }
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "no-crafting-relations"
+   },
+   "coverage": {
+    "dataset": "recipes",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Recipes are the same on every hotel but are observed on NL."
+   }
+  }
+ }
+}

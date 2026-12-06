@@ -1,0 +1,7 @@
+{ "data": [],
+  "meta": { "generated_at": "2026-09-17T10:00:00Z",
+            "freshness": { "as_of": "2026-09-17T09:40:00Z", "as_of_kind": "observed", "cadence_class": "warm", "cadence_s": 600, "next_expected_at": null, "age_s": 120 },
+            "provenance": { "default": "fact", "fields": { "discovered_at": "observed", "capabilities": "derived" } },
+            "availability": { "state": "known_empty", "reason": "no-match" },
+            "coverage": { "dataset": "shop", "hotels": ["nl"], "since": "2026-05-01", "cadence_class": "batch", "note": "'never in shop' is judged against the NL catalogue only." },
+            "page": { "count": 0, "limit": 50, "next_cursor": null } } }

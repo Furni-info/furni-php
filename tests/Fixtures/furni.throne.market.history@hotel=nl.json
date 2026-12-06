@@ -1,0 +1,47 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=3600",
+        "ETag": "W/\"c-2d6a699b07810e94190340c9c741e79c\""
+    },
+    "body": {
+        "data": null,
+        "meta": {
+            "generated_at": "2026-09-28T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-28T09:00:00Z",
+                "as_of_kind": "closed",
+                "cadence_class": "batch",
+                "cadence_s": 86400,
+                "next_expected_at": "2026-09-29T03:00:00Z",
+                "age_s": 4303
+            },
+            "provenance": {
+                "default": "fact"
+            },
+            "availability": {
+                "state": "not_collected",
+                "reason": "daily-not-collected",
+                "detail": "Daily points are not served yet."
+            },
+            "coverage": {
+                "dataset": "price_history",
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de",
+                    "es",
+                    "fr",
+                    "fi",
+                    "it",
+                    "br",
+                    "tr"
+                ],
+                "since": "2023-11-11",
+                "cadence_class": "batch"
+            }
+        }
+    }
+}

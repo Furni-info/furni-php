@@ -1,0 +1,48 @@
+<?php
+/**
+ * One recipe, from any of the SDK's recipe shapes.
+ *
+ * @var FurniClub\Html $h
+ * @var Furni\Meta\Ref $output
+ * @var int $quantity
+ * @var Furni\Meta\Ref $table
+ * @var list<Furni\Data\Furni\Ingredient> $ingredients
+ * @var Furni\Data\Furni\RecipeValuation|null $valuation
+ * @var bool|null $showOutput
+ * @var bool|null $showTable false on the table's own page
+ */
+$showOutput ??= true;
+$showTable ??= true;
+$name = static fn(Furni\Meta\Ref $r): string => $r->name ?? $r->id;
+?>
+<article class="recipe">
+  <?php if ($showOutput): ?>
+    <a class="recipe__output" href="<?= $h->e($h->link->recipe($output->id)) ?>">
+      <?= $h->art($h->images->furni($output->id), '', 'thumb', $name($output)) ?>
+      <span><b><?= $h->e($name($output)) ?></b><?= $quantity > 1 ? ' <span class="qty">×'.$h->e($quantity).'</span>' : '' ?></span>
+    </a>
+  <?php endif ?>
+  <?php if ($showTable): ?>
+    <p class="recipe__at">Crafted at <a href="<?= $h->e($h->link->table($table->id)) ?>"><?= $h->e($name($table)) ?></a><?= ! $showOutput && $quantity > 1 ? ', makes '.$h->e($quantity) : '' ?></p>
+  <?php endif ?>
+  <ul class="recipe__ingredients" aria-label="Ingredients">
+    <?php foreach ($ingredients as $ingredient): ?>
+      <li>
+        <a href="<?= $h->e($h->link->furni($ingredient->furni->id)) ?>">
+          <?= $h->art($h->images->furni($ingredient->furni->id), '', 'chip', $name($ingredient->furni)) ?>
+          <span><span class="qty"><?= $h->e($ingredient->quantity) ?>×</span> <?= $h->e($name($ingredient->furni)) ?></span>
+        </a>
+      </li>
+    <?php endforeach ?>
+  </ul>
+  <?php if ($valuation !== null): ?>
+    <p class="recipe__value">
+      <?php if ($valuation->ingredientCost === null): ?>
+        Ingredient cost on <?= $h->hotelName($valuation->hotel) ?>: unknown (no prices yet).
+      <?php else: ?>
+        Ingredients on <?= $h->hotelName($valuation->hotel) ?>: <?= $valuation->complete ? '' : 'at least ' ?><b><?= $h->number($valuation->ingredientCost) ?></b> credits<?= $valuation->complete ? '' : ' (some unpriced)' ?>.
+      <?php endif ?>
+      <?php if ($valuation->outputPrice !== null): ?>Result: <b><?= $h->number($valuation->outputPrice) ?></b> credits.<?php endif ?>
+    </p>
+  <?php endif ?>
+</article>

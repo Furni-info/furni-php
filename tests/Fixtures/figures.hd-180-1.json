@@ -1,0 +1,50 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "0",
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"m-f3115c7f09a62ff6905714cb75ed733a\""
+ },
+ "body": {
+  "data": {
+   "figure": "hd-180-1",
+   "gender": null,
+   "parts": [
+    {
+     "part": "hd",
+     "part_name": "Head",
+     "set_id": 180,
+     "colors": [
+      "FFCB98"
+     ],
+     "furni": null,
+     "furni_candidates": [],
+     "capabilities": null,
+     "price": null
+    }
+   ],
+   "unknown_parts": []
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "static",
+    "cadence_s": null,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "gender": "derived",
+     "parts.capabilities": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   }
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"c-f06eca2520b98783be8eef68cbcacb58\""
+ },
+ "body": {
+  "data": {
+   "table": {
+    "kind": "furni",
+    "id": "bazaar_c17_colourbucket",
+    "name": "Verfemmer"
+   },
+   "recipe_count": 3,
+   "recipes": [
+    {
+     "output": {
+      "kind": "furni",
+      "id": "bazaar_c17_pillows",
+      "name": "Bazaar Kussens"
+     },
+     "output_quantity": 2,
+     "table": {
+      "kind": "furni",
+      "id": "bazaar_c17_colourbucket",
+      "name": "Verfemmer"
+     },
+     "ingredient_count": 1,
+     "ingredients": [
+      {
+       "furni": {
+        "kind": "furni",
+        "id": "bazaar_c17_cloth",
+        "name": "Stof"
+       },
+       "quantity": 3,
+       "price": 2
+      }
+     ],
+     "valuation": {
+      "hotel": "nl",
+      "ingredient_cost": 6,
+      "output_price": 9,
+      "complete": true
+     }
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 86400,
+    "next_expected_at": "2026-09-18T06:40:00Z",
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact",
+    "groups": {
+     "valuation": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "hotel": "nl",
+   "coverage": {
+    "dataset": "recipes",
+    "hotels": [
+     "nl"
+    ],
+    "since": "2026-05-01",
+    "cadence_class": "batch",
+    "note": "Recipes are the same on every hotel but are observed on NL."
+   },
+   "page": {
+    "count": 1,
+    "limit": 200,
+    "next_cursor": null,
+    "total": 3
+   }
+  }
+ }
+}

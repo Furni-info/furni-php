@@ -1,0 +1,3 @@
+{ "data": [
+    { "hotel": "de", "dataset": "shop", "state": "not_collected", "cadence_class": "batch", "cadence_s": null, "since": null, "last_success_at": null, "note": "The in-game catalogue is collected on NL only." } ],
+  "meta": { "page": { "count": 1, "limit": 100, "next_cursor": null }, "generated_at": "2026-09-17T10:00:06Z", "freshness": { "as_of": "2026-09-17T09:59:50Z", "as_of_kind": "observed", "cadence_class": "near_realtime", "cadence_s": 30, "next_expected_at": "2026-09-17T10:00:20Z", "age_s": 16 }, "provenance": { "default": "observed" }, "availability": { "state": "available" }, "hotel": "de" } }

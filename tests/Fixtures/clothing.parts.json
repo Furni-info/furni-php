@@ -1,0 +1,82 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-89a1001d549f4844d23018f87f6827e7\""
+ },
+ "body": {
+  "data": [
+   {
+    "part": "hr",
+    "name": "Hair",
+    "section": "hair",
+    "base_part": true,
+    "colorable": true,
+    "palette_id": 1,
+    "mandatory": {
+     "M": true,
+     "F": true
+    }
+   },
+   {
+    "part": "hd",
+    "name": "Head",
+    "section": "head",
+    "base_part": true,
+    "colorable": true,
+    "palette_id": 1,
+    "mandatory": {
+     "M": true,
+     "F": true
+    }
+   },
+   {
+    "part": "ch",
+    "name": "Chest",
+    "section": "chest",
+    "base_part": true,
+    "colorable": true,
+    "palette_id": 1,
+    "mandatory": {
+     "M": true,
+     "F": true
+    }
+   },
+   {
+    "part": "ha",
+    "name": "Hat",
+    "section": "hat",
+    "base_part": false,
+    "colorable": true,
+    "palette_id": 1,
+    "mandatory": {
+     "M": false,
+     "F": false
+    }
+   }
+  ],
+  "meta": {
+   "page": {
+    "count": 4,
+    "limit": 100,
+    "next_cursor": null
+   },
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T06:40:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "static",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 12000
+   },
+   "provenance": {
+    "default": "fact"
+   },
+   "availability": {
+    "state": "available"
+   }
+  }
+ }
+}

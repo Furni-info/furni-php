@@ -1,0 +1,114 @@
+{
+ "status": 200,
+ "headers": {
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-4f1d2e0b9a7c6d5e8f3a2b1c0d9e8f7a\"",
+  "X-RateLimit-Cost": "0"
+ },
+ "body": {
+  "data": {
+   "figure": "hr-3871-45.hd-180-1.ch-3030-1408.lg-3023-1408",
+   "gender": "M",
+   "parts": [
+    {
+     "part": "hr",
+     "part_name": "Hair",
+     "set_id": 3871,
+     "colors": [
+      "F6D059"
+     ],
+     "furni": {
+      "kind": "clothing",
+      "id": "clothing_harajukuhair",
+      "name": "Harajuku Hair"
+     },
+     "furni_candidates": [
+      {
+       "kind": "clothing",
+       "id": "clothing_harajukuhair",
+       "name": "Harajuku Hair"
+      }
+     ],
+     "capabilities": {
+      "tradeable": true,
+      "ltd": false,
+      "nft": false
+     },
+     "price": null
+    },
+    {
+     "part": "hd",
+     "part_name": "Head",
+     "set_id": 180,
+     "colors": [
+      "FFCB98"
+     ],
+     "furni": null,
+     "furni_candidates": [],
+     "capabilities": null,
+     "price": null
+    },
+    {
+     "part": "ch",
+     "part_name": "Shirt",
+     "set_id": 3030,
+     "colors": [
+      "96743D"
+     ],
+     "furni": {
+      "kind": "clothing",
+      "id": "shirt_basic",
+      "name": "Basic Shirt"
+     },
+     "furni_candidates": [
+      {
+       "kind": "clothing",
+       "id": "shirt_basic",
+       "name": "Basic Shirt"
+      }
+     ],
+     "capabilities": {
+      "tradeable": true,
+      "ltd": false,
+      "nft": false
+     },
+     "price": null
+    },
+    {
+     "part": "lg",
+     "part_name": "Trousers",
+     "set_id": 3023,
+     "colors": [
+      "96743D"
+     ],
+     "furni": null,
+     "furni_candidates": [],
+     "capabilities": null,
+     "price": null
+    }
+   ],
+   "unknown_parts": []
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-01T00:00:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "static",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 1418406
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "gender": "derived",
+     "parts.capabilities": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   }
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "0",
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-c3d4e5f60718293a4b5c6d7e8f90a1b2\""
+ },
+ "body": {
+  "data": {
+   "floor": [
+    {
+     "label": "Basic",
+     "variants": [
+      {
+       "tex": "floor_texture_64_0_floor_basic",
+       "tex_w": 64,
+       "tex_h": 64,
+       "colors": [
+        {
+         "id": "101",
+         "hex": "#996600"
+        },
+        {
+         "id": "102",
+         "hex": "#CC9933"
+        },
+        {
+         "id": "109",
+         "hex": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Groovy",
+     "variants": [
+      {
+       "tex": "floor_texture_64_0_floor_groovy1",
+       "tex_w": 64,
+       "tex_h": 64,
+       "colors": [
+        {
+         "id": "301",
+         "hex": "#FFFFFF"
+        }
+       ]
+      },
+      {
+       "tex": "floor_texture_64_0_floor_groovy2",
+       "tex_w": 64,
+       "tex_h": 64,
+       "colors": [
+        {
+         "id": "302",
+         "hex": "#CCCCCC"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "wall": [
+    {
+     "label": "Lively",
+     "variants": [
+      {
+       "tex": "wall_texture_64_0_wall_lively",
+       "tex_w": 64,
+       "tex_h": 64,
+       "colors": [
+        {
+         "id": "201",
+         "hex": "#FFFFFF"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "landscape": {
+    "skies": [
+     {
+      "id": "1",
+      "label": "Sky 1",
+      "tex": "landscape_64_background_1",
+      "hex": "#B85D58"
+     }
+    ],
+    "scenes": [
+     {
+      "id": "1",
+      "label": "Scene 1",
+      "layers": [
+       "landscape_64_1_foreground_1",
+       "landscape_64_1_foreground_2"
+      ],
+      "tex_w": 64,
+      "tex_h": 64,
+      "has_items": true,
+      "default_sky": "3"
+     }
+    ],
+    "sprites": [
+     "landscape_64_anim_item_1",
+     "landscape_64_anim_item_2"
+    ]
+   }
+  },
+  "meta": {
+   "generated_at": "2026-12-03T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-12-02T00:00:00Z",
+    "as_of_kind": "computed",
+    "cadence_class": "static",
+    "cadence_s": null,
+    "next_expected_at": null,
+    "age_s": 3600
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "label": "derived",
+     "default_sky": "derived"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "method": {
+    "name": "room-decor",
+    "version": "2026.12",
+    "url": "https://docs.furni.info/methods/room-decor"
+   }
+  }
+ }
+}

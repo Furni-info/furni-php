@@ -1,0 +1,52 @@
+{
+    "status": 200,
+    "headers": {
+        "Cache-Control": "private, max-age=300"
+    },
+    "body": {
+        "data": {
+            "hotel": "nl",
+            "trades_24h": 81402,
+            "trades_7d": 574390,
+            "credit_volume_24h": 3120544,
+            "credit_volume_7d": 22190871,
+            "priced_items": 13588,
+            "open_entries": 4212,
+            "open_offers": 9876,
+            "active_items_24h": 4120,
+            "computed_at": "2026-09-17T10:10:00Z"
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:11:43Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:10:30Z",
+                "as_of_kind": "computed",
+                "cadence_class": "near_realtime",
+                "cadence_s": 300,
+                "next_expected_at": "2026-09-17T10:15:30Z",
+                "age_s": 73
+            },
+            "provenance": {
+                "default": "derived"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "acquired_items",
+                "size": 13569,
+                "as_of": "2026-09-17T08:00:00Z",
+                "note": "31 eligible items not reported by Habbo; 0 not yet checked; the market-active population is not stated.",
+                "of": 13600,
+                "share": 0.9977
+            },
+            "method": {
+                "name": "market-stats",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/market-stats"
+            },
+            "credits": []
+        }
+    }
+}

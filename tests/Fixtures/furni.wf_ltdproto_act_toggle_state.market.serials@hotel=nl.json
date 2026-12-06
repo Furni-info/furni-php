@@ -1,0 +1,88 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+  "ETag": "W/\"m-1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b\""
+ },
+ "body": {
+  "data": {
+   "furni": {
+    "kind": "furni",
+    "id": "wf_ltdproto_act_toggle_state",
+    "name": "Oude WIRED Reactie"
+   },
+   "hotel": "nl",
+   "serial_of": 720,
+   "distinct_serials_seen": 268,
+   "sightings": [
+    {
+     "serial": 12,
+     "serial_of": 720,
+     "offer_id": "901222018",
+     "price": 60,
+     "first_seen_at": "2026-06-18T12:04:00Z",
+     "last_seen_at": "2026-06-21T08:11:00Z",
+     "open": false,
+     "gaps": 0
+    },
+    {
+     "serial": 12,
+     "serial_of": 720,
+     "offer_id": "917998411",
+     "price": 44,
+     "first_seen_at": "2026-09-10T19:30:00Z",
+     "last_seen_at": "2026-09-17T10:08:12Z",
+     "open": true,
+     "gaps": 2
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:11:43Z",
+   "hotel": "nl",
+   "freshness": {
+    "as_of": "2026-09-17T10:08:12Z",
+    "as_of_kind": "observed",
+    "cadence_class": "warm",
+    "cadence_s": 420,
+    "next_expected_at": "2026-09-17T10:15:12Z",
+    "age_s": 211
+   },
+   "provenance": {
+    "default": "observed",
+    "fields": {
+     "furni": "fact",
+     "serial_of": "fact",
+     "sightings.serial": "fact",
+     "sightings.offer_id": "fact",
+     "sightings.price": "fact"
+    }
+   },
+   "availability": {
+    "state": "available"
+   },
+   "coverage": {
+    "dataset": "ltd_serials",
+    "hotels": [
+     "nl",
+     "com",
+     "de",
+     "es",
+     "fr",
+     "fi",
+     "it",
+     "br",
+     "tr"
+    ],
+    "since": "2026-09-16",
+    "cadence_class": "warm"
+   },
+   "page": {
+    "count": 2,
+    "limit": 100,
+    "next_cursor": "c2VyaWFsczI"
+   }
+  }
+ }
+}

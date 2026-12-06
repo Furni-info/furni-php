@@ -1,0 +1,108 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600",
+        "ETag": "W/\"c-85a8d01500e92dcb7ab33204cfbbc8fb\""
+    },
+    "body": {
+        "data": {
+            "population": {
+                "tracked_users": 412000,
+                "public_profiles": 301000,
+                "new_users_24h": 2140,
+                "as_of": "2026-09-17T10:00:00Z"
+            },
+            "activity": {
+                "active_24h": 18200,
+                "active_7d": 61400,
+                "as_of": "2026-09-17T10:10:00Z"
+            },
+            "presence": null,
+            "market": {
+                "trades_24h": null,
+                "credit_volume_24h": null,
+                "priced_items": 12950,
+                "open_offers": 8812,
+                "as_of": "2026-09-17T10:08:12Z"
+            },
+            "hotel": "nl",
+            "name": "Habbo Netherlands",
+            "domain": "www.habbo.nl",
+            "lanes": [
+                {
+                    "dataset": "prices",
+                    "state": "collected",
+                    "cadence_class": "near_realtime",
+                    "since": "2023-11-11",
+                    "last_success_at": "2026-09-17T10:14:02Z"
+                },
+                {
+                    "dataset": "shop",
+                    "state": "collected",
+                    "cadence_class": "batch",
+                    "since": "2026-05-01",
+                    "last_success_at": "2026-09-17T06:02:11Z"
+                }
+            ]
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T10:10:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 300,
+                "next_expected_at": "2026-09-17T10:15:00Z",
+                "age_s": 302,
+                "groups": {
+                    "population": {
+                        "as_of": "2026-09-17T10:00:00Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "warm",
+                        "cadence_s": null
+                    },
+                    "activity": {
+                        "as_of": "2026-09-17T10:10:00Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "warm",
+                        "cadence_s": null
+                    },
+                    "market": {
+                        "as_of": "2026-09-17T10:08:12Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "warm",
+                        "cadence_s": null
+                    }
+                }
+            },
+            "provenance": {
+                "default": "fact",
+                "groups": {
+                    "lanes": "observed",
+                    "population": "derived",
+                    "activity": "derived",
+                    "presence": "observed",
+                    "market": "derived"
+                },
+                "fields": {
+                    "population.tracked_users": "observed"
+                }
+            },
+            "availability": {
+                "state": "available"
+            },
+            "population": {
+                "scope": "tracked_users",
+                "size": 412000,
+                "as_of": "2026-09-17T10:00:00Z"
+            },
+            "method": {
+                "name": "hotel-summary",
+                "version": "2026.09",
+                "url": "https://furni.info/docs/methods/hotel-summary"
+            }
+        }
+    }
+}

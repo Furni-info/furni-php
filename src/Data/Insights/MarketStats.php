@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Furni\Data\Insights;
+
+use DateTimeImmutable;
+use Furni\Hotel;
+use Furni\Hydration\Reader;
+use Furni\Results\Result;
+use Furni\Results\ResultContext;
+
+/**
+ * A hotel's headline market numbers (`/hotels/{hotel}/market/stats`). The `trades*` and
+ * `creditVolume*` figures are Habbo's published sold counts summed over its own day boundary:
+ * lower bounds whenever `meta()->availability->complete` is false (a closed day without a verified
+ * acquisition record). `openOffers` is null until every group's count was observed at the latest
+ * sweep: historical counts are never summed as current stock. `meta()->credits` carries the credit
+ * texts of archived days the sums read: show them with the figures.
+ */
+final readonly class MarketStats extends Result
+{
+    public function __construct(
+        public Hotel $hotel,
+        public int $trades24h,
+        public int $trades7d,
+        public int $creditVolume24h,
+        public int $creditVolume7d,
+        /** Heads in state `priced`: a usable current price. */
+        public int $pricedItems,
+        /** Entries in the book at the latest sweep (grouped variants plus LTD listings). */
+        public int $openEntries,
+        public ?int $openOffers,
+        /** Items with at least one sale in the last published day. */
+        public int $activeItems24h,
+        public DateTimeImmutable $computedAt,
+        ResultContext $context,
+    ) {
+        parent::__construct($context);
+    }
+
+    /** @internal */
+    public static function fromReader(Reader $r, ResultContext $context): self
+    {
+        return new self(
+            hotel: $r->enum('hotel', Hotel::class),
+            trades24h: $r->int('trades_24h'),
+            trades7d: $r->int('trades_7d'),
+            creditVolume24h: $r->int('credit_volume_24h'),
+            creditVolume7d: $r->int('credit_volume_7d'),
+            pricedItems: $r->int('priced_items'),
+            openEntries: $r->int('open_entries'),
+            openOffers: $r->nullableInt('open_offers'),
+            activeItems24h: $r->int('active_items_24h'),
+            computedAt: $r->timestamp('computed_at'),
+            context: $context,
+        );
+    }
+}

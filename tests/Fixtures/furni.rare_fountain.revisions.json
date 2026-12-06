@@ -1,0 +1,90 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400",
+  "ETag": "W/\"m-f1771e5acacb5a4e93b2e8c3145be7a6\""
+ },
+ "body": {
+  "data": {
+   "classname": "rare_fountain",
+   "revision_count": 1,
+   "redraw_count": 0,
+   "revisions": [
+    {
+     "revision": 20000,
+     "timing": {
+      "detected_at": "2012-12-01T00:00:00Z",
+      "occurred_at": null,
+      "basis": "capture",
+      "earliest": null,
+      "latest": "2012-12-01T00:00:00Z"
+     },
+     "source": "wayback",
+     "changed_fields": [],
+     "state": {
+      "name": "Fontein",
+      "description": null,
+      "category": "chair",
+      "line": "rare",
+      "type": "floor",
+      "is_rare": true,
+      "is_tradeable": true
+     },
+     "assets": {
+      "swf_sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43",
+      "icon_sha256": null,
+      "archived": true
+     },
+     "transition": null,
+     "is_baseline": true
+    }
+   ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:06Z",
+   "freshness": {
+    "as_of": "2026-09-17T08:12:00Z",
+    "as_of_kind": "observed",
+    "cadence_class": "batch",
+    "cadence_s": 14400,
+    "next_expected_at": "2026-09-17T12:12:00Z",
+    "age_s": 6480
+   },
+   "provenance": {
+    "default": "fact",
+    "fields": {
+     "revisions.timing": "observed",
+     "revisions.transition": "derived"
+    }
+   },
+   "availability": {
+    "state": "known_empty",
+    "reason": "baseline-only"
+   },
+   "coverage": {
+    "dataset": "revisions",
+    "hotels": [
+     "nl",
+     "com",
+     "de",
+     "es",
+     "fr",
+     "fi",
+     "it",
+     "br",
+     "tr"
+    ],
+    "since": "2012-12-01",
+    "cadence_class": "batch",
+    "note": "Revisions before the first archive capture we hold are unknown."
+   },
+   "page": {
+    "count": 1,
+    "limit": 200,
+    "next_cursor": null,
+    "total": 1
+   }
+  }
+ }
+}

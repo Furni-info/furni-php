@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "headers": {
+  "X-RateLimit-Cost": "1",
+  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  "ETag": "W/\"c-2c3d4e5f60718293a4b5c6d7e8f90a1b\""
+ },
+ "body": {
+  "data": {
+   "revision": 61856,
+   "previous_revision": 45508,
+   "timing": { "detected_at": "2019-04-02T00:00:00Z", "occurred_at": null, "basis": "capture", "earliest": "2018-11-05T00:00:00Z", "latest": "2019-04-02T00:00:00Z" },
+   "source": "wayback",
+   "changed_fields": ["description"],
+   "state": { "name": "Throne", "description": "For important Habbos only", "category": "chair", "line": "rare", "type": "floor", "is_rare": false, "is_tradeable": true },
+   "assets": { "swf_sha256": "10227fa31647ccfd53ba9fa68fdb3fa7b88c187a29a6754e35c55e4c3116517a", "icon_sha256": "e9ee6a71b9770e8e36e5e80cd606f7f418154bee51209e5bc1ad1f5aaec67588", "archived": true },
+   "transition": { "kind": "redrawn", "sprites_added": 0, "sprites_removed": 0, "sprites_redrawn": 4, "from_revision": 45508 },
+   "is_baseline": false,
+   "diff": [ { "field": "description", "before": "Only for important Habbos", "after": "For important Habbos only" } ]
+  },
+  "meta": {
+   "generated_at": "2026-09-17T10:00:00Z",
+   "freshness": { "as_of": "2019-04-02T00:00:00Z", "as_of_kind": "closed", "cadence_class": "static", "cadence_s": null, "next_expected_at": null, "age_s": 234000000 },
+   "provenance": { "default": "fact", "fields": { "timing": "observed", "transition": "derived" } },
+   "availability": { "state": "available" }
+  }
+ }
+}
