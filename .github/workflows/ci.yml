@@ -66,8 +66,8 @@ jobs:
           major=$(composer show guzzlehttp/guzzle | sed -n 's/^versions : \* v\{0,1\}\([0-9]*\).*/\1/p')
           case "${{ matrix.dependencies }}" in lowest|guzzle-7) want=7 ;; *) want=8 ;; esac
           if [ "$major" != "$want" ]; then echo "Expected Guzzle $want on this leg, resolved Guzzle $major."; exit 1; fi
-      - name: PHPUnit (unit, dx)
-        run: vendor/bin/phpunit --no-progress --testsuite unit,dx
+      - name: PHPUnit (unit, dx, contract)
+        run: vendor/bin/phpunit --no-progress --testsuite unit,dx,contract
       - name: PHPStan
         run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 

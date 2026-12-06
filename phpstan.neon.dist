@@ -8,6 +8,7 @@ parameters:
     paths:
         - src
         - tests/Unit
+        - tests/Contract
         - tests/Types
         - tools
         # Examples are listed one by one so analysis never walks a fansite's vendor/ or var/.
