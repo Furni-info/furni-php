@@ -580,6 +580,10 @@ the position persists, a stopped run resumes, a gap clears people).
 ## Pictures and fonts
 
 The same as V1. Pictures come from Furni.info's experimental `/v0` renderer (an
-an interim source), with a placeholder when one fails. The display font is Ubuntu Habbo if the
+interim source), with a placeholder when one fails. The display font is Ubuntu Habbo if the
 visitor has it installed, otherwise Chakra Petch (SIL OFL, licence included). Habbo artwork is ©
 Sulake.
+
+## Development
+
+This site is a reference implementation: it shows what a real fansite built on the SDK looks like, and it uses the SDK and the API the way any third-party developer would. It was built by AI coding agents, working from the SDK's public documentation to requirements set by Furni.info. That also makes it a practical test of how usable those docs are. Use it, learn from it, adapt it.

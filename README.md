@@ -136,14 +136,20 @@ SDK does. See [guide 9](docs/guides/09-diagnostics-and-logging.md).
 The tested combinations of PHP, Guzzle and the PSR interfaces are listed in
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
-> **How this is built.** (text pending)
-
 ## Development
 
 ```bash
 composer install
 composer check        # coding style, PHPStan (max), PHPUnit (offline, deterministic)
 ```
+
+## Development and quality assurance
+
+This SDK is written against the published OpenAPI description of the Furni.info API, and its models, parameters and errors follow that contract. Every change runs through the CI in this repository: the unit tests, PHPStan at its strictest level, coding-standard checks, and the test suites of both example fansites.
+
+Most of the implementation is written by AI coding agents, working within a design, specifications and tests set by Furni.info. The API surface, the quality bar and every release are our decisions, and the responsibility for the result is ours.
+
+Found a bug, or something that doesn't match the docs? Please open an issue.
 
 ## License
 
