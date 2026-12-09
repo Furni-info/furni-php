@@ -11,7 +11,7 @@ use Furni\Testing\MockTransport;
 use Furni\Testing\UserFixtures;
 
 /**
- * Sample mode's erasure notices (10-feeds `GET /v1/erasures`): three notices, oldest first, a cursor on
+ * Sample mode's erasure notices (`GET /v1/erasures`): three notices, oldest first, a cursor on
  * every page, an inclusive `since`. Shaped like the SDK's own tests of the route. The Habbos are the sample
  * ones, so running the job in sample mode visibly purges what the sample pages cached.
  */

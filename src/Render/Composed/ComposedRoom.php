@@ -9,7 +9,7 @@ use Furni\Hydration\Reader;
 use Furni\Render\Room\RoomSpec;
 
 /**
- * A stored RoomSpec owned by your app (09-render, ComposedRoom). The id is a digest of the
+ * A stored RoomSpec owned by your app (ComposedRoom). The id is a digest of the
  * canonical spec: the same spec always has the same id. `spec` is present only on `get()`.
  */
 final readonly class ComposedRoom

@@ -19,7 +19,7 @@ use Furni\Render\Room\RoomSpec;
 use Furni\Runtime;
 
 /**
- * Render URLs (09-render, `/v1/render/*`). `$client->render()`, or `Render::at()` with no client at
+ * Render URLs (`/v1/render/*`). `$client->render()`, or `Render::at()` with no client at
  * all: building a URL needs no HTTP and no API key.
  *
  * ```php

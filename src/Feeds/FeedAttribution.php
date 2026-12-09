@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Furni\Feeds;
 
 /**
- * The attribution the feed itself carries (10-feeds: `data.attribution` on the head and every
+ * The attribution the feed itself carries (`data.attribution` on the head and every
  * batch): who to credit when the events are shown, with the link to the terms. Show it with the data.
  */
 final readonly class FeedAttribution

@@ -22,7 +22,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/** The canonical URLs of 09-render: every example in the contract, plus the build-time rejections. */
+/** The canonical render URLs: every example in the contract, plus the build-time rejections. */
 final class RenderUrlTest extends TestCase
 {
     private const B = 'https://api.furni.info/v1/render/';

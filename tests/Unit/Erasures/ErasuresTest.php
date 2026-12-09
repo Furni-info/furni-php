@@ -26,7 +26,7 @@ use Furni\Testing\MockTransport;
 use Furni\Testing\UserFixtures;
 use PHPUnit\Framework\TestCase;
 
-/** `$client->erasures()` (10-feeds) and the opt-in guard: off by default, the app decides. */
+/** `$client->erasures()` and the opt-in guard: off by default, the app decides. */
 final class ErasuresTest extends TestCase
 {
     /** @var list<array{id: string, hotel: string, habbo: string, issued_at: string}> */

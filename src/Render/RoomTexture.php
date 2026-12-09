@@ -7,7 +7,7 @@ namespace Furni\Render;
 use InvalidArgumentException;
 
 /**
- * A room pattern texture (09-render `GET /v1/render/room/textures/{name}.png`): the flat
+ * A room pattern texture (`GET /v1/render/room/textures/{name}.png`): the flat
  * grayscale bitmap behind a floor pattern, a wallpaper pattern or a landscape layer, for clients
  * that tint it themselves with the catalogue's `hex`. Keyless, cost 0, `image/png` unmodified. Not
  * a render route: there is no scale and no format.

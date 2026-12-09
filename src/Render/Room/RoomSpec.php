@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Furni\Render\Room;
 
 /**
- * The document every room render mode consumes (09-render, RoomSpec). Immutable: each `with…`
+ * The document every room render mode consumes (RoomSpec). Immutable: each `with…`
  * returns a copy. Only what you set is sent, so the server's defaults and canonicalisation decide
  * the stored identity (the SDK never computes a composed room's id).
  *

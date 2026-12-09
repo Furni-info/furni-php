@@ -11,7 +11,7 @@ use Furni\Http\Request;
 use Furni\Http\Response;
 
 /**
- * A scriptable feed server for tests (; 10-feeds): a head, immutable batches, and the keyed
+ * A scriptable feed server for tests (): a head, immutable batches, and the keyed
  * logs (`/market/events`, `/activity`) a follower recovers from. Publish batches, then let the code
  * under test follow them; withdraw, expire, hide or regenerate to reach every case a follower
  * handles. Times come from the `FakeClock` you give it, so pass the same clock (and a `FakeSleeper`

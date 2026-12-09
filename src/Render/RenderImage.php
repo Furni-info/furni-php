@@ -8,7 +8,7 @@ use Furni\Http\Headers;
 
 /**
  * A fetched render: the image bytes and what the server says about them (the self-describing
- * `X-Render-*` headers of 09-render), plus the validator for revalidation. Every typed accessor is
+ * `X-Render-*` headers of the render API), plus the validator for revalidation. Every typed accessor is
  * null when the header was not sent for this kind of render; {@see header()} reads any header.
  *
  * `$notModified` is true for a `304` answer to {@see Render::fetch()} with `ifNoneMatch`: no bytes.

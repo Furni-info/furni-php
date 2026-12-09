@@ -7,7 +7,7 @@ namespace Furni\Render;
 use InvalidArgumentException;
 
 /**
- * A badge's art (07-badges `GET /v1/badges/{code}/image`): keyless, cost 0, the game's own bytes.
+ * A badge's art (`GET /v1/badges/{code}/image`): keyless, cost 0, the game's own bytes.
  * Not a render route: there is no scale and no webp, and the one option is `format`
  * ({@see BadgeArtFormat}). Without it the server answers the art's own format (gif when it is a
  * gif, png when that is the only art); a `format` the code has no art in is a 404, never a

@@ -310,7 +310,7 @@ final class Client
     }
 
     /**
-     * Erasure notices (10-feeds `GET /v1/erasures`): Habbos whose stored data your app must delete.
+     * Erasure notices (`GET /v1/erasures`): Habbos whose stored data your app must delete.
      * Opt-in: read them with `page()`/`stream()`, or run `sync()` on a schedule. See {@see Erasures\ErasuresQuery}.
      */
     public function erasures(): Erasures\ErasuresQuery

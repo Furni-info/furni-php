@@ -9,7 +9,7 @@ use Furni\Http\Request;
 use Furni\Http\Response;
 
 /**
- * Canned answers for `$client->render()->fetch()` (09-render): tiny but valid 1×1 images in every
+ * Canned answers for `$client->render()->fetch()`: tiny but valid 1×1 images in every
  * format, with the self-describing `X-Render-*` headers a real answer carries, plus the error
  * cases (the 1×1 error pixel with `X-Error`, 429, 423) and a 304. Not contract fixtures: the pinned
  * snapshot has no render routes yet, so these are ahead of it.

@@ -8,7 +8,7 @@ use Furni\Http\QueryString;
 use InvalidArgumentException;
 
 /**
- * A render URL under construction (09-render). Immutable: every setter returns a copy, and
+ * A render URL under construction. Immutable: every setter returns a copy, and
  * {@see url()} produces the canonical form: `{base}/render/{kind}/{id}[@Nx].{ext}?options`, the
  * extension always explicit (default `webp`), `@1x` omitted, options sorted by name, nothing
  * emitted for a default you did not set. No request is made and no API key is involved: renders

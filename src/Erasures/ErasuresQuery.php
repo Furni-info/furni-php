@@ -17,7 +17,7 @@ use Furni\Runtime;
 use Generator;
 
 /**
- * `$client->erasures()`: erasure notices (10-feeds `GET /v1/erasures`), oldest first. An app that
+ * `$client->erasures()`: erasure notices (`GET /v1/erasures`), oldest first. An app that
  * **stores** Furni.info data must delete what they list (the terms: poll at least monthly). Opt-in:
  * nothing in the SDK reads them unless you call this. Cost 1 per page; a publishable or secret key.
  *

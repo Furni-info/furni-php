@@ -9,7 +9,7 @@ use Furni\Hotel;
 use Furni\Hydration\Reader;
 
 /**
- * One erasure notice (10-feeds `ErasureNotice`): a Habbo whose data an app that stores Furni.info
+ * One erasure notice (`ErasureNotice`): a Habbo whose data an app that stores Furni.info
  * data must delete. One notice per `(hotel, habboId)`, never merged across hotels. It carries the
  * minimum: an identifier and a time, no name and no reason.
  */
