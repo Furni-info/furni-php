@@ -18,7 +18,9 @@ use Generator;
 
 /**
  * `$client->erasures()`: erasure notices (`GET /v1/erasures`), oldest first. An app that
- * **stores** Furni.info data must delete what they list (the terms: poll at least monthly). Opt-in:
+ * **stores** Furni.info data must delete what they list: the terms say poll at least daily and delete
+ * within 7 days, by Habbo id. A 404 on `/users/{id}` is not an erasure notice. See
+ * https://docs.furni.info/concepts/following-erasures. Opt-in:
  * nothing in the SDK reads them unless you call this. Cost 1 per page; a publishable or secret key.
  *
  * ```php
@@ -105,7 +107,7 @@ final class ErasuresQuery
      * after it returns. At least once: if `$erase` throws, {@see ErasureSyncInterrupted} carries the
      * cursor after the last success (persist it) and your exception, and the next run starts again
      * at that notice, so `$erase` must be idempotent (deleting what is already gone is done). The
-     * server's cursor never expires on its own, so a monthly job resumes exactly.
+     * server's cursor never expires on its own, so a daily job resumes exactly.
      *
      * @throws ErasureSyncInterrupted when `$erase` throws
      *

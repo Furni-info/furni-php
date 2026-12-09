@@ -111,8 +111,9 @@ other users' lists (friends, members, room owners) private users appear like eve
 
 A Habbo can have their data erased (GDPR). From then on the API serves nothing about them: every
 `/users/{id}` path answers 404, and they are absent from every other response. If your app **stores**
-Furni.info data, the terms oblige you to delete theirs too, and to check the list at least monthly.
-The SDK helps, opt-in:
+Furni.info data, the terms oblige you to delete theirs too: check the list at least daily and delete within 7 days,
+by Habbo id. A 404 on a user is not an erasure; only the list is. See
+[Following erasures](https://docs.furni.info/concepts/following-erasures). The SDK helps, opt-in:
 
 ```php
 $result = $client->erasures()->sync(
