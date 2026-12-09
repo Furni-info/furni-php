@@ -96,7 +96,10 @@ final class ModelReference
             $out .= "| field | type | |\n|---|---|---|\n".implode("\n", $rows)."\n";
         }
         $methods = [];
-        foreach ($class->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        // By name: reflection lists inherited methods in an order that differs between PHP versions.
+        $public = $class->getMethods(ReflectionMethod::IS_PUBLIC);
+        usort($public, static fn(ReflectionMethod $x, ReflectionMethod $y): int => strcmp($x->getName(), $y->getName()));
+        foreach ($public as $method) {
             if ($method->isStatic() || in_array($method->getName(), self::COMMON, true) || $method->getNumberOfRequiredParameters() > 1 || str_contains((string) $method->getDocComment(), '@internal')) {
                 continue;
             }

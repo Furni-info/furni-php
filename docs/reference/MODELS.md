@@ -687,8 +687,8 @@ Every bundle that includes an item (`/furni/{cn}/bundles`, every page), newest r
 | `bundleCount` | `int` | Wire `bundle_count`. |
 | `bundles` | `list<BundleMembership>` |  |
 
-- `isEmpty(): bool`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isEmpty(): bool`
 
 ### BundlePrice
 
@@ -785,9 +785,9 @@ The full item resource (`/furni/{cn}`, schema 06 FurniDetail): what it is, its d
 | `observations` | `FurniObservations` |  |
 | `hotels` | `list<Hotel>` | The hotels whose catalogue carries the classname. |
 
-- `isCarriedBy(Hotel $hotel): bool` — Whether the hotel's catalogue carries this item (no I/O).
-- `factsAvailability(): ?GroupAvailability` — The stated availability of the `facts` group (e.g. `not_collected`), or null when none was stated.
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `factsAvailability(): ?GroupAvailability` — The stated availability of the `facts` group (e.g. `not_collected`), or null when none was stated.
+- `isCarriedBy(Hotel $hotel): bool` — Whether the hotel's catalogue carries this item (no I/O).
 
 ### FurniFacts
 
@@ -822,8 +822,8 @@ An item's name, description and numeric id on every hotel that carries it (`/fur
 | `classname` | `string` |  |
 | `names` | `list<FurniNameRow>` |  |
 
-- `for(Hotel $hotel): ?FurniNameRow` — The row of one hotel, or null when that hotel has no row (no I/O).
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `for(Hotel $hotel): ?FurniNameRow` — The row of one hotel, or null when that hotel has no row (no I/O).
 
 ### FurniObservations
 
@@ -950,8 +950,8 @@ An item's crafting context (`/furni/{cn}/recipes`): recipes that produce it, rec
 | `asIngredient` | `list<Recipe>` | Wire `as_ingredient`: recipes consuming this item. |
 | `tableRecipes` | `list<Recipe>` | Wire `table_recipes`: this table's own recipes. |
 
-- `isEmpty(): bool` — Whether no recipe involves the item (the lists are empty; availability says whether that is known).
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isEmpty(): bool` — Whether no recipe involves the item (the lists are empty; availability says whether that is known).
 
 ### RecipeValuation
 
@@ -1038,9 +1038,9 @@ An item's complete revision history (`/furni/{cn}/revisions`, every page), newes
 | `redrawCount` | `int` | Wire `redraw_count`: transitions classified `redrawn`. |
 | `revisions` | `list<Revision>` |  |
 
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `isEmpty(): bool`
 - `latest(): ?Revision` — The newest revision held, or null.
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### RevisionState
 
@@ -1154,9 +1154,9 @@ One group (`/groups/{id}`): the summary, the counts of its last complete walk, a
 | `counts` | `?GroupCounts` |  |
 | `inferredOwner` | `?Ref` |  |
 
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `groupId(): string`
 - `name(): string`
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### GroupMember
 
@@ -1215,8 +1215,8 @@ A badge code resolved to its group (`/groups/resolve?badge=`). Only discovered g
 | `ref` | `Ref` |  |
 | `group` | `GroupSummary` |  |
 
-- `groupId(): string`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `groupId(): string`
 
 ## `Furni\Data\HandItems`
 
@@ -1327,8 +1327,8 @@ One bucket of a hotel's presence series (`/presence/history`), ascending by `buc
 | `samples` | `int` | Raw samples of both series folded into the bucket. |
 | `freshness` | `Freshness` |  |
 
-- `isOpen(): bool` — The bucket's means are not final yet: `observed` until a later sample confirms it `closed`. Normally the bucket has not ended, but one that just ended stays open for a few minutes (under 10 normally, longer while collectors are down;): not an error.
 - `isEmpty(): bool` — No sample of either series fell in the bucket.
+- `isOpen(): bool` — The bucket's means are not final yet: `observed` until a later sample confirms it `closed`. Normally the bucket has not ended, but one that just ended stays open for a few minutes (under 10 normally, longer while collectors are down;): not an error.
 
 ### PresenceRooms
 
@@ -1465,8 +1465,8 @@ An ordinary item variant in the book (`kind: group`): the cheapest listing Habbo
 | `firstSeenAt` | `DateTimeImmutable` | A group's current uninterrupted run started here; a listing was first seen here. |
 | `lastSeenAt` | `DateTimeImmutable` | The most recent sweep that saw the entry (the latest sweep, for an open entry). |
 
-- `countIsCurrent(): bool` — Whether `offerCount` is the count at the latest sweep that saw the group (`countedAt` equals `lastSeenAt`). Otherwise it is a historical observation: show it with its date, never add it to a current stock figure.
 - `classname(): string`
+- `countIsCurrent(): bool` — Whether `offerCount` is the count at the latest sweep that saw the group (`countedAt` equals `lastSeenAt`). Otherwise it is a historical observation: show it with its date, never add it to a current stock figure.
 
 ### HistoryPoint
 
@@ -1718,9 +1718,9 @@ One crafting table and **all** its recipes (`recipes()->table($cn)->get()`, ever
 | `recipeCount` | `int` | Wire `recipe_count`. |
 | `recipes` | `list<RecipeSummary>` |  |
 
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `isEmpty(): bool`
 - `recipesNotRead(): bool` — Whether the server said this table's recipes have not been read yet (so an empty list proves nothing).
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### RecipeDetail
 
@@ -1795,8 +1795,8 @@ A numeric room id resolved to its room (`/rooms/resolve?numeric_id=`). A room Fu
 | `ref` | `Ref` |  |
 | `room` | `RoomSummary` |  |
 
-- `roomId(): string`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `roomId(): string`
 
 ### RoomDetail
 
@@ -1809,9 +1809,9 @@ One room (`/rooms/{id}`): the summary, the owner's card and a rename summary. `o
 | `renameCount` | `int` | Confirmed renames on record. |
 | `previousName` | `?string` | The name before the most recent confirmed rename. |
 
-- `roomId(): string`
-- `name(): string`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `name(): string`
+- `roomId(): string`
 
 ### RoomObservations
 
@@ -2045,8 +2045,8 @@ A current name resolved to its user (`/users/resolve?name=`): the canonical refe
 | `ref` | `Ref` |  |
 | `card` | `UserCard` |  |
 
-- `habboId(): string`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `habboId(): string`
 
 ### Session
 
@@ -2174,11 +2174,11 @@ A user's profile (`/users/{id}`, schema 02 UserProfile): the card, plus the deep
 | `counts` | `?UserCounts` |  |
 | `collected` | `?UserCollected` |  |
 
-- `habboId(): string`
-- `name(): string`
-- `isPrivate(): bool` — A private profile: only the reduced card is served (the stored flag, re-checked at least every ~30 days).
-- `groupState(UserGroup $group): ?GroupAvailability` — What the server said about one deep group: why it is null (`not_collected` and its reason), or that it is partial (`complete` false). Null when the server stated nothing for it.
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `groupState(UserGroup $group): ?GroupAvailability` — What the server said about one deep group: why it is null (`not_collected` and its reason), or that it is partial (`complete` false). Null when the server stated nothing for it.
+- `habboId(): string`
+- `isPrivate(): bool` — A private profile: only the reduced card is served (the stored flag, re-checked at least every ~30 days).
+- `name(): string`
 
 ### UserProgression
 
@@ -2248,10 +2248,10 @@ Can this data be served right now, and if not, why?
 | `reasonCode` | `?AvailabilityReason` |  |
 | `completenessReason` | `?AvailabilityReason` | Why the served set is incomplete; null when `complete` is true. |
 
-- `isAvailable(): bool`
-- `isStale(): bool` — Data is present but older than the dataset's published critical threshold.
-- `isKnownEmpty(): bool`
 - `group(string $name): ?GroupAvailability`
+- `isAvailable(): bool`
+- `isKnownEmpty(): bool`
+- `isStale(): bool` — Data is present but older than the dataset's published critical threshold.
 
 ### Coverage
 
@@ -2409,11 +2409,11 @@ One page of a paginated query, from `->page(limit:, cursor:)`. Pure data: it hol
 | `nextCursor` | `?string` |  |
 | `total` | `?int` |  |
 
-- `isEmpty(): bool`
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
+- `isEmpty(): bool`
 - `map(callable $fn): array`
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### Relation
 
@@ -2424,12 +2424,12 @@ One relation of one result, with its state always inspectable. Pure data: readin
 | `key` | `UnitEnum` |  |
 | `state` | `RelationState` |  |
 
+- `availability(): Availability|GroupAvailability|null` — The availability the server stated for it (a response's, or an embedded group's), if any.
+- `failure(): ?RelationFailure` — In allowPartial() mode: the request failure that made it unavailable.
+- `isLoaded(): bool`
+- `reason(): ?string` — Why it is not loaded (for NotApplicable and Unavailable), in words.
 - `value(): object` — The value, or the state's exception: `RelationNotLoadedException` (not requested), `RelationNotApplicableException`, or `DataUnavailableException` (with what the server said).
 - `valueOrNull(): ?object`
-- `isLoaded(): bool`
-- `availability(): Availability|GroupAvailability|null` — The availability the server stated for it (a response's, or an embedded group's), if any.
-- `reason(): ?string` — Why it is not loaded (for NotApplicable and Unavailable), in words.
-- `failure(): ?RelationFailure` — In allowPartial() mode: the request failure that made it unavailable.
 
 ### RelationFailure
 
@@ -2446,11 +2446,11 @@ A serializable account of a relation request that failed in `allowPartial()` mod
 
 The results of a bounded query, fetched eagerly: iterable, countable, pure data. Collection methods (`first()`, `map()`…) read elements; unlike a query's terminals they never make requests.
 
-- `isEmpty(): bool`
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
+- `isEmpty(): bool`
 - `map(callable $fn): array`
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### ResultMap
 
@@ -2594,9 +2594,9 @@ A decoded figure (`/figures/{figure}`, schemas 08 FigureDecoded).
 | `parts` | `list<OutfitPart>` |  |
 | `unknownParts` | `list<string>` |  |
 
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `isFullyResolved(): bool` — Whether every segment of the input was resolved.
 - `part(string $type): ?OutfitPart` — The first part of a type (`hr`, `ch`, …), or null when the figure has none.
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### EncodedFigure
 
@@ -2608,9 +2608,9 @@ An encoded figure (`/figures/encode`, schemas 08 FigureEncoded).
 | `parts` | `list<OutfitPart>` |  |
 | `unresolved` | `list<string>` |  |
 
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `isComplete(): bool` — Whether every requested item was encoded.
 - `part(string $type): ?OutfitPart` — The first part of a type (`hr`, `ch`, …), or null when the figure has none.
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ## `Furni\Results\Furni`
 
@@ -2625,8 +2625,8 @@ One complete delta walk of the catalogue (`furni()->watch($since)->poll()`): eve
 | `since` | `?Watermark` | The watermark this walk started from; null for a first, full walk. |
 | `pages` | `int` | Pages walked. |
 
-- `isEmpty(): bool`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isEmpty(): bool`
 
 ### FurniEntry
 
@@ -2644,9 +2644,9 @@ One item found by enumeration: a catalogue page or stream, `take(n)->list()`, `f
 | `category` | `string` |  |
 | `line` | `?string` | The furniline, or null. |
 
-- `ref(): Ref` — A reference for navigation; `->furni()->item($result)` also accepts the result itself.
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `loaded(UnitEnum $key): bool` — Whether a relation was requested and loaded (no I/O).
+- `ref(): Ref` — A reference for navigation; `->furni()->item($result)` also accepts the result itself.
 - `relation(UnitEnum $key): Relation` — The relation and its state (no I/O). A relation this result type does not declare is a programming error.
 
 ### FurniItem
@@ -2663,9 +2663,9 @@ One item found by exact lookup (`get()`, `find()`, `getMany()`): its full `detai
 | `category` | `string` |  |
 | `line` | `?string` | The furniline, or null. |
 
-- `ref(): Ref` — A reference for navigation; `->furni()->item($result)` also accepts the result itself.
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `loaded(UnitEnum $key): bool` — Whether a relation was requested and loaded (no I/O).
+- `ref(): Ref` — A reference for navigation; `->furni()->item($result)` also accepts the result itself.
 - `relation(UnitEnum $key): Relation` — The relation and its state (no I/O). A relation this result type does not declare is a programming error.
 
 ### FurniMatch
@@ -2684,9 +2684,9 @@ One ranked search match (`->search($q)`): the matched item's `summary`, its `sco
 | `category` | `string` |  |
 | `line` | `?string` | The furniline, or null. |
 
-- `ref(): Ref` — A reference for navigation; `->furni()->item($result)` also accepts the result itself.
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `loaded(UnitEnum $key): bool` — Whether a relation was requested and loaded (no I/O).
+- `ref(): Ref` — A reference for navigation; `->furni()->item($result)` also accepts the result itself.
 - `relation(UnitEnum $key): Relation` — The relation and its state (no I/O). A relation this result type does not declare is a programming error.
 
 ### ResolvedFurni
@@ -2717,8 +2717,8 @@ One hotel as the hotel list returns it.
 | `domain` | `string` |  |
 | `summary` | `HotelSummary` |  |
 
-- `lanes(): array`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `lanes(): array`
 - `loaded(UnitEnum $key): bool` — Whether a relation was requested and loaded (no I/O).
 - `relation(UnitEnum $key): Relation` — The relation and its state (no I/O). A relation this result type does not declare is a programming error.
 
@@ -2726,12 +2726,12 @@ One hotel as the hotel list returns it.
 
 The nine hotels, in the API's fixed order.
 
-- `for(Hotel $hotel): ?HotelEntry` — The entry for one hotel. No I/O.
-- `isEmpty(): bool`
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
+- `for(Hotel $hotel): ?HotelEntry` — The entry for one hotel. No I/O.
+- `isEmpty(): bool`
 - `map(callable $fn): array`
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### HotelPresence
 
@@ -2762,11 +2762,11 @@ One consistent walk of a sweep-based collection (`offers()->snapshot()`, `ltd()-
 | `pages` | `int` |  |
 | `complete` | `bool` |  |
 
-- `isEmpty(): bool`
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
+- `isEmpty(): bool`
 - `map(callable $fn): array`
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### FurniMarket
 
@@ -2777,11 +2777,11 @@ One item's price heads across hotels (`/furni/{cn}/market`): one head per hotel 
 | `furni` | `Ref` |  |
 | `hotels` | `list<PriceHead>` |  |
 
-- `on(Hotel $hotel): ?PriceHead` — The head on one hotel, or null when the item has never had one there.
-- `head(?Hotel $hotel): ?PriceHead` — One hotel's head, or null when the item was never priced there.
 - `classname(): string`
-- `isEmpty(): bool`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `head(?Hotel $hotel): ?PriceHead` — One hotel's head, or null when the item was never priced there.
+- `isEmpty(): bool`
+- `on(Hotel $hotel): ?PriceHead` — The head on one hotel, or null when the item has never had one there.
 
 ### ItemBook
 
@@ -2798,8 +2798,8 @@ One item's open book on one hotel (`/furni/{cn}/market/offers`, every page): its
 | `offers` | `list<MarketEntry>` |  |
 
 - `classname(): string`
-- `isEmpty(): bool`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isEmpty(): bool`
 
 ### MarketHistory
 
@@ -2825,8 +2825,8 @@ One complete delta walk of a hotel's prices (`prices()->watch($since)->poll()`):
 | `since` | `?Watermark` | The watermark this walk started from; null for a first, full walk. |
 | `pages` | `int` | Pages walked. |
 
-- `isEmpty(): bool`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isEmpty(): bool`
 
 ### SerialHistory
 
@@ -2841,8 +2841,8 @@ Every serial of an LTD seen listed on one hotel (`/furni/{cn}/market/serials`, e
 | `sightings` | `list<SerialSighting>` |  |
 
 - `classname(): string`
-- `isEmpty(): bool`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isEmpty(): bool`
 
 ### Watermark
 
@@ -2852,8 +2852,8 @@ Where the next delta starts: the `changed_since` a `watch()` sends. It is the pr
 |---|---|---|
 | `asOf` | `DateTimeImmutable` |  |
 
-- `toString(): string`
 - `max(Watermark $other): Watermark` — The later of two watermarks: both are safe starts, so the later one repeats less.
+- `toString(): string`
 
 ## `Furni\Results\Meta`
 
@@ -2861,11 +2861,11 @@ Where the next delta starts: the `changed_since` a `watch()` sends. It is the pr
 
 The coverage ledger (`/meta/coverage`, keyless): one row per hotel and dataset. Every `meta->coverage` block elsewhere is a projection of it.
 
-- `isEmpty(): bool`
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
+- `isEmpty(): bool`
 - `map(callable $fn): array`
-- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 
 ### Health
 
@@ -2877,9 +2877,9 @@ Public liveness (`/meta/health`, keyless). `Degraded` means at least one headlin
 | `datasets` | `array` |  |
 | `checkedAt` | `DateTimeImmutable` |  |
 
-- `isOk(): bool`
 - `dataset(string $name): ?DatasetHealth`
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `isOk(): bool`
 
 ### Quota
 
