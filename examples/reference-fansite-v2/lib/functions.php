@@ -112,7 +112,9 @@ function site_config_from(array $local, array $environment): array
     if ($mode === 'live' && $key === null) {
         $problems[] = 'Live mode needs an API key (api.key, FURNI_API_KEY or api.env_file).';
     }
-    if ($mode === 'live' && parse_url($baseUrl, PHP_URL_SCHEME) !== 'https') {
+    // https always; plain http only to this machine (a stub API in a test), where no key crosses a network.
+    $loopback = parse_url($baseUrl, PHP_URL_SCHEME) === 'http' && in_array(parse_url($baseUrl, PHP_URL_HOST), ['127.0.0.1', 'localhost', '[::1]'], true);
+    if ($mode === 'live' && parse_url($baseUrl, PHP_URL_SCHEME) !== 'https' && ! $loopback) {
         $problems[] = 'The API base URL must use https.';
     }
 

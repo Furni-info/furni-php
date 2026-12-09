@@ -135,7 +135,38 @@ final class FixtureApi
         $api = new self(Dataset::load($datasetFile));
         $api->composedRooms = new ComposedRoomsSample($composedRoomsFile ?? sys_get_temp_dir().'/furni-club-composed-rooms-'.getmypid().'.json');
 
+        // Tests only (FURNI_CLUB_FIXTURE_HOSTILE=1): every name, motto and description the API sends carries markup.
+        if (getenv('FURNI_CLUB_FIXTURE_HOSTILE') === '1') {
+            return new MockTransport(static fn(Request $request): Response => self::hostile($api($request)));
+        }
+
         return new MockTransport($api);
+    }
+
+    /** What a hostile name looks like: it closes an attribute and a tag, opens a script, and has a quote and an ampersand. */
+    public const HOSTILE = '"><script>alert(1)</script>&\'';
+
+    /** The same answer with markup in every text field a visitor chooses or the hotel lets them choose. */
+    private static function hostile(Response $response): Response
+    {
+        $json = json_decode($response->body, true);
+        if (! is_array($json)) {
+            return $response;
+        }
+        $text = ['name', 'name_hotel', 'motto', 'description', 'title', 'label', 'text'];
+        $walk = static function (mixed $value, ?string $key = null) use (&$walk, $text): mixed {
+            if (is_array($value)) {
+                foreach ($value as $k => $v) {
+                    $value[$k] = $walk($v, is_string($k) ? $k : null);
+                }
+
+                return $value;
+            }
+
+            return is_string($value) && $value !== '' && in_array($key, $text, true) ? self::HOSTILE.$value : $value;
+        };
+
+        return new Response($response->status, $response->headers, (string) json_encode($walk($json)), $response->request);
     }
 
     public function __invoke(Request $request): Response
