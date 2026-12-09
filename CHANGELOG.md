@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The example fansites build their picture URLs with `render()` on `/v1` and no longer use the retired `/v0` renderer. Their `images` setting defaults to `render`; the old value `furni-v0` now means `render`.
+
 ## 1.0.0-beta.1
 
 First public release.

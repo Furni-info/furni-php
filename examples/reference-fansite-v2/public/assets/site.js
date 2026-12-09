@@ -1,5 +1,5 @@
 // Furni Club: a picture that fails to load becomes a placeholder instead of a broken image.
-// The /v0 renderer answers an unknown classname with a transparent 1×1 PNG (status 200), so a
+// A render can answer with a transparent 1×1 image, so a
 // "successful" load that small counts as a failure too. The site works without JavaScript.
 (() => {
   const blank = (img) => img.naturalWidth <= 1 && img.naturalHeight <= 1;

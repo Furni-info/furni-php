@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace FurniClub;
 
 /**
- * Room illustrations for the homepage feature, rendered by Furni.info's experimental `/v0` room
- * renderer from a RoomSpec (a floor plan plus placed furni).
+ * Room illustrations for the homepage feature, rendered by Furni.info's room render
+ * from a RoomSpec (a floor plan plus placed furni).
  *
  * A spec is an arrangement someone composed, not data about the bundle. It is only shown next to
  * the bundle whose items it uses, captioned as an illustration.

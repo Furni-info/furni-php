@@ -23,7 +23,7 @@ return [
     ],
 
     'hotel' => 'nl',              // the default hotel
-    'images' => 'furni-v0',       // 'furni-v0' (experimental public renderer) or 'off'
+    'images' => 'render',         // 'render' (Furni.info's renders, via the SDK) or 'off'
     // 'featured_bundle' => 'rotating_roomdeal460',
 
     // PHP's CA bundle for TLS verification (Windows PHP ships without one); bin/serve.php passes it on.

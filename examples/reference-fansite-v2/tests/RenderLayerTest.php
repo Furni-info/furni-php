@@ -18,7 +18,6 @@ final class RenderLayerTest extends TestCase
         self::assertSame('https://api.furni.info/v1/render/furni/throne.webp', furni_image_url('render', 'https://api.furni.info/v1', 'throne'));
         self::assertSame('https://api.furni.info/v1/render/furni/throne@2x.webp', furni_image_url('render', 'https://api.furni.info/v1', 'throne', 2));
         self::assertSame('/render-proxy.php/render/furni/throne.webp', furni_image_url('render', '/render-proxy.php', 'throne'), 'a proxy base is only a different base');
-        self::assertSame('https://api.furni.info/v0/render/furni/throne@2x.png', furni_image_url('furni-v0', 'ignored', 'throne', 2), 'the interim renderer is unchanged');
         self::assertNull(furni_image_url('off', 'https://api.furni.info/v1', 'throne'));
     }
 
@@ -33,14 +32,14 @@ final class RenderLayerTest extends TestCase
     {
         $url = avatar_image_url('render', 'https://api.furni.info/v1', 'hr-100-61.hd-180-1', 2);
         self::assertSame('https://api.furni.info/v1/render/avatar/hr-100-61.hd-180-1@2x.webp?headonly=1', $url);
-        self::assertNull(avatar_image_url('furni-v0', 'x', 'hr-100-61.hd-180-1'), 'the interim renderer draws no avatars');
         self::assertNull(avatar_image_url('off', 'x', 'hr-100-61.hd-180-1'));
         self::assertNull(avatar_image_url('render', 'x', ''), 'no figure, no picture: the initials disc stays');
     }
 
     public function test_the_image_source_setting(): void
     {
-        self::assertSame('furni-v0', site_config_from([], [])['image_source'], 'the default until /v1 renders are live');
+        self::assertSame('render', site_config_from([], [])['image_source'], 'the default');
+        self::assertSame('render', site_config_from(['images' => 'furni-v0'], [])['image_source'], 'the retired name means render');
         self::assertSame('render', site_config_from(['images' => 'render'], [])['image_source']);
         self::assertSame('off', site_config_from(['images' => 'off'], [])['image_source']);
         self::assertSame('off', site_config_from(['images' => 'banana'], [])['image_source'], 'anything else is off, never a guess');

@@ -1,5 +1,5 @@
 {
-    "_about": "SAMPLE DATA for fixture mode. Invented for offline previews: shaped like Furni.info responses, but names, years, prices, counts and dates are illustrative, not observations. Classnames are real Habbo classnames so that the optional /v0 render images show something.",
+    "_about": "SAMPLE DATA for fixture mode. Invented for offline previews: shaped like Furni.info responses, but names, years, prices, counts and dates are illustrative, not observations. Classnames are real Habbo classnames so that the render images show something.",
     "as_of": "2026-09-26T06:00:00Z",
     "items": [
         {"cn": "throne", "names": {"com": "Throne", "nl": "Troon", "de": "Thron"}, "desc": {"com": "Important Habbos only", "nl": "Alleen voor belangrijke Habbo's"}, "category": "chair", "line": "rare", "rare": false, "year": 2001, "seen": "2026-01-30T00:00:00Z", "rev": 61856, "revs": 3, "sit": true, "dirs": [2, 4], "dims": [1, 1, 1]},

@@ -88,7 +88,7 @@ use the environment or a dotenv file. No page prints a key, a header or a token.
 | `erasure_dir` | | Where the erasure job keeps the erased Habbos' ids, its position and its last run (default `var/erasures`) |
 | | `FURNI_STUDIO_SAVE` | `1` turns on saved rooms in the room studio (a keyed write, cost 3, the app's stored-room quota). Off by default; then only this site's own forms with their token work |
 | `hotel` | | The default hotel (`nl`, `com`, `de`, `es`, `fr`, `fi`, `it`, `br`, `tr`) |
-| `images` | | `furni-v0` (Furni.info's experimental renderer, the default until the `/v1` renders are live), `render` (the SDK's `render()` builders: stills, @2x, avatars from the card's own figure) or `off` |
+| `images` | | `render` (the default: the SDK's `render()` builders: stills, @2x, avatars from the card's own figure) or `off`. The old value `furni-v0` now means `render` |
 | `featured_bundle` | | The bundle the homepage shows |
 | `ca_bundle` | | PHP's CA bundle, where PHP ships without one (Windows; untested on Linux CI) |
 | `feed_dir` | | Where the Live market page keeps its feed position (default `var/feed`) |
@@ -530,7 +530,7 @@ These pages count things that are easy to mix up, so `lib/stats.php` keeps them 
 The pages: `badges.php` (filters: name or code, rarity, kind; "Rarest first" by Habbo's count),
 `badge.php` (two requests), `clothing.php` (three requests, linked from `item.php` for clothing),
 `clothing-popular.php` and `leaderboards.php` (one request each, linked from `hotel.php`). Badge
-pictures are not mirrored: no badge art is shown. Badges and furni are different cases: this site hotlinks only Furni.info's own `/v0` furni renders (see *Pictures and fonts*), never Habbo's or another host's pictures, and there is no render for badge art yet.
+pictures are not mirrored: no badge art is shown. Badges and furni are different cases: this site hotlinks only Furni.info's own furni renders (see *Pictures and fonts*), never Habbo's or another host's pictures, and there is no render for badge art yet.
 
 **Fixture mode** answers from the SDK's `Furni\Testing\BadgeFixtures` (without art, the realistic case)
 and `Furni\Testing\StatsFixtures`, on every hotel.
@@ -579,8 +579,7 @@ the position persists, a stopped run resumes, a gap clears people).
 
 ## Pictures and fonts
 
-The same as V1. Pictures come from Furni.info's experimental `/v0` renderer (an
-interim source), with a placeholder when one fails. The display font is Ubuntu Habbo if the
+The same as V1. Pictures come from Furni.info's renders (`render()` URLs built by the SDK), with a placeholder when one fails. The display font is Ubuntu Habbo if the
 visitor has it installed, otherwise Chakra Petch (SIL OFL, licence included). Habbo artwork is ©
 Sulake.
 

@@ -88,11 +88,10 @@ something, not when Habbo published it.
 
 ## Pictures and fonts
 
-- **Pictures** come from Furni.info's **experimental `/v0` renderer** (`api.furni.info/v0/render/…`).
-  It's public, needs no key, and marks its responses `X-Api-Unstable`. The Furni.info team approved it as an
-  interim source: this example does not use the SDK's render builders. The visitor's browser loads the
-  images directly. They are not SDK requests and cost no quota. When a render fails, including the
-  renderer's transparent 1×1 answer for unknown furni, a placeholder is shown. Set
+- **Pictures** come from Furni.info's renders (`api.furni.info/v1/render/…`), as URLs the SDK's
+  `render()` builders make. They need no key. The visitor's browser loads the images directly.
+  They are not SDK requests and cost no quota. When a render fails, including a transparent 1×1
+  answer for unknown furni, a placeholder is shown. Set
   `'images' => 'off'` for placeholders only. The source is one class, `src/Imagery.php`.
 - The homepage's room illustration (fixture mode) is a RoomSpec the Furni.info team composed. It's shown only
   next to the bundle whose furni it places, captioned as an illustration.

@@ -28,7 +28,7 @@ page_start('About Furni Club');
   <?php endif ?>
 
   <h2>Pictures</h2>
-  <p>Furni pictures are drawn by Furni.info’s <em>experimental</em> lab renderer, a preview of a feature that isn’t part of the stable API yet. If one is missing you’ll see a placeholder. Habbo, its furni and their artwork are © Sulake. Furni Club isn’t affiliated with or endorsed by Sulake.</p>
+  <p>Furni pictures are drawn by Furni.info’s renderer. If one is missing you’ll see a placeholder. Habbo, its furni and their artwork are © Sulake. Furni Club isn’t affiliated with or endorsed by Sulake.</p>
 
   <h2>For developers</h2>
   <p>Each page is one PHP file in <code>public/</code> that reads its input, asks the SDK, and renders HTML. Open <strong>How this page works</strong> at the bottom of a page to see the code that ran, and what it cost.</p>

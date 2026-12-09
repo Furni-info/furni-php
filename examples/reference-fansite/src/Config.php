@@ -20,9 +20,6 @@ final class Config
     public const MODE_FIXTURE = 'fixture';
     public const MODE_LIVE = 'live';
 
-    /** Furni.info's temporary, public, unstable render host (see README "Images"). */
-    public const LAB_RENDER_BASE = 'https://api.furni.info/v0/render';
-
     /**
      * @param array<string, string> $headers
      * @param list<string>          $problems
@@ -115,14 +112,15 @@ final class Config
             $hotel = Hotel::NL;
         }
 
-        $images = $config['images'] ?? 'furni-v0';
+        // 'render' (the default): the SDK's render() URLs at the API host (sample mode: the public API's, keyless).
+        // 'furni-v0', the retired experimental renderer's old name, now means 'render'. 'off': placeholders only.
+        $images = $config['images'] ?? 'render';
         $imageBase = match (true) {
-            $images === 'furni-v0' => self::LAB_RENDER_BASE,
-            $images === 'off' || $images === false => null,
+            $images === 'render' || $images === 'furni-v0' => $mode === self::MODE_LIVE ? $baseUrl : SdkConfig::DEFAULT_BASE_URL,
             default => null,
         };
-        if (! in_array($images, ['furni-v0', 'off', false], true)) {
-            $problems[] = 'images must be "furni-v0" or "off".';
+        if (! in_array($images, ['render', 'furni-v0', 'off', false], true)) {
+            $problems[] = 'images must be "render" or "off".';
         }
 
         $featured = is_array($config['featured'] ?? null) ? $config['featured'] : [];

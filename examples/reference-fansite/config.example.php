@@ -32,12 +32,12 @@ return [
     // The hotel visitors see first: nl, com, de, es, fr, fi, it, br or tr.
     'hotel' => 'nl',
 
-    // 'furni-v0': pictures from Furni.info's experimental, public /v0 renderer (no key; loaded by
-    //             the visitor's browser, not by the SDK). 'off': placeholders only.
-    'images' => 'furni-v0',
+    // 'render': pictures from Furni.info's renders, as URLs the SDK builds (no key; loaded by the
+    //           visitor's browser, not by the SDK). 'off': placeholders only.
+    'images' => 'render',
 
     // The homepage's featured bundle, by code. Leave it out to feature the newest bundle seen
-    // in the shop. 'room_spec' (optional) is a /v0 RoomSpec illustration. It is only shown when
+    // in the shop. 'room_spec' (optional) is a RoomSpec illustration. It is only shown when
     // it places nothing but this bundle's furni.
     // 'featured' => ['bundle' => 'rotating_roomdeal460', 'room_spec' => null],
 

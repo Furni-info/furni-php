@@ -5,8 +5,7 @@ declare(strict_types=1);
 /*
  * Pictures. Furni, avatars and (later) badges are images the visitor's browser loads from Furni.info's
  * render routes, keyless: the SDK builds the canonical URL (`render()`), and no key, header or Habbo
- * name ever goes into one. Three sources (config `images`):
- *   - 'furni-v0': Furni.info's experimental renderer, the interim source until /v1 renders are live;
+ * name ever goes into one. Two sources (config `images`):
  *   - 'render':   the SDK's render() builders, at the API (or, in sample mode, this site's sample route);
  *   - 'off':      no pictures.
  */
@@ -20,9 +19,6 @@ use Furni\Exceptions\FurniException;
 use Furni\Render\BadgeArtFormat;
 use Furni\Render\Render;
 
-/** Furni.info's experimental, public render host (an interim picture source). */
-const RENDER_BASE = 'https://api.furni.info/v0/render';
-
 /**
  * A furni's picture URL for a source and base, or null when pictures are off. The still is always a
  * webp on the render routes (an animation is a separate, explicit apng or gif).
@@ -30,7 +26,6 @@ const RENDER_BASE = 'https://api.furni.info/v0/render';
 function furni_image_url(string $source, string $renderBase, string $classname, int $scale = 1): ?string
 {
     return match ($source) {
-        'furni-v0' => RENDER_BASE.'/furni/'.rawurlencode($classname).($scale > 1 ? '@'.$scale.'x' : '').'.png',
         'render' => Render::at($renderBase)->furni($classname)->scale($scale)->url(),
         default => null,
     };
@@ -46,7 +41,7 @@ function furni_image(string $classname, int $scale = 1): ?string
 
 /**
  * The same picture at 1x and 2x for a sharp screen, as an `srcset`; null when the source has no sizes
- * (pictures off, or the interim renderer).
+ * (pictures off).
  */
 function furni_srcset(string $classname): ?string
 {
@@ -77,11 +72,10 @@ function avatar_image_url(string $source, string $renderBase, string $figure, in
 function pictures_note(): string
 {
     return match (site_config()['image_source']) {
-        'off' => 'Pictures are switched off.',
         'render' => is_fixture_mode()
             ? 'Pictures: labelled placeholders, drawn by this site in sample mode.'
             : 'Pictures: Furni.info’s renders.',
-        default => 'Pictures: Furni.info’s experimental lab renderer.',
+        default => 'Pictures are switched off.',
     };
 }
 

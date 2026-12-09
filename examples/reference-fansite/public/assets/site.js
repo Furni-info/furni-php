@@ -17,7 +17,7 @@
       fail(img);
     }
   }, true);
-  // The /v0 renderer answers an unknown classname with a transparent 1×1 PNG (status 200), so a
+  // A render can answer with a transparent 1×1 PNG (status 200), so a
   // "successful" load that is that small counts as a failure too.
   const blank = (img) => img.naturalWidth <= 1 && img.naturalHeight <= 1;
   document.addEventListener('load', (event) => {

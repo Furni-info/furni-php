@@ -312,7 +312,7 @@ function studio_common_fields(array $in): string
 /** A studio page's note when pictures aren't set to the render source: the studio draws nothing else. */
 function studio_needs_render(): ?string
 {
-    return site_config()['image_source'] === 'render' ? null : 'The studio draws with the render routes, so it needs the pictures set to “render” (config `images`). Until the /v1 renders are live, it is a sample-mode page.';
+    return site_config()['image_source'] === 'render' ? null : 'The studio draws with the render routes, so it needs the pictures set to “render” (config `images`).';
 }
 
 // ---- rooms ----------------------------------------------------------------------------------------
