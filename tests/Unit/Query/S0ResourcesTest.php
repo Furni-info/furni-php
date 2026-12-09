@@ -12,6 +12,8 @@ use Furni\Exceptions\UnexpectedResponseException;
 use Furni\Furni;
 use Furni\Hotel;
 use Furni\HotelData;
+use Furni\Http\Headers;
+use Furni\Http\Response;
 use Furni\Profile;
 use Furni\RelationState;
 use Furni\Testing\MockResponse;
@@ -37,6 +39,19 @@ final class S0ResourcesTest extends TestCase
         self::assertSame('2026-09-17T10:00:05+00:00', $health->checkedAt->format(DATE_ATOM));
         self::assertNull($health->dataset('market'));
         self::assertSame('degraded', $health->raw()['api']);
+    }
+
+    public function test_a_deprecation_the_server_announces_reaches_the_result(): void
+    {
+        $transport = new MockTransport(static fn(): Response => new Response(
+            200,
+            new Headers(['Content-Type' => 'application/json', 'Deprecation' => '@1796083200', 'Sunset' => 'Mon, 04 Jan 2027 00:00:00 GMT', 'Link' => '<https://docs.furni.info/changelog>; rel="deprecation"']),
+            (string) file_get_contents(__DIR__.'/../../Fixtures/meta.quota.json'),
+        ));
+        $quota = Furni::client('k', transport: $transport)->meta()->quota()->get();
+
+        self::assertSame('2027-01-04', $quota->deprecation()?->sunsetAt?->format('Y-m-d'));
+        self::assertSame('https://docs.furni.info/changelog', $quota->response()->deprecation()?->link);
     }
 
     public function test_quota(): void

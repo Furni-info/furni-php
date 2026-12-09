@@ -147,6 +147,15 @@ final class ResponseInfo
         return $this->rateLimit()->cost;
     }
 
+    /**
+     * The deprecation notice this response carried (`Deprecation`, `Sunset`, `Link; rel="deprecation"`),
+     * or null. The old behaviour keeps working until `sunsetAt`: read this before it stops.
+     */
+    public function deprecation(): ?Deprecation
+    {
+        return Deprecation::fromHeaders($this->response->headers);
+    }
+
     /** What this response said about rate limits (see RateLimitSnapshot for the authority rules). */
     public function rateLimit(): RateLimitSnapshot
     {

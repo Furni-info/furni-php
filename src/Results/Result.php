@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Furni\Results;
 
 use Furni\Execution\ExecutionReport;
+use Furni\Http\Deprecation;
 use Furni\Http\ResponseInfo;
 use Furni\Meta\Meta;
 
@@ -30,6 +31,12 @@ abstract readonly class Result
     public function response(): ResponseInfo
     {
         return $this->context->response;
+    }
+
+    /** The deprecation notice the response carried, or null (see {@see Deprecation}). */
+    public function deprecation(): ?Deprecation
+    {
+        return $this->context->response->deprecation();
     }
 
     public function execution(): ExecutionReport

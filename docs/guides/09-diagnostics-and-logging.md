@@ -93,8 +93,23 @@ cache hit (no attempt at all) and for a coalesced request (it made no transfer o
 reused connection reports connect and TLS near 0, which is what they took.
 
 For one response rather than the whole call, use `response()`: `status()`, `requestId()`, `cost()`,
-`cache()`, `attempts()`, `attemptLog()`, `coalesced()`, `rateLimit()`. Every relation value has its
-own `response()` too.
+`cache()`, `attempts()`, `attemptLog()`, `coalesced()`, `rateLimit()`, `deprecation()`. Every relation
+value has its own `response()` too.
+
+### Deprecations
+
+When a route or behaviour you used is deprecated, the response says so (`Deprecation`, `Sunset` and
+a `Link` with `rel="deprecation"`). `$result->deprecation()` returns it, or null:
+
+```php
+$notice = $client->hotel(Hotel::NL)->furni()->item('rare_dragonlamp')->get()->deprecation();
+if ($notice !== null) {
+    $log->warning('Deprecated until '.$notice->sunsetAt?->format('Y-m-d').': '.$notice->link);
+}
+```
+
+`deprecatedAt`, `sunsetAt` and `link` are each null when the response did not give them. The old
+behaviour keeps working until `sunsetAt`; `$client->meta()->changelog()` lists every change.
 
 ## While it runs: events
 
