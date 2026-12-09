@@ -108,7 +108,7 @@ $client->composedRooms()->delete($saved->room->id);
   `A-Za-z0-9_.:-`. A violation throws the same exception the server's answer would (`TooManyItemsException`,
   `TooManyWallItemsException`, `MetaTooLargeException`, `InvalidMetaException`, `InvalidCustomIdException`,
   `PayloadTooLargeException`); the message says it was checked locally. The server stays authoritative.
-- The server's own refusals: `SceneTooLargeException` (over 4096×4096), `InvalidSpecException` (`avatars[]`
+- The server's own refusals: `SceneTooLargeException` (over 4096×4096), `UnknownLandscapeException` (a well-formed `decor.landscape` id naming no plane), `InvalidSpecException` (`avatars[]`
   is rejected in V1), `QuotaExceededException` (the per-app stored-room quota; `delete()` unused rooms;
   `$client->meta()->quota()->get()->limits->storedRooms` reports the number).
 - `get()` of an id that is not yours is `404 unknown-room` (`NotFoundException`).

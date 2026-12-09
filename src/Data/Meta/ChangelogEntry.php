@@ -26,7 +26,9 @@ final readonly class ChangelogEntry
         /** The endpoint path or `meta.*` block concerned, e.g. "/hotels/{hotel}/presence". */
         public string $path,
         public string $summary,
-        /** For deprecations: when the deprecated contract is removed. */
+        /** True when a client written to the previous contract can stop working; stated on every entry. */
+        public bool $breaking,
+        /** For deprecations: when the old behaviour may stop; for a breaking removal or change: when it took or takes effect. */
         public ?DateTimeImmutable $sunsetAt,
         private array $raw,
     ) {}
@@ -39,6 +41,7 @@ final readonly class ChangelogEntry
             kind: $r->enum('kind', ChangelogKind::class),
             path: $r->string('path'),
             summary: $r->string('summary'),
+            breaking: $r->bool('breaking'),
             sunsetAt: $r->nullableTimestamp('sunset_at'),
             raw: $r->data(),
         );

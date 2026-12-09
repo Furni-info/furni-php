@@ -7,7 +7,6 @@ namespace Furni\Tests\Unit\Query;
 use Furni\Enums\AvailabilityReason;
 use Furni\Enums\CoverageState;
 use Furni\Enums\HealthStatus;
-use Furni\Enums\Tier;
 use Furni\Exceptions\DataUnavailableException;
 use Furni\Exceptions\UnexpectedResponseException;
 use Furni\Furni;
@@ -46,7 +45,7 @@ final class S0ResourcesTest extends TestCase
 
         self::assertSame(5, $quota->app->id);
         self::assertSame('secret', $quota->key->exposure);
-        self::assertSame(Tier::Partner, $quota->tier);
+        self::assertSame('partner', $quota->tier);
         self::assertSame(8.0, $quota->limits->burstRefillPerSecond);
         self::assertSame(1, $quota->burst->fullInSeconds);
         self::assertSame(203, $quota->usageToday->cost);
@@ -286,7 +285,9 @@ final class S0ResourcesTest extends TestCase
         self::assertSame(\Furni\Enums\ChangelogKind::Added, $entry->kind);
         self::assertSame('errors/not-acceptable', $entry->path);
         self::assertNull($entry->sunsetAt);
+        self::assertFalse($entry->breaking);
         self::assertSame('v1-draft.3', $page->toArray()[1]->version);
+        self::assertTrue($page->toArray()[1]->breaking);
         self::assertSame(\Furni\Enums\CadenceClass::Batch, $page->meta()->freshness->cadenceClass);
     }
 }

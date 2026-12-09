@@ -140,7 +140,7 @@ final class DiagnosticsSafetyTest extends TestCase
                 $client->hotel(Hotel::COM)->furni()->search('angel')->with(FurniData::Revisions)->list()->execution()->summary(),
                 $client->furni()->find('missing') === null,
                 $client->furni()->find('missing') === null,
-                $client->meta()->quota()->get()->tier->value,
+                $client->meta()->quota()->get()->tier,
                 $client->concurrently(static fn() => $client->meta()->health()->get()->api->value, static fn() => $client->furni()->get('hc_chr')->classname)->toArray(),
             ];
 

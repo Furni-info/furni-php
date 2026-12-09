@@ -10,7 +10,6 @@ use Furni\Data\Meta\QuotaApp;
 use Furni\Data\Meta\QuotaKey;
 use Furni\Data\Meta\QuotaLimits;
 use Furni\Data\Meta\QuotaUsage;
-use Furni\Enums\Tier;
 use Furni\Hydration\Reader;
 use Furni\Results\Result;
 use Furni\Results\ResultContext;
@@ -28,7 +27,8 @@ final readonly class Quota extends Result
     private function __construct(
         public QuotaApp $app,
         public QuotaKey $key,
-        public Tier $tier,
+        /** The key's tier name: an open string (read limits from `$limits`, not from the name). */
+        public string $tier,
         public QuotaLimits $limits,
         public BurstBucket $burst,
         public QuotaUsage $usageToday,
@@ -45,7 +45,7 @@ final readonly class Quota extends Result
         return new self(
             app: QuotaApp::fromReader($r->object('app')),
             key: QuotaKey::fromReader($r->object('key')),
-            tier: $r->enum('tier', Tier::class),
+            tier: $r->string('tier'),
             limits: QuotaLimits::fromReader($r->object('limits')),
             burst: BurstBucket::fromReader($r->object('burst')),
             usageToday: QuotaUsage::fromReader($r->object('usage_today')),

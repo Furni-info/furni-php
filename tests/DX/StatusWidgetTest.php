@@ -54,7 +54,7 @@ final class StatusWidgetTest extends FansiteTestCase
 
         self::assertSame(2, $this->transport->sentCount(), 'private, no-store: every get() asks the server');
         self::assertSame(118, $quota->burst->remaining);
-        self::assertSame('partner', $quota->tier->value);
+        self::assertSame('partner', $quota->tier);
         self::assertSame(250000, $quota->limits->dailyRequests);
     }
 

@@ -35,6 +35,7 @@ final class ExceptionMapper
         'no-art-at-size' => NoArtAtSizeException::class,
         'ambiguous-identifier' => AmbiguousIdentifierException::class,
         'scene-too-large' => SceneTooLargeException::class,
+        'unknown-landscape' => UnknownLandscapeException::class,
         'too-many-items' => TooManyItemsException::class,
         'too-many-wall-items' => TooManyWallItemsException::class,
         'invalid-custom-id' => InvalidCustomIdException::class,

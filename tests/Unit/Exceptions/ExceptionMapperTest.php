@@ -35,6 +35,7 @@ use Furni\Exceptions\TemporarilyUnavailableException;
 use Furni\Exceptions\TooManyItemsException;
 use Furni\Exceptions\TooManyWallItemsException;
 use Furni\Exceptions\UnauthorizedException;
+use Furni\Exceptions\UnknownLandscapeException;
 use Furni\Exceptions\UnknownParameterException;
 use Furni\Exceptions\UnprocessableException;
 use Furni\Http\Headers;
@@ -62,6 +63,7 @@ final class ExceptionMapperTest extends TestCase
             [409, 'ambiguous-identifier', AmbiguousIdentifierException::class],
             [422, 'no-art-at-size', NoArtAtSizeException::class],
             [422, 'scene-too-large', SceneTooLargeException::class],
+            [422, 'unknown-landscape', UnknownLandscapeException::class],
             [422, 'too-many-items', TooManyItemsException::class],
             [422, 'too-many-wall-items', TooManyWallItemsException::class],
             [422, 'invalid-custom-id', InvalidCustomIdException::class],
@@ -110,9 +112,9 @@ final class ExceptionMapperTest extends TestCase
         self::assertSame($status, $e->status());
     }
 
-    public function test_the_registry_has_55_slugs(): void
+    public function test_the_registry_has_56_slugs(): void
     {
-        self::assertCount(55, iterator_to_array(self::registry()));
+        self::assertCount(56, iterator_to_array(self::registry()));
     }
 
     public function test_problem_and_request_id_are_preserved(): void

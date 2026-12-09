@@ -57,6 +57,7 @@ final class SyntheticChangelog
                 'kind' => $kind,
                 'path' => "/synthetic/{$i}",
                 'summary' => "Synthetic entry {$i}.",
+                'breaking' => $kind === 'removed',
                 'sunset_at' => $kind === 'deprecated' ? gmdate('Y-m-d\TH:i:s\Z', 1_800_000_000 + $i) : null,
             ];
         }

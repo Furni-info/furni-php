@@ -15,6 +15,7 @@ use Furni\Exceptions\SceneTooLargeException;
 use Furni\Exceptions\SecretKeyRequiredException;
 use Furni\Exceptions\TooManyItemsException;
 use Furni\Exceptions\TooManyWallItemsException;
+use Furni\Exceptions\UnknownLandscapeException;
 use Furni\Furni;
 use Furni\Http\Request;
 use Furni\Http\Response;
@@ -124,6 +125,7 @@ final class ComposedRoomsTest extends TestCase
         $cases = [
             [403, 'secret-key-required', SecretKeyRequiredException::class],
             [422, 'scene-too-large', SceneTooLargeException::class],
+            [422, 'unknown-landscape', UnknownLandscapeException::class],
             [429, 'quota-exceeded', QuotaExceededException::class],
             [413, 'payload-too-large', PayloadTooLargeException::class],
             [404, 'unknown-room', NotFoundException::class],

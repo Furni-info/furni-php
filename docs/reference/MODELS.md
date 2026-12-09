@@ -1616,7 +1616,8 @@ One entry of the machine-readable contract changelog (schema 08 `ChangelogEntry`
 | `kind` | `ChangelogKind` |  |
 | `path` | `string` | The endpoint path or `meta.*` block concerned, e.g. "/hotels/{hotel}/presence". |
 | `summary` | `string` |  |
-| `sunsetAt` | `?DateTimeImmutable` | For deprecations: when the deprecated contract is removed. |
+| `breaking` | `bool` | True when a client written to the previous contract can stop working; stated on every entry. |
+| `sunsetAt` | `?DateTimeImmutable` | For deprecations: when the old behaviour may stop; for a breaking removal or change: when it took or takes effect. |
 
 ### CoverageRow
 
@@ -2814,7 +2815,7 @@ The caller's full limit picture and live usage (`/meta/quota`): the source of tr
 |---|---|---|
 | `app` | `QuotaApp` |  |
 | `key` | `QuotaKey` |  |
-| `tier` | `Tier` |  |
+| `tier` | `string` | The key's tier name: an open string (read limits from `$limits`, not from the name). |
 | `limits` | `QuotaLimits` |  |
 | `burst` | `BurstBucket` |  |
 | `usageToday` | `QuotaUsage` |  |

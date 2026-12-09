@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: 'furni.info API'
   version: v1
-  description: "Furni.info API, version 1.\n\nFurni.info is not affiliated with, endorsed, sponsored, or specifically approved by Sulake Oy or its Affiliates. Furni.info may use the trademarks and other intellectual property of Habbo, which is permitted under Habbo Fan Site Policy.\n\nContact: support@furni.info"
+  description: "The Furni.info API, version 1.\\n\\nDocumentation: https://docs.furni.info\n\nFurni.info is not affiliated with, endorsed, sponsored, or specifically approved by Sulake Oy or its Affiliates. Furni.info may use the trademarks and other intellectual property of Habbo, which is permitted under Habbo Fan Site Policy.\n\nContact: support@furni.info"
   contact:
     email: support@furni.info
 servers:
@@ -11267,15 +11267,15 @@ paths:
         -
           name: population
           cost: 0
-          description: 'HotelPopulation per hotel from the hotel summary model (S5).'
+          description: 'HotelPopulation per hotel from the hotel summary model.'
         -
           name: market
           cost: 0
-          description: 'HotelMarket per hotel from the hotel summary model (S5).'
+          description: 'HotelMarket per hotel from the hotel summary model.'
         -
           name: activity
           cost: 0
-          description: 'HotelActivity per hotel from the hotel summary model (S5).'
+          description: 'HotelActivity per hotel from the hotel summary model.'
   '/hotels/{hotel}':
     get:
       operationId: hotels.show
@@ -25506,7 +25506,7 @@ paths:
   /meta/changelog:
     get:
       operationId: meta.changelog
-      summary: 'Machine-readable contract changelog: additions, changes, deprecations with sunset dates, removals.'
+      summary: 'Machine-readable contract changelog: additions, changes, deprecations with sunset dates, removals, each stating whether it breaks.'
       tags:
         - meta
       parameters:
@@ -31456,6 +31456,7 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - unknown-landscape
             - scene-too-large
           headers:
             X-Error:
@@ -31465,6 +31466,7 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - unknown-landscape
                   - scene-too-large
         429:
           description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
@@ -31818,6 +31820,7 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - unknown-landscape
             - scene-too-large
           headers:
             X-Error:
@@ -31827,6 +31830,7 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - unknown-landscape
                   - scene-too-large
         429:
           description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
@@ -31905,7 +31909,7 @@ paths:
       x-furni-binary: true
       requestBody:
         required: false
-        description: 'The RoomSpec (schemas/09). Real rooms exceed URL limits: POST them. At most 524288 bytes.'
+        description: 'The RoomSpec. Real rooms exceed URL limits: POST them. At most 524288 bytes.'
         content:
           application/json:
             schema:
@@ -32546,6 +32550,7 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - unknown-landscape
             - scene-too-large
           headers:
             X-Error:
@@ -32555,6 +32560,7 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - unknown-landscape
                   - scene-too-large
         423:
           description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
@@ -32943,6 +32949,7 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - unknown-landscape
             - scene-too-large
           headers:
             X-Error:
@@ -32952,6 +32959,7 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - unknown-landscape
                   - scene-too-large
         429:
           description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
@@ -33311,6 +33319,7 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - unknown-landscape
             - scene-too-large
           headers:
             X-Error:
@@ -33320,6 +33329,7 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - unknown-landscape
                   - scene-too-large
         429:
           description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
@@ -33398,7 +33408,7 @@ paths:
       x-furni-binary: true
       requestBody:
         required: false
-        description: 'The RoomSpec (schemas/09). Real rooms exceed URL limits: POST them. At most 524288 bytes.'
+        description: 'The RoomSpec. Real rooms exceed URL limits: POST them. At most 524288 bytes.'
         content:
           application/json:
             schema:
@@ -34209,6 +34219,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
           x-furni-slugs:
             - invalid-spec
+            - unknown-landscape
             - too-many-items
             - too-many-wall-items
             - invalid-custom-id
@@ -34989,7 +35000,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -35059,7 +35070,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -35164,7 +35175,7 @@ components:
                 - integer
                 - 'null'
           additionalProperties: false
-          description: 'For every ACH_ code : base and level parsed from the code; level null when the code carries none.'
+          description: 'For every ACH_ code: base and level parsed from the code; level null when the code carries none.'
           x-furni-provenance: derived
         image:
           type:
@@ -35384,7 +35395,7 @@ components:
                 - integer
                 - 'null'
           additionalProperties: false
-          description: 'For every ACH_ code : base and level parsed from the code; level null when the code carries none.'
+          description: 'For every ACH_ code: base and level parsed from the code; level null when the code carries none.'
           x-furni-provenance: derived
         image:
           type:
@@ -35766,6 +35777,7 @@ components:
         - kind
         - path
         - summary
+        - breaking
         - sunset_at
       properties:
         date:
@@ -35786,13 +35798,16 @@ components:
           description: 'Endpoint path or meta.* block.'
         summary:
           type: string
+        breaking:
+          type: boolean
+          description: 'True when a client written to the previous contract can stop working. Stated on every entry, never inferred.'
         sunset_at:
           type:
             - string
             - 'null'
           format: date-time
           pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
-          description: 'For `deprecated`.'
+          description: 'For `deprecated`: the earliest date the old behaviour may stop. For a `removed` or `changed` entry with `breaking: true`: the date it took or takes effect.'
       additionalProperties: false
     ClothingDetail:
       type: object
@@ -36310,7 +36325,7 @@ components:
       properties:
         spec:
           type: object
-          description: 'A RoomSpec (schemas/09). items ≤ 2,000, wallItems ≤ 500; avatars[] is rejected.'
+          description: 'A RoomSpec. items ≤ 2,000, wallItems ≤ 500; avatars[] is rejected.'
         custom_id:
           type:
             - string
@@ -37080,7 +37095,7 @@ components:
           type:
             - string
             - 'null'
-          description: "URL reference template with `{seq}`, relative by default , resolved against the head's URL; absolute only on the head's own origin."
+          description: "URL reference template with `{seq}`, relative by default, resolved against the head's URL; absolute only on the head's own origin."
       additionalProperties: false
     FeedEvent:
       oneOf:
@@ -38155,7 +38170,7 @@ components:
             is_clothing:
               type: boolean
           additionalProperties: false
-          description: ' short set.'
+          description: 'The short capability set.'
           x-furni-provenance: derived
         release_year:
           type:
@@ -38210,7 +38225,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null when unknown (U27).'
+          description: 'The group: name and badge_code always present, null when unknown.'
         timing:
           $ref: '#/components/schemas/Timing'
           description: 'basis is mandatory; consumers filtering by time use latest as the guaranteed upper bound.'
@@ -38225,7 +38240,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -38296,7 +38311,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null when unknown (U27).'
+          description: 'The group: name and badge_code always present, null when unknown.'
         timing:
           $ref: '#/components/schemas/Timing'
           description: 'basis is mandatory; consumers filtering by time use latest as the guaranteed upper bound.'
@@ -38311,7 +38326,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -38636,7 +38651,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null when unknown (U27).'
+          description: 'The group: name and badge_code always present, null when unknown.'
         timing:
           $ref: '#/components/schemas/Timing'
           description: 'basis is mandatory; consumers filtering by time use latest as the guaranteed upper bound.'
@@ -38651,7 +38666,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -38722,7 +38737,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null when unknown (U27).'
+          description: 'The group: name and badge_code always present, null when unknown.'
         timing:
           $ref: '#/components/schemas/Timing'
           description: 'basis is mandatory; consumers filtering by time use latest as the guaranteed upper bound.'
@@ -38737,7 +38752,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -39099,7 +39114,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: 'schema 01 HotelPopulation; embedded when ?include=population (S5).'
+          description: 'HotelPopulation; embedded when ?include=population.'
           x-furni-provenance: derived
           x-furni-group: population
         presence:
@@ -39141,7 +39156,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: 'schema 01 HotelMarket; embedded when ?include=market (S5).'
+          description: 'HotelMarket; embedded when ?include=market.'
           x-furni-provenance: derived
           x-furni-group: market
         activity:
@@ -39166,7 +39181,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: 'schema 01 HotelActivity : tracked users seen online in the last 24 h / 7 d from the presence poller; not_collected active-counts-not-started until the poller publishes them.'
+          description: 'HotelActivity: tracked users seen online in the last 24 h / 7 d from the presence poller; not_collected active-counts-not-started until the poller publishes them.'
           x-furni-provenance: derived
           x-furni-group: activity
       additionalProperties: false
@@ -39635,7 +39650,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -39703,7 +39718,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -39781,7 +39796,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -40041,7 +40056,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -40119,7 +40134,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -40176,7 +40191,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -40233,7 +40248,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -40301,7 +40316,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -40608,7 +40623,7 @@ components:
               $ref: '#/components/schemas/PriceHead'
             -
               type: 'null'
-          description: 'PriceHead on the requested hotel with its state (S2); null without ?hotel=, for a base body part, or when the item has no head there.'
+          description: 'PriceHead on the requested hotel with its state; null without ?hotel=, for a base body part, or when the item has no head there.'
           x-furni-provenance: fact
       additionalProperties: false
     OwnerEvent:
@@ -40965,7 +40980,7 @@ components:
           x-furni-provenance: fact
         freshness:
           $ref: '#/components/schemas/PriceHeadFreshness'
-          description: 'as_of = the last stamped observation; cadence_s = the item cadence (60–21600) or null; next_expected_at is always null; verified_at = the latest look of any outcome, null.'
+          description: 'as_of = the last stamped observation; cadence_s = the item cadence (60–21600) or null; next_expected_at is always null; verified_at = the latest look of any outcome, null until the source reports when it last checked.'
           x-furni-provenance: observed
       additionalProperties: false
     PriceHeadFreshness:
@@ -41018,7 +41033,7 @@ components:
           format: date-time
           pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
       additionalProperties: false
-      description: 'OBJECTS PriceHead freshness: Freshness plus verified_at (null until the source supplies the last look).'
+      description: "A PriceHead's freshness: Freshness plus verified_at (null until the source supplies the last look)."
     PriceHistoryPoint:
       type: object
       required:
@@ -41121,7 +41136,7 @@ components:
           x-furni-provenance: fact
         freshness:
           $ref: '#/components/schemas/PriceHeadFreshness'
-          description: "The head's freshness; verified_at null."
+          description: "The head's freshness; verified_at is null until the source reports when it last checked."
           x-furni-provenance: observed
       additionalProperties: false
     Problem:
@@ -41181,6 +41196,7 @@ components:
             - 'https://api.furni.info/errors/no-art-at-size'
             - 'https://api.furni.info/errors/unknown-floor'
             - 'https://api.furni.info/errors/unknown-wall'
+            - 'https://api.furni.info/errors/unknown-landscape'
             - 'https://api.furni.info/errors/scene-too-large'
             - 'https://api.furni.info/errors/too-many-items'
             - 'https://api.furni.info/errors/too-many-wall-items'
@@ -41379,10 +41395,7 @@ components:
           additionalProperties: false
         tier:
           type: string
-          enum:
-            - free
-            - donor
-            - partner
+          description: 'An open string. Documented values: standard, partner. Read what a key may do from `limits` and `burst`, never from the name.'
         limits:
           type: object
           required:
@@ -41747,7 +41760,7 @@ components:
         name:
           type: string
       additionalProperties: false
-      description: ' `kind: clothing` for a clothing item referenced as a furni. A plain Ref omits `name` when not cheaply known, never null.'
+      description: 'A Ref to a catalogue item; `kind: clothing` for a clothing item referenced as a furni. A plain Ref omits `name` when not cheaply known, never null.'
     RenderImage:
       type: object
       required:
@@ -42306,7 +42319,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: "first_seen_at is the earliest observation the API holds: null for a room known from a collected room list until ownership events are served (S4); a room first known through a live lookup carries that lookup's time."
+          description: "first_seen_at is the earliest observation the API holds: null for a room known from a collected room list until ownership events are served; a room first known through a live lookup carries that lookup's time."
           x-furni-provenance: observed
         owner_card:
           oneOf:
@@ -42377,7 +42390,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -42439,7 +42452,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -42493,7 +42506,7 @@ components:
             - string
             - 'null'
       additionalProperties: false
-      description: 'OBJECTS RoomRef (/U27): the typed room Ref carries `name` on every instance, null when no current record is held (a lost room); never substituted from rename history.'
+      description: 'RoomRef: the typed room Ref carries `name` on every instance, null when no current record is held (a lost room); never substituted from rename history.'
     RoomRenamedEvent:
       type: object
       required:
@@ -42533,7 +42546,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -42615,7 +42628,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -42854,7 +42867,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: "first_seen_at is the earliest observation the API holds: null for a room known from a collected room list until ownership events are served (S4); a room first known through a live lookup carries that lookup's time."
+          description: "first_seen_at is the earliest observation the API holds: null for a room known from a collected room list until ownership events are served; a room first known through a live lookup carries that lookup's time."
           x-furni-provenance: observed
       additionalProperties: false
     SearchHit:
@@ -43691,7 +43704,7 @@ components:
           type:
             - string
             - 'null'
-          description: 'Null when the catalogue does not hold the achievement  — never a placeholder.'
+          description: 'Null when the catalogue does not hold the achievement — never a placeholder.'
           x-furni-provenance: fact
         category:
           type:
@@ -43783,7 +43796,7 @@ components:
                 - integer
                 - 'null'
           additionalProperties: false
-          description: 'For every ACH_ code : base and level parsed from the code; level null when the code carries none.'
+          description: 'For every ACH_ code: base and level parsed from the code; level null when the code carries none.'
           x-furni-provenance: derived
         rarity_tier:
           type:
@@ -43854,7 +43867,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -43916,7 +43929,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44106,7 +44119,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44170,7 +44183,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44236,7 +44249,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44265,7 +44278,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null for a group never discovered.'
+          description: 'The group: name and badge_code always present, null for a group never discovered.'
         before:
           type: object
           required:
@@ -44322,7 +44335,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44351,7 +44364,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null for a group never discovered.'
+          description: 'The group: name and badge_code always present, null for a group never discovered.'
         before:
           type: object
           required:
@@ -44408,7 +44421,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44437,7 +44450,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null for a group never discovered.'
+          description: 'The group: name and badge_code always present, null for a group never discovered.'
         before:
           type:
             - object
@@ -44494,7 +44507,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44523,7 +44536,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: 'The group (OBJECTS GroupRef): name and badge_code always present, null for a group never discovered.'
+          description: 'The group: name and badge_code always present, null for a group never discovered.'
         before:
           type: object
           required:
@@ -44580,7 +44593,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44656,7 +44669,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -44724,7 +44737,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -45097,7 +45110,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -45165,7 +45178,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -45231,7 +45244,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -45332,7 +45345,7 @@ components:
             source:
               type: string
           additionalProperties: false
-          description: 'Per-event kind and source ({ observed, furni } on every S4 stream).'
+          description: 'Per-event kind and source ({ observed).'
         type:
           type: string
           enum:
@@ -45826,6 +45839,10 @@ x-furni-errors:
     status: 422
     title: 'Unknown wall'
     type: 'https://api.furni.info/errors/unknown-wall'
+  unknown-landscape:
+    status: 422
+    title: 'Unknown landscape'
+    type: 'https://api.furni.info/errors/unknown-landscape'
   scene-too-large:
     status: 422
     title: 'Scene too large'
