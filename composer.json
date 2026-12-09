@@ -5,6 +5,12 @@
     "license": "MIT",
     "keywords": ["furni", "furni.info", "habbo", "sdk", "api"],
     "homepage": "https://furni.info",
+    "support": {
+        "issues": "https://github.com/Furni-info/furni-php/issues",
+        "source": "https://github.com/Furni-info/furni-php",
+        "docs": "https://docs.furni.info",
+        "security": "https://github.com/Furni-info/furni-php/blob/main/SECURITY.md"
+    },
     "require": {
         "php": "^8.2",
         "ext-json": "*",
