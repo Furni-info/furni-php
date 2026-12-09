@@ -10,6 +10,7 @@ use Furni\Cache\CacheInfo;
 use Furni\Cache\CacheStatus;
 use Furni\Execution\Attempt;
 use Furni\RateLimit\RateLimitSnapshot;
+use Furni\Support\Redactor;
 use JsonException;
 
 /**
@@ -24,7 +25,28 @@ final class ResponseInfo
 
     private ?RateLimitSnapshot $rateLimit = null;
 
-    public function __construct(private readonly Response $response) {}
+    public function __construct(private readonly Response $response, private readonly ?Redactor $redactor = null) {}
+
+    /**
+     * What `print_r()` and `var_dump()` show: the body and every header value are scrubbed of
+     * credentials, so a dumped exception or result never carries the key. The accessors
+     * ({@see body()}, {@see header()}, {@see json()}) keep exactly what was received. (`var_export()`
+     * ignores this method and shows the raw response: never export an exception to a log.)
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        $redactor = $this->redactor ?? Redactor::shapeOnly();
+
+        return [
+            'status' => $this->response->status,
+            'headers' => array_map(static fn(array $values): array => array_map($redactor->scrub(...), $values), $this->response->headers->__debugInfo()),
+            'body' => $redactor->scrub($this->response->body),
+            'operation' => $this->response->request?->operation,
+            'url' => $this->response->request === null ? null : $redactor->scrub($this->response->request->url),
+        ];
+    }
 
     public function status(): int
     {

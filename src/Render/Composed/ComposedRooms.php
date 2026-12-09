@@ -62,7 +62,7 @@ final class ComposedRooms
             new Headers(['Content-Type' => 'application/json', 'Accept' => 'application/json']),
             operation: 'rooms.composed.create',
             body: $body,
-        )));
+        )), $this->runtime->redactor);
 
         return new ComposedRoomSaved($this->room($envelope->data, $envelope->response), $envelope->response->status() === 201);
     }
@@ -70,7 +70,7 @@ final class ComposedRooms
     /** One of your stored rooms, with its `spec`. `404 unknown-room` when the id is not yours (its public render URL may still work). */
     public function get(string $id): ComposedRoom
     {
-        $envelope = ResponseDecoder::envelope($this->runtime->send(new Request('GET', $this->url('/'.rawurlencode($id)), operation: 'rooms.composed.show')));
+        $envelope = ResponseDecoder::envelope($this->runtime->send(new Request('GET', $this->url('/'.rawurlencode($id)), operation: 'rooms.composed.show')), $this->runtime->redactor);
 
         return $this->room($envelope->data, $envelope->response);
     }
@@ -92,7 +92,7 @@ final class ComposedRooms
             'cursor' => $cursor,
         ], static fn(?string $v): bool => $v !== null);
         $qs = QueryString::build($query);
-        $envelope = ResponseDecoder::envelope($this->runtime->send(new Request('GET', $this->url($qs === '' ? '' : '?'.$qs), operation: 'rooms.composed.index')));
+        $envelope = ResponseDecoder::envelope($this->runtime->send(new Request('GET', $this->url($qs === '' ? '' : '?'.$qs), operation: 'rooms.composed.index')), $this->runtime->redactor);
         if (! is_array($envelope->data) || ! array_is_list($envelope->data)) {
             throw new UnexpectedResponseException('Expected a list of composed rooms in `data`.', $envelope->response);
         }
@@ -128,7 +128,7 @@ final class ComposedRooms
      */
     public function delete(string $id): void
     {
-        ResponseDecoder::envelope($this->runtime->send(new Request('DELETE', $this->url('/'.rawurlencode($id)), operation: 'rooms.composed.delete')));
+        ResponseDecoder::envelope($this->runtime->send(new Request('DELETE', $this->url('/'.rawurlencode($id)), operation: 'rooms.composed.delete')), $this->runtime->redactor);
     }
 
     private function url(string $suffix): string

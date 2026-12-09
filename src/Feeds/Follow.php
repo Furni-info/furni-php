@@ -457,7 +457,7 @@ final class Follow implements IteratorAggregate
             return null;
         }
         if ($response->status !== 200) {
-            throw ExceptionMapper::fromResponse($response);   // 404: the token is unknown or revoked
+            throw ExceptionMapper::fromResponse($response, $this->runtime->redactor);   // 404: the token is unknown or revoked
         }
         $json = self::json($response);
         $data = is_array($json['data'] ?? null) ? $json['data'] : null;

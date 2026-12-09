@@ -145,7 +145,7 @@ final class Runtime
         $operation = is_string($operation) ? Operations::get($operation) : $operation;
         $request = $this->requests->build($operation, $pathParams, $query);
 
-        return ResponseDecoder::envelope($this->send($request, $profile, $deadline, $cache));
+        return ResponseDecoder::envelope($this->send($request, $profile, $deadline, $cache), $this->redactor);
     }
 
     /**

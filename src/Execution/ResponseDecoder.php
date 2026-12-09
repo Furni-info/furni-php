@@ -11,6 +11,7 @@ use Furni\Http\Response;
 use Furni\Http\ResponseInfo;
 use Furni\Hydration\HydrationException;
 use Furni\Meta\Meta;
+use Furni\Support\Redactor;
 
 /**
  * Turns a raw HTTP response into an {@see Envelope} or the right exception:
@@ -28,13 +29,13 @@ final class ResponseDecoder
      * @throws FurniApiException
      * @throws UnexpectedResponseException
      */
-    public static function envelope(Response $response): Envelope
+    public static function envelope(Response $response, ?Redactor $redactor = null): Envelope
     {
         $info = new ResponseInfo($response);
         $status = $response->status;
 
         if ($status >= 400) {
-            throw ExceptionMapper::fromResponse($response);
+            throw ExceptionMapper::fromResponse($response, $redactor);
         }
         if ($status >= 300) {
             $location = $response->headers->get('Location');

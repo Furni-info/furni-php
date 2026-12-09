@@ -6,6 +6,7 @@ namespace Furni\Exceptions;
 
 use Furni\Http\Response;
 use Furni\Http\ResponseInfo;
+use Furni\Support\Redactor;
 
 /**
  * Maps an error response to the most specific exception: by problem slug first, then by HTTP status
@@ -61,13 +62,18 @@ final class ExceptionMapper
         503 => TemporarilyUnavailableException::class,
     ];
 
-    public static function fromResponse(Response $response): FurniApiException
+    /**
+     * @param Redactor|null $redactor what to scrub from the message and the problem: the client's own
+     *                                secrets, when known. Without one, anything shaped like a credential. `response()` stays raw.
+     */
+    public static function fromResponse(Response $response, ?Redactor $redactor = null): FurniApiException
     {
-        $info = new ResponseInfo($response);
-        $problem = self::problem($info);
+        $redactor ??= Redactor::shapeOnly();
+        $info = new ResponseInfo($response, $redactor);
+        $problem = self::problem($info, $redactor);
         $class = self::classFor($response->status, $problem?->slug);
 
-        return new $class(self::message($info, $problem), $info, $problem);
+        return new $class($redactor->scrub(self::message($info, $problem)), $info, $problem);
     }
 
     /** @return class-string<FurniApiException> */
@@ -80,14 +86,15 @@ final class ExceptionMapper
         return self::BY_STATUS[$status] ?? ($status >= 500 ? ServerException::class : FurniApiException::class);
     }
 
-    private static function problem(ResponseInfo $info): ?Problem
+    private static function problem(ResponseInfo $info, Redactor $redactor): ?Problem
     {
         if ($info->mediaType() !== 'application/problem+json') {
             return null;
         }
         $body = $info->json();
 
-        return is_array($body) && ! array_is_list($body) ? Problem::fromArray($body) : null;
+        // A server's error text can repeat what it was sent: the problem the exception carries is scrubbed.
+        return is_array($body) && ! array_is_list($body) && is_array($scrubbed = $redactor->scrubDeep($body)) ? Problem::fromArray($scrubbed) : null;
     }
 
     private static function message(ResponseInfo $info, ?Problem $problem): string

@@ -79,7 +79,7 @@ final class RawClient
             requiresKey: $operation !== null ? $operation->keyed : $this->runtime->config->hasApiKey(),
         );
 
-        return new RawResult(ResponseDecoder::envelope($this->runtime->send($request, $this->profile, null, $this->cache)));
+        return new RawResult(ResponseDecoder::envelope($this->runtime->send($request, $this->profile, null, $this->cache), $this->runtime->redactor));
     }
 
     /**

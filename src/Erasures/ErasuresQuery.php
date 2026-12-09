@@ -72,7 +72,7 @@ final class ErasuresQuery
 
             throw new ErasureRetentionExceeded(is_string($oldest) ? new DateTimeImmutable($oldest) : null);
         }
-        $envelope = ResponseDecoder::envelope($response);
+        $envelope = ResponseDecoder::envelope($response, $this->runtime->redactor);
         if (! is_array($envelope->data) || ! array_is_list($envelope->data)) {
             throw new UnexpectedResponseException('Expected a list of erasure notices in `data`.', $envelope->response);
         }

@@ -140,7 +140,7 @@ final class Render
             return new RenderImage('', null, $response->headers->get('ETag') ?? $ifNoneMatch, $response->headers->get('Cache-Control'), true, $response->headers);
         }
         if ($response->status >= 400) {
-            throw ExceptionMapper::fromResponse(self::asProblem($response));
+            throw ExceptionMapper::fromResponse(self::asProblem($response), $runtime->redactor);
         }
         $type = strtolower(trim(explode(';', $response->headers->get('Content-Type') ?? '')[0]));
         if ($response->status < 200 || $response->status >= 300 || ! str_starts_with($type, 'image/')) {
