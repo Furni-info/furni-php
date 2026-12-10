@@ -156,7 +156,7 @@ page_start(hotel_name($hotel), 'hotel');
     <h2 class="section-title" id="lanes"><span>Collection</span> What Furni.info collects here</h2>
     <ul class="rows">
       <?php foreach ($card->lanes() as $lane): ?>
-        <li><span><?= e(['prices' => 'Market prices', 'offers' => 'Offer book', 'shop' => 'Shop', 'users' => 'Habbos', 'presence' => 'Who is online'][$lane->dataset] ?? $lane->dataset) ?></span>
+        <li><span><?= e(dataset_label($lane->dataset)) ?></span>
           <span class="muted"><?= match ($lane->state) {
               CoverageState::Collected => $lane->lastSuccessAt !== null ? 'newest data '.market_time($lane->lastSuccessAt) : 'collected',
               CoverageState::NotCollected => 'not collected here',

@@ -90,4 +90,14 @@ final class HotelWordingTest extends TestCase
 
         self::assertSame([false, false, false], array_map(static fn(PresencePoint $p): bool => presence_point_thin($p), $points), 'full, empty (a gap said otherwise), open');
     }
+
+    public function test_the_collection_lanes_have_names_including_the_market_boards(): void
+    {
+        self::assertSame('Deals', dataset_label('deals'));
+        self::assertSame('Trending', dataset_label('trending'));
+        self::assertSame('Trading volume', dataset_label('volume'));
+        self::assertSame('Price movers', dataset_label('movers'));
+        self::assertSame('Market prices', dataset_label('prices'));
+        self::assertSame('some_new_dataset', dataset_label('some_new_dataset'), 'an unknown name is shown as sent');
+    }
 }

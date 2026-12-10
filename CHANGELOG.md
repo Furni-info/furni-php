@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The V2 example's hotel page names every collection lane in words, including Deals, Trending, Trading volume and Price movers, instead of showing the raw dataset key.
 - The example fansites build their picture URLs with `render()` on `/v1` and no longer use the retired `/v0` renderer. Their `images` setting defaults to `render`; the old value `furni-v0` now means `render`.
 
 ## 1.0.0-beta.1

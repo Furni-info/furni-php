@@ -300,3 +300,27 @@ function hotel_list_notes(string $group, GroupAvailability $state): array
 
     return $notes;
 }
+
+/**
+ * A collection lane's name for a visitor: the API's public dataset names in words. A name
+ * this site doesn't know is shown as the API sent it, never hidden.
+ */
+function dataset_label(string $dataset): string
+{
+    return [
+        'catalog' => 'Furni catalogue', 'revisions' => 'Furni revisions', 'bundles' => 'Bundles', 'recipes' => 'Recipes',
+        'crackables' => 'Crackables', 'clothing' => 'Clothing', 'clothing_stats' => 'Clothing popularity',
+        'figuredata' => 'Figure data', 'effects' => 'Effects', 'badges' => 'Badges', 'badge_stats' => 'Badge ownership',
+        'achievements' => 'Achievements', 'prices' => 'Market prices', 'price_history' => 'Price history',
+        'market_events' => 'Market log', 'offers' => 'Offer book', 'ltd_serials' => 'LTD serials', 'shop' => 'Shop',
+        'shop_history' => 'Shop history', 'users' => 'Habbos', 'presence' => 'Who is online',
+        'presence_history' => 'Online history', 'sessions' => 'Sessions', 'outfit_history' => 'Outfit history',
+        'motto_history' => 'Motto history', 'name_history' => 'Name history', 'level_history' => 'Level history',
+        'wardrobe' => 'Wardrobes', 'user_badges' => 'Habbo badges', 'user_achievements' => 'Habbo achievements',
+        'friends' => 'Friends', 'friendship_events' => 'Friendship events', 'groups' => 'Groups',
+        'group_membership_events' => 'Group membership events', 'rooms' => 'Rooms', 'room_name_history' => 'Room name history',
+        'room_ratings' => 'Room ratings', 'room_ownership_events' => 'Room ownership events', 'user_events' => 'Habbo timeline',
+        'activity' => 'Activity ticker', 'deals' => 'Deals', 'movers' => 'Price movers', 'trending' => 'Trending',
+        'volume' => 'Trading volume', 'leaderboards' => 'Leaderboards',
+    ][$dataset] ?? $dataset;
+}
