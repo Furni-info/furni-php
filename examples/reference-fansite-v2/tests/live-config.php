@@ -10,6 +10,8 @@ return [
     'images' => 'render',
     'render_proxy' => true,
     'api' => ['base_url' => getenv('FURNI_STUB_URL') ?: 'http://127.0.0.1:9/v1'],
+    // The guard is on in live mode (that is the production path); its state is this server's own, and these tests' limits are not what they test.
+    'guard' => ['dir' => sys_get_temp_dir().'/furni-club-v2-live-guard-'.getmypid(), 'page_capacity' => 100000, 'spend_capacity' => 100000, 'deep_capacity' => 100000, 'daily_budget' => 100000, 'request_cap' => 1000],
     'dev' => ['request_log' => getenv('FURNI_TEST_REQUEST_LOG') === '1'],
     'erasure_dir' => getenv('FURNI_CLUB_ERASURE_DIR') ?: sys_get_temp_dir().'/furni-club-v2-live-erasures-'.getmypid(),
     'feed_dir' => getenv('FURNI_CLUB_FEED_DIR') ?: sys_get_temp_dir().'/furni-club-v2-live-feed-'.getmypid(),

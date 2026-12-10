@@ -561,6 +561,13 @@ default; one request). All follow the hotel switcher.
 **Fixture mode** answers from the SDK's `MarketFixtures` (the log on every hotel, each with its own
 state) and `StatsFixtures` (the movers).
 
+## The scrape guard
+
+The hosted demo uses a server-side key to build pages and must not be a cheap way to read Furni.info in
+bulk. Per-visitor limits, a per-request cap, a daily budget of real API calls, a short answer cache and a
+route-by-route inventory are in [docs/SCRAPE-GUARD.md](docs/SCRAPE-GUARD.md). It is on in live mode, with
+`config.local.php` → `'guard' => [...]` for the limits.
+
 ## Erasure
 
 A Habbo can have their data erased, and a site that **stores** Furni.info data must delete theirs too: promptly, and at

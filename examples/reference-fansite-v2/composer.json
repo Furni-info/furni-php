@@ -23,6 +23,7 @@
     "autoload": {
         "files": [
             "lib/functions.php",
+            "lib/guard.php",
             "lib/html.php",
             "lib/market.php",
             "lib/social.php",

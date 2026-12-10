@@ -33,6 +33,11 @@ try {
     echo json_encode(['error' => 'bad-watermark']);
     exit;
 }
+if (guard_watermark_stale($since->asOf)) {
+    http_response_code(400);
+    echo json_encode(['error' => 'bad-watermark']);
+    exit;
+}
 $visible = array_slice(explode(',', input('cn', 5200) ?? ''), 0, MAX_ROWS);
 foreach ($visible as $cn) {
     if (! preg_match('~^[\w*.\-]{1,100}$~', $cn)) {
@@ -41,6 +46,8 @@ foreach ($visible as $cn) {
         exit;
     }
 }
+
+micro_cache('market-delta', [$hotel->value, $since->toString(), implode(',', $visible)]);
 
 try {
     // [how-this-page-works]

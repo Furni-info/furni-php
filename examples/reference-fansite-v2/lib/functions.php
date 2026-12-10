@@ -44,11 +44,11 @@ const APP_NAME = 'FurniClub/2.0';
  * `api.key`/`api.headers`, then the environment (FURNI_API_KEY, FURNI_API_BASE_URL,
  * FURNI_API_HEADERS), then the dotenv file named by `api.env_file`. Never print this array.
  *
- * @return array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, problems: list<string>}
+ * @return array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
  */
 function site_config(): array
 {
-    /** @var array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, problems: list<string>}|null $config */
+    /** @var array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}|null $config */
     static $config = null;
     if ($config !== null) {
         return $config;
@@ -65,7 +65,7 @@ function site_config(): array
  * @param array<mixed>          $local       the config.local.php array
  * @param array<string, string> $environment the process environment
  *
- * @return array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, problems: list<string>}
+ * @return array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
  */
 function site_config_from(array $local, array $environment): array
 {
@@ -132,6 +132,10 @@ function site_config_from(array $local, array $environment): array
     $hotel = is_string($local['hotel'] ?? null) ? strtolower($local['hotel']) : 'nl';
     $dev = is_array($local['dev'] ?? null) ? $local['dev'] : [];
     $featured = is_string($local['featured_bundle'] ?? null) ? $local['featured_bundle'] : null;
+    // The scrape guard (docs/SCRAPE-GUARD.md): on in live mode; in fixture mode only when asked for (the tests do).
+    $guard = is_array($local['guard'] ?? null) ? $local['guard'] : [];
+    $guardDir = is_string($guard['dir'] ?? null) && $guard['dir'] !== '' ? $guard['dir'] : SITE_ROOT.'/var/guard';
+    $guardOn = is_bool($guard['enabled'] ?? null) ? $guard['enabled'] : $mode === 'live';
 
     return [
         'mode' => $mode,
@@ -160,6 +164,12 @@ function site_config_from(array $local, array $environment): array
         // The image proxy, for testing behind Cloudflare Access only: see public/render-proxy.php.
         'render_proxy' => $mode === 'live' && ($local['render_proxy'] ?? false) === true,
         'feed_dir' => is_string($local['feed_dir'] ?? null) && $local['feed_dir'] !== '' ? $local['feed_dir'] : SITE_ROOT.'/var/feed',
+        'guard' => [
+            'enabled' => $guardOn,
+            'dir' => $guardDir,
+            'limits' => $guard,
+            'proxy_header' => is_string($guard['proxy_header'] ?? null) && preg_match('~^[A-Za-z][A-Za-z0-9\-]{0,40}$~', $guard['proxy_header']) === 1 ? $guard['proxy_header'] : null,
+        ],
         'problems' => $problems,
     ];
 }
@@ -186,7 +196,7 @@ function furni_client(): Client
     $config = site_config();
 
     if ($config['mode'] === 'fixture') {
-        $client = Furni::client('fixture-mode', appName: APP_NAME, transport: FixtureApi::transport(SITE_ROOT.'/fixtures/dataset.json', rtrim($config['feed_dir'], '/').'/composed-rooms.json'), erasedSubjects: erasure_store()->guard());
+        $client = Furni::client('fixture-mode', appName: APP_NAME, transport: guard_transport(FixtureApi::transport(SITE_ROOT.'/fixtures/dataset.json', rtrim($config['feed_dir'], '/').'/composed-rooms.json')), erasedSubjects: erasure_store()->guard());
 
         return $client;
     }
@@ -198,6 +208,10 @@ function furni_client(): Client
     // across requests, and the retries switched off, so a measurement plan cannot overspend; or, with
     // no cap, a log of what each page view cost (var/measure/requests.log).
     $transport = $config['dispatch_cap'] === null ? null : new DispatchBudget(new GuzzleTransport(5.0, 20.0), $config['dispatch_cap'], SITE_ROOT.'/var/measure/dispatches.log');
+    // The scrape guard reserves every call that leaves the process: see lib/guard.php.
+    if ($config['guard']['enabled']) {
+        $transport = guard_transport($transport ?? new GuzzleTransport(5.0, 20.0));
+    }
     $profile = $config['retries'] ? null : Profile::interactive()->with(name: 'no-retries', transportRetries: 0, rateLimitRetries: 0, unavailableRetries: 0);
 
     $client = Furni::client(

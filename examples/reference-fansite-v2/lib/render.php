@@ -129,6 +129,7 @@ function badge_art_note(Furni\Meta\Availability $availability): string
  */
 function render_proxy_answer(Client $client, string $pathAndQuery, ?string $ifNoneMatch = null): array
 {
+    $pathAndQuery = render_proxy_allowed_query($pathAndQuery);
     $pixel = static fn(int $status, string $slug): array => ['status' => $status, 'headers' => ['Content-Type' => 'image/svg+xml', 'X-Error' => $slug, 'Cache-Control' => 'no-store'], 'body' => '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'];
     try {
         $image = $client->render()->fetchPath($pathAndQuery, useKey: false, ifNoneMatch: $ifNoneMatch);
@@ -150,4 +151,26 @@ function render_proxy_answer(Client $client, string $pathAndQuery, ?string $ifNo
     }
 
     return ['status' => 200, 'headers' => $headers + ['Content-Type' => $image->contentType ?? 'application/octet-stream'], 'body' => $image->bytes];
+}
+
+/** The options a render address may carry: the ones the SDK's builders write, and nothing else. */
+const RENDER_PROXY_PARAMS = ['action', 'canvas', 'color', 'crop', 'dir', 'direction', 'effect', 'feet', 'floor', 'floorstate', 'format', 'frame', 'gender', 'gesture', 'gifalpha', 'head_direction', 'headonly', 'hotel', 'mannequin', 'overflow', 'pad', 'part', 'rev', 'shadow', 'size', 'skin', 'spec', 'state', 'ticks', 'wall', 'wallh', 'walls', 'wallstate', 'wallw', 'wallz', 'wear'];
+
+/**
+ * The address with only the allow-listed options kept, each value clamped (a room spec is longer than
+ * the rest). The path is checked by the SDK; an option nobody here asks for never reaches the API.
+ */
+function render_proxy_allowed_query(string $pathAndQuery): string
+{
+    $parts = explode('?', $pathAndQuery, 2);
+    $kept = [];
+    foreach (explode('&', $parts[1] ?? '') as $pair) {
+        [$name, $value] = array_pad(explode('=', $pair, 2), 2, '');
+        $limit = $name === 'spec' ? 1900 : 120;
+        if (in_array($name, RENDER_PROXY_PARAMS, true) && strlen($value) <= $limit && ! in_array($name, array_map(static fn(string $k): string => explode('=', $k, 2)[0], $kept), true)) {
+            $kept[] = $name.'='.$value;
+        }
+    }
+
+    return $parts[0].($kept === [] ? '' : '?'.implode('&', $kept));
 }

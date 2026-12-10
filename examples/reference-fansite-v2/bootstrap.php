@@ -18,6 +18,9 @@ ini_set('display_errors', '0');
 
 ob_start();
 
+// The per-visitor limit comes first: a visitor over it costs nothing but this check.
+guard_admit_request();
+
 set_exception_handler(static function (Throwable $e): void {
     log_failure($e);
     while (ob_get_level() > 0) {

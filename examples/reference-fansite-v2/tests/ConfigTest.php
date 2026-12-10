@@ -86,4 +86,14 @@ final class ConfigTest extends TestCase
         self::assertSame('pk_demo', site_config_from(['mode' => 'live', 'api' => ['key' => 'k']], ['FURNI_PUBLISHABLE_KEY' => 'pk_demo'])['publishable_key']);
         self::assertNull(site_config_from(['mode' => 'live', 'publishable_key' => 'pk_demo', 'api' => ['key' => 'k', 'publishable_key' => 'pk_demo']], [])['publishable_key']);
     }
+
+    public function test_the_scrape_guard_is_on_in_live_mode_and_off_in_preview_unless_asked(): void
+    {
+        self::assertTrue(site_config_from(['mode' => 'live'], [])['guard']['enabled']);
+        self::assertFalse(site_config_from([], [])['guard']['enabled']);
+        self::assertTrue(site_config_from(['guard' => ['enabled' => true]], [])['guard']['enabled']);
+        self::assertFalse(site_config_from(['mode' => 'live', 'guard' => ['enabled' => false]], [])['guard']['enabled']);
+        self::assertNull(site_config_from(['guard' => ['proxy_header' => 'bad header!']], [])['guard']['proxy_header']);
+        self::assertSame('X-Forwarded-For', site_config_from(['guard' => ['proxy_header' => 'X-Forwarded-For']], [])['guard']['proxy_header']);
+    }
 }

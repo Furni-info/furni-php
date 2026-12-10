@@ -1,0 +1,7 @@
+# A courtesy, not a control: the limits in docs/SCRAPE-GUARD.md apply to everyone.
+# This is a demo of the Furni.info SDK. It is not a mirror of Furni.info: please don't crawl it.
+User-agent: *
+Disallow: /*.php
+Disallow: /render-proxy.php
+Disallow: /assets/
+Allow: /$

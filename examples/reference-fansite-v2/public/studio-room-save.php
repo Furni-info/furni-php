@@ -20,6 +20,8 @@ if ($refusal !== null) {
     exit;
 }
 
+guard_admit_write();
+
 /** @var array<string, mixed> $in */
 $in = array_filter($_POST, static fn(mixed $v): bool => is_string($v));
 $room = studio_room($in);

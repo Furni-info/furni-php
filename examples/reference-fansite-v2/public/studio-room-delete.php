@@ -18,6 +18,8 @@ if ($refusal !== null) {
     exit;
 }
 
+guard_admit_write();
+
 // [how-this-page-works]
 $id = is_string($_POST['id'] ?? null) ? $_POST['id'] : '';
 $slug = studio_delete_room(furni_client(), $id);

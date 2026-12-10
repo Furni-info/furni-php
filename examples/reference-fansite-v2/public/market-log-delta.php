@@ -32,6 +32,11 @@ try {
     echo json_encode(['error' => 'bad-watermark']);
     exit;
 }
+if (guard_watermark_stale($since->asOf)) {
+    http_response_code(400);
+    echo json_encode(['error' => 'bad-watermark']);
+    exit;
+}
 $kind = input('kind') ?? '';
 $kind = isset(MARKET_LOG_KINDS[$kind]) ? $kind : null;
 $cn = input('cn', 100);
@@ -40,6 +45,8 @@ if ($cn !== null && ! preg_match('~^[\w*.\-]{1,100}$~', $cn)) {
     echo json_encode(['error' => 'bad-classname']);
     exit;
 }
+
+micro_cache('market-log-delta', [$hotel->value, $since->toString(), $kind, $cn]);
 
 try {
     // [how-this-page-works]

@@ -35,6 +35,9 @@ if ($q === null || mb_strlen($q) < 2) {
     exit;
 }
 
+// The same prefix typed by anyone within half a minute is answered from here, not the API.
+micro_cache('suggest', [$hotel->value, mb_strtolower($q)], 30);
+
 $sdkStarted = hrtime(true);
 try {
     // [how-this-page-works]
