@@ -52,12 +52,15 @@ page_start('Market overview · '.$hotelName, 'market');
     <h2 class="section-title" id="figures"><span>Trading</span> <?= e($dayText) ?> and the week to it</h2>
     <?php insight_boxes($meta->availability) ?>
     <div class="layers">
-      <div class="layer"><p class="layer__label">Trades, <?= e($dayText) ?></p><p class="layer__value"><?= e($atLeast.number_format($stats->trades24h)) ?></p><p class="layer__note">Habbo’s published sold count for the last closed day: not the last 24 hours.</p></div>
-      <div class="layer"><p class="layer__label">Trades, the 7 days to <?= e($dayText) ?></p><p class="layer__value"><?= e($atLeast.number_format($stats->trades7d)) ?></p><p class="layer__note">The same count, summed.</p></div>
-      <div class="layer"><p class="layer__label">Credits traded, <?= e($dayText) ?></p><p class="layer__value"><?= e($atLeast.number_format($stats->creditVolume24h)) ?></p><p class="layer__note">Credits Habbo says changed hands that day.</p></div>
-      <div class="layer"><p class="layer__label">Credits traded, the 7 days</p><p class="layer__value"><?= e($atLeast.number_format($stats->creditVolume7d)) ?></p><p class="layer__note">The same, summed.</p></div>
+      <div class="layer"><p class="layer__label">Trades, <?= e($dayText) ?></p><p class="layer__value"><?= e(market_sum($stats->trades24h, $lower)) ?></p><p class="layer__note">Habbo’s published sold count for the last closed day: not the last 24 hours.</p></div>
+      <div class="layer"><p class="layer__label">Trades, the 7 days to <?= e($dayText) ?></p><p class="layer__value"><?= e(market_sum($stats->trades7d, $lower)) ?></p><p class="layer__note">The same count, summed.</p></div>
+      <div class="layer"><p class="layer__label">Credits traded, <?= e($dayText) ?></p><p class="layer__value"><?= e(market_sum($stats->creditVolume24h, $lower)) ?></p><p class="layer__note">Credits Habbo says changed hands that day.</p></div>
+      <div class="layer"><p class="layer__label">Credits traded, the 7 days</p><p class="layer__value"><?= e(market_sum($stats->creditVolume7d, $lower)) ?></p><p class="layer__note">The same, summed.</p></div>
       <div class="layer"><p class="layer__label">Items sold on that day</p><p class="layer__value"><?= e($atLeast.number_format($stats->activeItems24h)) ?></p><p class="layer__note">Items with at least one published sale.</p></div>
     </div>
+    <?php if (in_array(null, [$stats->trades24h, $stats->trades7d, $stats->creditVolume24h, $stats->creditVolume7d], true)): ?>
+      <p class="note">“Not known” means Furni.info has no figures for that day on this hotel. It does not mean no trades.</p>
+    <?php endif ?>
   </section>
 
   <section class="block" aria-labelledby="book">

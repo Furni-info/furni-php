@@ -15,6 +15,7 @@ use Furni\Http\Response;
  * |---|---|---|
  * | `nl` | complete, `open_offers` set, `acquired_items` with `of` and `share` | available and complete, the same population |
  * | `fr` | `complete: false` (`history-acquisition-unverified`), `open_offers` null, `meta.credits` set, population without `of`/`share` | the same incomplete state, population without `of`/`share` |
+ * | `it` | the four sums (`trades_*`, `credit_volume_*`) null: no row for those days; `complete: false` (`history-acquisition-unverified`) | |
  * | `de` | `stale` (`stats-not-refreshed`) | `known_empty`: `no-deals-match`, `no-trending-items`, `no-volume-in-window` |
  * | `es` | | `stale` (`insight-not-refreshed`; volume: `buckets-not-closed`) with rows |
  *
@@ -74,8 +75,12 @@ final class InsightFixtures
     {
         $data = ['hotel' => $hotel, 'trades_24h' => 81402, 'trades_7d' => 574390, 'credit_volume_24h' => 3120544, 'credit_volume_7d' => 22190871,
             'priced_items' => 13588, 'open_entries' => 4212, 'open_offers' => $hotel === 'nl' ? 9876 : null, 'active_items_24h' => 4120, 'computed_at' => '2026-09-17T10:10:00Z'];
+        if ($hotel === 'it') {
+            // No row for the boundary day or for any of the seven: the sums are null, never 0.
+            $data = array_merge($data, ['trades_24h' => null, 'trades_7d' => null, 'credit_volume_24h' => null, 'credit_volume_7d' => null]);
+        }
         $availability = match ($hotel) {
-            'fr' => ['state' => 'available', 'complete' => false, 'reason' => 'history-acquisition-unverified'],
+            'fr', 'it' => ['state' => 'available', 'complete' => false, 'reason' => 'history-acquisition-unverified'],
             'de' => ['state' => 'stale', 'reason' => 'stats-not-refreshed'],
             default => ['state' => 'available'],
         };

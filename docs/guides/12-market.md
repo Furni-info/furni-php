@@ -268,6 +268,10 @@ All four are computed from Habbo's published daily sales, so read what the answe
 - `meta()->credits` (stats) lists the credit texts of archived days the sums read: show them with the figures. The daily
   history points carry their own `source` and `credit`.
 - `MarketStats::$openOffers` is null until every group's count was observed at the latest sweep.
+- The four sums (`trades24h`, `trades7d`, `creditVolume24h`, `creditVolume7d`) are null when there is no data for
+  their day: the boundary day (24h), or every one of the seven days (7d), has no row for the hotel in Furni.info's data (a
+  day Habbo published nothing, or a gap in Furni.info's own archive). Null is "no data for that day", never zero and
+  never "no trades": say "not known", not 0. The answer is then also incomplete (`history-acquisition-unverified`).
 - A `Deal` is a computation, not advice: `discount` is `1 − currentPrice / referencePrice`, reproducible from the row; its
   `confidence` (`DealConfidence`) says how much data stood behind the reference price. A deal can be gone before the next refresh.
 - Empty is data: `no-deals-match`, `no-trending-items` and `no-volume-in-window` are `known_empty`; `insight-not-refreshed`

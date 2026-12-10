@@ -91,4 +91,13 @@ final class InsightWordingTest extends TestCase
         self::assertSame('29%', deal_discount(0.2999), 'a discount is rounded down, never up');
         self::assertSame('6.5×', trend_acceleration(6.53));
     }
+
+    public function test_a_market_sum_with_no_data_is_not_known_never_zero(): void
+    {
+        self::assertSame('not known', market_sum(null, false));
+        self::assertSame('not known', market_sum(null, true), 'no data stays no data, not “at least”');
+        self::assertSame('0', market_sum(0, false), 'a real zero is still a zero');
+        self::assertSame('at least 81,402', market_sum(81402, true));
+        self::assertSame('81,402', market_sum(81402, false));
+    }
 }

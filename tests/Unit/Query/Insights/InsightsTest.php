@@ -59,6 +59,15 @@ final class InsightsTest extends TestCase
         self::assertSame([AvailabilityState::Stale, AvailabilityReason::StatsNotRefreshed], [$de->meta()->availability->state, $de->meta()->availability->reasonCode]);
     }
 
+    public function test_stats_sums_with_no_data_are_null_never_zero(): void
+    {
+        $it = $this->client()->hotel(Hotel::IT)->market()->stats()->get();
+
+        self::assertSame([null, null, null, null], [$it->trades24h, $it->trades7d, $it->creditVolume24h, $it->creditVolume7d]);
+        self::assertFalse($it->meta()->availability->complete);
+        self::assertSame(4120, $it->activeItems24h, 'the other figures are still read');
+    }
+
     public function test_deals_default_to_medium_confidence_and_carry_the_inputs(): void
     {
         $page = $this->client()->hotel(Hotel::NL)->market()->deals()->page();

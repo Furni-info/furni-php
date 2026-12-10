@@ -206,3 +206,17 @@ function insight_not_served(): array
         'message' => 'Furni.info doesn’t serve these figures here at the moment. That says nothing about the market.',
     ];
 }
+
+/**
+ * One of the market stats' four sums as a visitor reads it. Null is "no data for that day" (the day, or every
+ * one of the seven, has no row for the hotel in Furni.info's data): said as "not known", never 0. A figure over days not all
+ * verified is "at least".
+ */
+function market_sum(?int $value, bool $lowerBound): string
+{
+    if ($value === null) {
+        return 'not known';
+    }
+
+    return ($lowerBound ? 'at least ' : '').number_format($value);
+}

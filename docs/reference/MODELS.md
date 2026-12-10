@@ -1385,15 +1385,15 @@ One rank on a hotel leaderboard. `subject` is a user, badge, room, group or clot
 
 ### MarketStats
 
-A hotel's headline market numbers (`/hotels/{hotel}/market/stats`). The `trades*` and `creditVolume*` figures are Habbo's published sold counts summed over its own day boundary: lower bounds whenever `meta()->availability->complete` is false (a closed day without a verified acquisition record). `openOffers` is null until every group's count was observed at the latest sweep: historical counts are never summed as current stock. `meta()->credits` carries the credit texts of archived days the sums read: show them with the figures.
+A hotel's headline market numbers (`/hotels/{hotel}/market/stats`). The `trades*` and `creditVolume*` figures are Habbo's published sold counts summed over its own day boundary: lower bounds whenever `meta()->availability->complete` is false (a closed day without a verified acquisition record). Each of the four sums is null when there is no data for its day: the boundary day (24h), or every one of the seven days (7d), has no row for the hotel in Furni.info's data, whether Habbo published nothing or Furni.info has a gap in its own archive. Null means "no data for that day", never zero, and never "there were no trades"; the answer is then also incomplete (`history-acquisition-unverified`). `openOffers` is null until every group's count was observed at the latest sweep: historical counts are never summed as current stock. `meta()->credits` carries the credit texts of archived days the sums read: show them with the figures.
 
 | field | type | |
 |---|---|---|
 | `hotel` | `Hotel` |  |
-| `trades24h` | `int` |  |
-| `trades7d` | `int` |  |
-| `creditVolume24h` | `int` |  |
-| `creditVolume7d` | `int` |  |
+| `trades24h` | `?int` |  |
+| `trades7d` | `?int` |  |
+| `creditVolume24h` | `?int` |  |
+| `creditVolume7d` | `?int` |  |
 | `pricedItems` | `int` | Heads in state `priced`: a usable current price. |
 | `openEntries` | `int` | Entries in the book at the latest sweep (grouped variants plus LTD listings). |
 | `openOffers` | `?int` |  |

@@ -638,6 +638,14 @@ final class SiteTest extends TestCase
         self::assertStringContainsString('Collected by QDave, habboapi.site', $frText, 'the archive’s credit travels with the figures');
         self::assertStringNotContainsString('out of 13,600', $frText, 'no “out of” when the answer has none');
 
+        [, , $it] = $this->get('/market-stats.php?hotel=it');
+        $itText = self::words($it);
+        self::assertStringContainsString('Trades, 17 Sep 2026 not known', $itText, 'a sum with no data is not known, not 0');
+        self::assertStringContainsString('Credits traded, the 7 days not known', $itText);
+        self::assertStringContainsString('Furni.info has no figures for that day on this hotel', $itText);
+        self::assertStringNotContainsString('Trades, 17 Sep 2026 0', $itText);
+        self::assertStringNotContainsString('at least 0', $itText);
+
         [, , $de] = $this->get('/market-stats.php?hotel=de');
         self::assertStringContainsString('Behind: Furni.info hasn’t refreshed these figures', self::words($de));
     }
