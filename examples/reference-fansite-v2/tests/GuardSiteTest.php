@@ -219,6 +219,8 @@ final class GuardSiteTest extends TestCase
         $first = $this->dispatches($site['log']);
         [, $headers] = $this->get($site['port'], $path);
         self::assertSame('hit', $headers['x-demo-cache'] ?? null);
+        self::assertStringContainsString('application/json', $headers['content-type'] ?? '', 'a cached answer is still JSON');
+        self::assertSame('no-store', $headers['cache-control'] ?? null);
         self::assertSame($first, $this->dispatches($site['log']), 'a repeat spends nothing');
 
         $suggest = '/suggest.php?q=thr';

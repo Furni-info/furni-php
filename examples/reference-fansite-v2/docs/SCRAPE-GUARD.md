@@ -34,6 +34,17 @@ hash of the visitor's address: the address itself is never stored or logged. Beh
 address; name it only if your proxy sets it and strips it from outside requests, or visitors can
 pick their own bucket. The daily budget is shared, so spoofing a header doesn't escape it.
 
+## Known limits
+
+- **One lock.** The guard's state is one JSON file under an exclusive lock, so under a flood from many
+  addresses every request waits its turn at it (rows are pruned once past 5000). That is fine for a demo,
+  and the daily budget still bounds what the API is asked whatever the flood does. A busier deployment
+  would put the buckets in APCu or Redis behind the same `Guard` class.
+- **The address is the visitor.** Without `proxy_header`, everyone behind one proxy shares one bucket;
+  with it, the header must be one the proxy sets and strips from outside requests.
+- **Not a login.** A visitor who changes address gets fresh per-visitor buckets. The daily budget and
+  the cache are what bound the key across addresses.
+
 ## Short answer cache
 
 The live-update routes (`market-delta.php`, `market-log-delta.php`) answer the same watermark and rows for

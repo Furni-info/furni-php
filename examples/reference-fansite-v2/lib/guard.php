@@ -157,6 +157,10 @@ function micro_cache(string $route, array $parts, int $ttl = 5): void
             while (ob_get_level() > 0) {
                 ob_end_clean();
             }
+            // Only JSON answers are stored here; a hit says so itself rather than relying on the route having said it first.
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store');
+            header('X-Content-Type-Options: nosniff');
             header('X-Demo-Cache: hit');
             echo $body;
             exit;
