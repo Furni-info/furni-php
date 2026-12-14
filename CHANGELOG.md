@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `MarketFixtures` answers the market log (`/market/events`, `/furni/{cn}/market/events`) with cadence class `warm`, as the contract says; they said `near_realtime`.
 - Added `$client->hotel(Hotel::NL)->search($q)`: the best few users, groups, rooms, furni and badges for one hotel in one request, grouped by kind. `types(SearchKind ...)` narrows the kinds, `take(1..10)` sets the hits per kind and `get()` returns a `HotelSearch` with five nullable `SearchSection`s. A section is null when the kind was not requested or could not be served; `unavailable()` names the kinds that failed, and the call still succeeds.
 - Added `$client->badges()->search($q)` (and `$client->hotel(...)->badges()->search($q)`): fuzzy, ranked badge discovery by any hotel's name or by code, 1 to 25 hits (`take()`, `list()`, `first()`).
 - Added `->furni()->item($cn)->similar()`: items that resemble one by line, category, price band and co-listing, each with its `reasons` and, on a hotel context, its `price`. `take(1..25)`, `list()`, `first()`.

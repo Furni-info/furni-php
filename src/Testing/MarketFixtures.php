@@ -809,9 +809,9 @@ final class MarketFixtures
     private static function logMeta(string $hotel, array $availability, ?array $page, string $asOf = '2026-09-17T10:08:12Z'): array
     {
         $meta = ['generated_at' => '2026-09-17T10:11:43Z', 'hotel' => $hotel,
-            'freshness' => ['as_of' => $asOf, 'as_of_kind' => 'observed', 'cadence_class' => 'near_realtime', 'cadence_s' => null, 'next_expected_at' => null, 'age_s' => 211],
+            'freshness' => ['as_of' => $asOf, 'as_of_kind' => 'observed', 'cadence_class' => 'warm', 'cadence_s' => null, 'next_expected_at' => null, 'age_s' => 211],
             'provenance' => ['default' => 'observed'], 'availability' => $availability,
-            'coverage' => ['dataset' => 'market_events', 'hotels' => self::HOTELS, 'since' => '2026-02-03', 'cadence_class' => 'near_realtime', 'oldest_available' => '2026-02-03T19:56:54Z',
+            'coverage' => ['dataset' => 'market_events', 'hotels' => self::HOTELS, 'since' => '2026-02-03', 'cadence_class' => 'warm', 'oldest_available' => '2026-02-03T19:56:54Z',
                 'note' => 'Price and offer-count changes since 2026-02-03; individual listings appearing and vanishing since 2026-09-15.']];
         if ($page !== null) {
             $meta['page'] = $page;
