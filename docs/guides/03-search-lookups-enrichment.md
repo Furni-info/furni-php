@@ -91,6 +91,9 @@ carry it as `null` and the relation is `Unavailable`, with the group's reason
 
 ## One call for a search box, badge search and similar items
 
+**Since 1.0.0-beta.2.** Everything in this section, and `SearchFixtures`, is missing from
+`1.0.0-beta.1`: there `search()` on a hotel, `badges()->search()` and `similar()` are undefined methods.
+
 `$nl->search($q)` asks for the best few users, groups, rooms, furni and badges on one hotel in one
 request (cost 1 to 3), grouped by kind. There is no ranking across kinds: show the sections side by side.
 

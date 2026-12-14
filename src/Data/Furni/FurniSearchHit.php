@@ -11,6 +11,8 @@ use Furni\Hydration\Reader;
  * `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and
  * `matchedName` (the localization, or classname, that matched). `$client->furni()->search()` returns
  * the same hits as `FurniMatch`, which can carry relations; this one is plain data.
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class FurniSearchHit
 {

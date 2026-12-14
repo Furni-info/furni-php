@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+Everything below is not in a release yet: it is planned for `1.0.0-beta.2`. The guides and the method
+reference mark each such feature **Since 1.0.0-beta.2**.
+
+- Added `docs/llms.txt` (an index in the llmstxt.org format: what the SDK is, the install line, the guides in reading order, the references) and `docs/llms-sdk.txt` (that index, every guide and the method reference in one file). Both are generated, and a test fails when they are stale.
+- Added `docs/reference/METHODS.md`: every public method of every resource family with its parameters, return type and declared exceptions, the map from API error slugs to exception classes, and the namespace of every public class. Generated, with a staleness test.
+- The Composer package now ships `docs/`, so an agent or a person reads documentation that matches the installed version. This takes effect with the next tagged release. The README points at `vendor/furni/furni-php/docs/llms.txt`.
+- The install line is `composer require furni/furni-php:^1.0@beta` (README, guides 1 and 11): while only beta releases of 1.0 exist, the plain command fails.
+- Guide 5's exception table is generated from the code, and now lists every exception (`PrivateProfileException` was missing).
+- Fixed an unfinished sentence in guide 2 about `upcoming()` and `line()`.
 - `MarketFixtures` answers the market log (`/market/events`, `/furni/{cn}/market/events`) with cadence class `warm`, as the contract says; they said `near_realtime`.
 - Added `$client->hotel(Hotel::NL)->search($q)`: the best few users, groups, rooms, furni and badges for one hotel in one request, grouped by kind. `types(SearchKind ...)` narrows the kinds, `take(1..10)` sets the hits per kind and `get()` returns a `HotelSearch` with five nullable `SearchSection`s. A section is null when the kind was not requested or could not be served; `unavailable()` names the kinds that failed, and the call still succeeds.
 - Added `$client->badges()->search($q)` (and `$client->hotel(...)->badges()->search($q)`): fuzzy, ranked badge discovery by any hotel's name or by code, 1 to 25 hits (`take()`, `list()`, `first()`).

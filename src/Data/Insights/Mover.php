@@ -29,7 +29,9 @@ final readonly class Mover
         public MoverWindow $window,
         public int $priceFrom,
         public int $priceTo,
+        /** The day `priceFrom` averages (7- and 30-day windows); null for `Hours24`. Since 1.0.0-beta.2. */
         public ?DateTimeImmutable $fromDay,
+        /** The day `priceTo` averages; null for `Hours24`. Since 1.0.0-beta.2. */
         public ?DateTimeImmutable $toDay,
         public float $change,
         public MoveDirection $direction,

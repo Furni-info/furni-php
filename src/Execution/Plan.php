@@ -9,7 +9,7 @@ use Furni\RateLimit\CostLedger;
 use Stringable;
 
 /**
- * What a terminal will do, compiled before any I/O. Inspect it with `$query->plan()` ; `echo $plan` prints a readable summary.
+ * What a terminal will do, compiled before any I/O. Inspect it with `$query->plan()`; `echo $plan` prints a readable summary.
  *
  * - `root` is the root request (relation embeds already folded into its `include`).
  * - `relationSteps` lists each requested relation and its strategy.

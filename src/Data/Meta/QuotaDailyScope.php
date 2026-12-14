@@ -9,6 +9,8 @@ use Furni\Hydration\Reader;
 /**
  * One daily counter, in cost units: what the scope has used today and what is left. Both are null
  * while Furni.info's quota store is degraded.
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class QuotaDailyScope
 {

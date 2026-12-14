@@ -18,6 +18,8 @@ use Furni\Results\ResultList;
  * On a hotel context (`$client->hotel(Hotel::NL)->badges()->search('login')`) `name` and
  * `description` are that hotel's, and its names win a score tie. The server needs at least two
  * characters. One request, cost 1. No match is an empty list (`emptiness()` is `KnownEmpty`, `no-match`).
+ *
+ * @since 1.0.0-beta.2
  */
 final class BadgeSearchQuery extends Query
 {

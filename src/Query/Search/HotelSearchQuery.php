@@ -28,6 +28,8 @@ use InvalidArgumentException;
  * with an empty section for a longer text. There is no ranking across kinds. A failed kind never fails
  * the call (see {@see HotelSearch::unavailable()}); only every kind failing does, as a
  * `TemporarilyUnavailableException`.
+ *
+ * @since 1.0.0-beta.2
  */
 final class HotelSearchQuery extends Query
 {

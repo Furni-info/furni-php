@@ -524,7 +524,7 @@ final class MarketFixtures
     }
 
     /**
-     * `chair_daily` on NL, daily: 30 closed days, 2026-08-29 to 2026-09-27, ahead of the server (     * `source` and `credit` on every point; the credit is per row, so the meta has no `credits`). The
+     * `chair_daily` on NL, daily: 30 closed days, 2026-08-29 to 2026-09-27, ahead of the server (`source` and `credit` on every point; the credit is per row, so the meta has no `credits`). The
      * first nine days are relayed from the archive (`habboapi.site`, with the credit, except 2026-09-01:
      * relayed with no credit, which the contract does not produce but a client must survive), the rest
      * are our own (`furni.info`, credit null), and 2026-09-04 has no point (Habbo publishes only days with sales).

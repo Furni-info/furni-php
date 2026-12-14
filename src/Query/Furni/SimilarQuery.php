@@ -20,6 +20,8 @@ use InvalidArgumentException;
  * On a hotel context the ranking is price-aware, each item carries its `price` there and names are
  * localized. Without a hotel `price` is null. One request, cost 2. An item with nothing similar is an
  * empty list (`emptiness()` is `KnownEmpty`, `no-similar-items`); an unknown classname is a `NotFoundException`.
+ *
+ * @since 1.0.0-beta.2
  */
 final class SimilarQuery extends Query
 {

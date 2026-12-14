@@ -29,11 +29,11 @@ final readonly class QuotaLimits
         public int $upstreamDaily,
         /** Composed rooms the key may keep stored; null: not enforced. */
         public ?int $storedRooms = null,
-        /** The account's daily pool, shared by its apps; null when the server does not state it. */
+        /** The account's daily pool, shared by its apps; null when the server does not state it. Since 1.0.0-beta.2. */
         public ?int $accountDailyRequests = null,
-        /** The owner's per-app cap on the pool; null: no cap is set. */
+        /** The owner's per-app cap on the pool; null: no cap is set. Since 1.0.0-beta.2. */
         public ?int $appDailyCap = null,
-        /** The daily budget of the app's publishable keys; null for a secret key. */
+        /** The daily budget of the app's publishable keys; null for a secret key. Since 1.0.0-beta.2. */
         public ?int $publishableDailyRequests = null,
     ) {}
 

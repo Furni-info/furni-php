@@ -265,7 +265,7 @@ final class Operations
     }
 
     /**
-     * Live Market . The hotel-native endpoints take the hotel as
+     * Live Market: the hotel-native endpoints take the hotel as
      * their path segment, so they carry no `hotel` parameter.
      *
      * @return list<Operation>

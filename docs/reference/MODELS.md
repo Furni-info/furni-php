@@ -115,6 +115,8 @@ One public player in a badge's owner sample, with our first sighting of the badg
 
 One badge search hit (`/badges/search`), in the server's ranking: a ranked sample, not an enumeration.
 
+Since 1.0.0-beta.2.
+
 | field | type | |
 |---|---|---|
 | `code` | `string` |  |
@@ -856,6 +858,8 @@ The `observations` group (observed, not published). `firstSeenAt` is when the ca
 
 One furni search hit as a hotel-wide search carries it (the `/furni/search` item): the item's `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and `matchedName` (the localization, or classname, that matched). `$client->furni()->search()` returns the same hits as `FurniMatch`, which can carry relations; this one is plain data.
 
+Since 1.0.0-beta.2.
+
 | field | type | |
 |---|---|---|
 | `summary` | `FurniSummary` |  |
@@ -1098,6 +1102,8 @@ How a revision changed from `fromRevision` (derived).
 ### SimilarItem
 
 An item that resembles another (`->item($cn)->similar()`), in the server's order.
+
+Since 1.0.0-beta.2.
 
 | field | type | |
 |---|---|---|
@@ -1451,8 +1457,8 @@ An item whose price moved over a window. `change` is relative (`(priceTo − pri
 | `window` | `MoverWindow` |  |
 | `priceFrom` | `int` |  |
 | `priceTo` | `int` |  |
-| `fromDay` | `?DateTimeImmutable` |  |
-| `toDay` | `?DateTimeImmutable` |  |
+| `fromDay` | `?DateTimeImmutable` | The day `priceFrom` averages (7- and 30-day windows); null for `Hours24`. Since 1.0.0-beta.2. |
+| `toDay` | `?DateTimeImmutable` | The day `priceTo` averages; null for `Hours24`. Since 1.0.0-beta.2. |
 | `change` | `float` |  |
 | `direction` | `MoveDirection` |  |
 | `soldCountWindow` | `?int` |  |
@@ -1717,6 +1723,8 @@ The app a key belongs to (`/meta/quota`).
 
 The daily limits in cost units. `account` is the pool shared by the account's apps; `app` is the app's own counter (null unless a cap is set); `publishable` is the publishable scope (null unless the key is a publishable key). `binding` names the layer a 429 would name next (`daily`, `app_daily` or `publishable_daily`); null while the quota store is degraded, and an open string, so a layer this SDK does not know still arrives as it was sent.
 
+Since 1.0.0-beta.2.
+
 | field | type | |
 |---|---|---|
 | `account` | `QuotaDailyScope` |  |
@@ -1727,6 +1735,8 @@ The daily limits in cost units. `account` is the pool shared by the account's ap
 ### QuotaDailyScope
 
 One daily counter, in cost units: what the scope has used today and what is left. Both are null while Furni.info's quota store is degraded.
+
+Since 1.0.0-beta.2.
 
 | field | type | |
 |---|---|---|
@@ -1756,9 +1766,9 @@ The limits enforced on the key. Only enforced limits appear.
 | `streams` | `int` | Concurrent streams; 0 when the server states none (the SSE streams left V1, and the field with them). |
 | `upstreamDaily` | `int` |  |
 | `storedRooms` | `?int` | Composed rooms the key may keep stored; null: not enforced. |
-| `accountDailyRequests` | `?int` | The account's daily pool, shared by its apps; null when the server does not state it. |
-| `appDailyCap` | `?int` | The owner's per-app cap on the pool; null: no cap is set. |
-| `publishableDailyRequests` | `?int` | The daily budget of the app's publishable keys; null for a secret key. |
+| `accountDailyRequests` | `?int` | The account's daily pool, shared by its apps; null when the server does not state it. Since 1.0.0-beta.2. |
+| `appDailyCap` | `?int` | The owner's per-app cap on the pool; null: no cap is set. Since 1.0.0-beta.2. |
+| `publishableDailyRequests` | `?int` | The daily budget of the app's publishable keys; null for a secret key. Since 1.0.0-beta.2. |
 
 ### QuotaUsage
 
@@ -1921,6 +1931,8 @@ A Habbo room (OBJECTS RoomSummary), as of the last observation of its owner's ro
 ### SearchSection
 
 One kind's part of a hotel-wide search: at most `take` hits in that kind's own order, whether the kind's query found more than it returned, and the URL of that kind's own search for more.
+
+Since 1.0.0-beta.2.
 
 | field | type | |
 |---|---|---|
@@ -2968,7 +2980,7 @@ The caller's full limit picture and live usage (`/meta/quota`): the source of tr
 | `limits` | `QuotaLimits` |  |
 | `burst` | `BurstBucket` |  |
 | `usageToday` | `QuotaUsage` |  |
-| `daily` | `?QuotaDaily` | The daily counters per scope (account pool, app cap, publishable keys); null from a server that does not state them. |
+| `daily` | `?QuotaDaily` | The daily counters per scope (account pool, app cap, publishable keys); null from a server that does not state them. Since 1.0.0-beta.2. |
 | `resetsAt` | `DateTimeImmutable` |  |
 
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
@@ -3008,6 +3020,8 @@ A recipe found by enumeration (the recipe graph or a table's recipes). The root 
 ### HotelSearch
 
 The best few matches of each kind for one hotel (`$nl->search('ana')->get()`), grouped by kind. There is no ranking across kinds: do not merge the sections or compare a user's score with a room's.
+
+Since 1.0.0-beta.2.
 
 | field | type | |
 |---|---|---|

@@ -13,6 +13,8 @@ use Furni\Hydration\Reader;
  * `reasons` says why, in this fixed order: `same_line`, `same_category`, `price_band`, `co_listed`,
  * `same_release`. `score` (0–1) is the sum of the weights of the reasons earned. `price` is the item's
  * price head on the requested hotel; null without a hotel context or when the item has no head there.
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class SimilarItem
 {

@@ -26,7 +26,7 @@ Not executed: dispatching the job through a real queue worker, Octane, and store
 ## Install
 
 ```bash
-composer require furni/furni-php
+composer require furni/furni-php:^1.0@beta
 ```
 
 The SDK works with Guzzle 7 (7.15.2+) and Guzzle 8 (8.0.1+), so it uses whichever your application

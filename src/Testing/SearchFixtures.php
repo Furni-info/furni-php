@@ -29,6 +29,8 @@ use Furni\Http\Response;
  * - a text shorter than two characters is the 400 `invalid-parameter` (`param: q`).
  *
  * Players, rooms and groups are invented; the furni and badge codes are the contract's examples.
+ *
+ * @since 1.0.0-beta.2
  */
 final class SearchFixtures
 {

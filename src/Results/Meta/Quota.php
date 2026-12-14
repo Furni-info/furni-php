@@ -33,7 +33,7 @@ final readonly class Quota extends Result
         public QuotaLimits $limits,
         public BurstBucket $burst,
         public QuotaUsage $usageToday,
-        /** The daily counters per scope (account pool, app cap, publishable keys); null from a server that does not state them. */
+        /** The daily counters per scope (account pool, app cap, publishable keys); null from a server that does not state them. Since 1.0.0-beta.2. */
         public ?QuotaDaily $daily,
         public DateTimeImmutable $resetsAt,
         private array $raw,

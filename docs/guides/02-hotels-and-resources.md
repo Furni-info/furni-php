@@ -33,8 +33,8 @@ The first row is the one to remember. `$nl->furni()->page()` is **NL's catalogue
 catalogue with Dutch names. Items NL does not carry are left out.
 
 On `upcoming()` and `line(…)`, the contract says `hotel` only localizes, and the SDK documents it
-that way. The deployed API has been seen to filter there too . Don't
-build on either behaviour.
+that way. The deployed API has been seen to filter there as well, so the two behaviours differ. Don't
+build on either.
 
 Several values are **observed on NL** whichever hotel you choose: shop presence, bundle contents and
 prices, and crackable packs. A hotel context localizes their names; it does not make them that

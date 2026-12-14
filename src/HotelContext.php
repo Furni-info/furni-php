@@ -73,6 +73,8 @@ final class HotelContext
      * One call for a search box: the best few users, groups, rooms, furni and badges matching `$q` on this
      * hotel, grouped by kind (`types()`, `take()`, `get()`). 2–80 characters. Getting it makes no
      * request until `get()`.
+     *
+     * @since 1.0.0-beta.2
      */
     public function search(string $q): HotelSearchQuery
     {

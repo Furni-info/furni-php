@@ -83,6 +83,9 @@ final class ModelReference
         if ($summary !== '') {
             $out .= "{$summary}\n\n";
         }
+        if (preg_match('/@since\s+(\S+)/', (string) $class->getDocComment(), $since) === 1) {
+            $out .= "Since {$since[1]}.\n\n";
+        }
         $params = self::paramTypes($class);
         $rows = [];
         foreach ($class->getProperties(ReflectionProperty::IS_PUBLIC) as $property) {

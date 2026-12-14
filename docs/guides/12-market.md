@@ -248,7 +248,7 @@ The board is ordered by the size of the move. For `MoverWindow::Hours24` there i
 figure (Habbo publishes sales per closed day): `soldCountWindow` is null and `minSold` is not
 applied, so a thinly traded item can top the board; say so on the page. For the 7-day and 30-day
 windows `priceFrom` and `priceTo` are daily averages of closed days, not current prices: `fromDay`
-and `toDay` are the days they average (both null for 24h, where `priceTo` is the current price). A window whose inputs are
+and `toDay` (since 1.0.0-beta.2) are the days they average (both null for 24h, where `priceTo` is the current price). A window whose inputs are
 not collected yet throws `DataUnavailableException` (`window-not-collected`), never a 400.
 
 ## Stats, deals, trending and volume

@@ -1,0 +1,45 @@
+# Furni.info PHP SDK
+
+> The official PHP SDK for the Furni.info API, the Habbo developer platform: typed results, pagination, caching, rate-limit handling and test fixtures. PHP 8.2 or newer.
+
+Install it with `composer require furni/furni-php:^1.0@beta` (until a stable 1.0 is tagged, Composer needs the `@beta` stability flag to select a beta release), then create one client:
+
+```php
+use Furni\Furni;
+
+$client = Furni::client(getenv('FURNI_API_KEY'), appName: 'MyFansite/1.0');
+```
+
+These files ship in the Composer package, in `vendor/furni/furni-php/docs/`, so they describe the version you have installed. The whole set in one file, for an agent that cannot follow links, is [llms-sdk.txt](llms-sdk.txt).
+
+## Guides, in reading order
+
+- [Getting started](guides/01-getting-started.md): install, create one client, make your first calls
+- [Hotels and the resource families](guides/02-hotels-and-resources.md): hotel context, and what each family offers
+- [Search, exact lookups and enrichment](guides/03-search-lookups-enrichment.md): `search()`, `get()`/`find()`, `with()`
+- [Pagination and streaming](guides/04-pagination-and-streaming.md): `page()`, `take(n)->list()`, `stream()`
+- [Errors and missing data](guides/05-errors-and-missing-data.md): missing, empty, unavailable, incomplete
+- [Caching and revalidation](guides/06-caching.md): what is cached, ETags, persistent stores
+- [Quota, profiles and retries](guides/07-quota-profiles-retries.md): cost, rate limits, how long the SDK waits
+- [Testing your application](guides/08-testing-with-mocktransport.md): `MockTransport`, fake clocks, no network
+- [Diagnostics and logging](guides/09-diagnostics-and-logging.md): what a call did, events, PSR-3 logs, the repeated-request warning
+- [Optimization and concurrency](guides/10-optimization-and-concurrency.md): making fewer requests, and waiting less
+- [Laravel](guides/11-laravel.md): configuration, container, cache, logging, jobs
+- [The live market](guides/12-market.md): price heads by state, the offer book, deltas with `watch()`, snapshots
+- [Users, groups, rooms and achievements](guides/13-users.md): profiles and their collected groups, private profiles, what an empty list means
+- [Hotels and presence](guides/14-hotels-and-presence.md): one hotel's card, online now and what it means, the presence series and its gaps
+- [Histories and events](guides/15-histories-and-events.md): timelines and histories, wording events honestly, catching up with `watch()`, the activity ticker
+- [The shop](guides/16-shop.md): NL's catalogue: pages that renumber, a missing page index, honest prices and limited counters, an item's shop history
+- [Badges, wear and leaderboards](guides/17-badges-wear-leaderboards.md): badges and their three counts, owner and wearer samples, what owner counts mean, leaderboards that rank a subset
+- [Render images and composed rooms](guides/18-render.md): canonical render URLs with no key, fetching bytes and `X-Render-*` headers, composed rooms and their limits
+
+## Reference
+
+- [Method reference](reference/METHODS.md): every public method of every resource family with its parameters, return type and the exceptions it declares, and the map from API error slugs to exception classes. Look methods up here rather than guessing.
+- [Model and field reference](reference/MODELS.md): every result and data class, its fields, their types and what null means.
+- [Compatibility](COMPATIBILITY.md): supported PHP, Guzzle and Laravel versions.
+
+## Optional
+
+- [Changelog](../CHANGELOG.md): what changed in each release.
+- [README](../README.md): overview and a first example.

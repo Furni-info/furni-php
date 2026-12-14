@@ -9,6 +9,8 @@ namespace Furni\Data\Search;
  * kind's query found more than it returned, and the URL of that kind's own search for more.
  *
  * @template-covariant T of object
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class SearchSection
 {

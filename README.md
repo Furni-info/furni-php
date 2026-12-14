@@ -6,6 +6,14 @@ The official PHP SDK for [Furni.info](https://furni.info), the Habbo developer p
 > recipe, crackable, figure, market, user, room, group, shop, badge and render families are
 > implemented, with caching, pagination, enrichment, concurrency, feeds, events and logging.
 
+```bash
+composer require furni/furni-php:^1.0@beta
+```
+
+(`@beta`: only beta releases of 1.0 exist so far, and Composer will not select one without it.)
+
+**For an LLM agent:** after installing, read `vendor/furni/furni-php/docs/llms.txt`. It indexes the guides, the method reference and the model reference, which ship in the package and match the installed version.
+
 **Start with the [guides](docs/guides/README.md):** getting started, hotel context, search and
 enrichment, pagination, errors, caching, quota, testing, diagnostics, optimization, Laravel and
 the live market.

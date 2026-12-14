@@ -12,6 +12,8 @@ use Furni\Hydration\Reader;
  * the key is a publishable key). `binding` names the layer a 429 would name next (`daily`,
  * `app_daily` or `publishable_daily`); null while the quota store is degraded, and an open string, so
  * a layer this SDK does not know still arrives as it was sent.
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class QuotaDaily
 {

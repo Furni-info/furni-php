@@ -2,7 +2,6 @@
 *.php diff=php
 
 /tests export-ignore
-/docs export-ignore
 /resources export-ignore
 /.github export-ignore
 /phpunit.xml.dist export-ignore

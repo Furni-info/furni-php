@@ -8,7 +8,7 @@ use Furni\Hotel;
 use Furni\Meta\Timing;
 
 /**
- * A lifecycle record (, `event.corrected`): the event `id` is replaced by `event`, its complete
+ * A lifecycle record (`event.corrected`): the event `id` is replaced by `event`, its complete
  * corrected representation at `revision`. Apply it only when `revision` is higher than the one you
  * hold.
  *

@@ -7,7 +7,7 @@ namespace Furni\Feeds;
 use DateTimeImmutable;
 
 /**
- * The follower filled a gap through the keyed log ( catch-up fence, or a withdrawn batch's
+ * The follower filled a gap through the keyed log (the catch-up fence, or a withdrawn batch's
  * window). The events it recovered were yielded before this, oldest first; overlap with events you
  * hold is expected (dedupe by `(id, revision)`).
  *

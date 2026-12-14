@@ -8,7 +8,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 
 /**
- * Where a follower starts on a chain without a checkpoint ( start modes):
+ * Where a follower starts on a chain without a checkpoint (the start modes):
  *
  * - {@see latest()} (the default): from the head, future events only;
  * - {@see earliest()}: replay everything the feed still retains (7 days market, 3 days activity);

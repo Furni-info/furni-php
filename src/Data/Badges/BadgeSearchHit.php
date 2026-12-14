@@ -16,6 +16,8 @@ use Furni\Hydration\Reader;
  * otherwise com's English text (null when the badge is not on com). `matchedName` is the text that
  * matched, verbatim: it may be another hotel's wording than `name`, in which case `matchedHotel` says
  * whose. `image` is null while no art mirror is held.
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class BadgeSearchHit
 {

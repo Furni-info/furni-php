@@ -3,8 +3,11 @@
 ## Install
 
 ```bash
-composer require furni/furni-php
+composer require furni/furni-php:^1.0@beta
 ```
+
+The `@beta` is there because only beta releases of 1.0 exist so far, and Composer will not select one
+without it; once 1.0 is tagged stable, a plain `composer require furni/furni-php` works.
 
 It needs PHP 8.2 or newer, with the `json` extension. `curl` is recommended.
 

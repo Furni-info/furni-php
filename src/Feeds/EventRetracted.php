@@ -8,7 +8,7 @@ use Furni\Hotel;
 use Furni\Meta\Timing;
 
 /**
- * A lifecycle record (, `event.retracted`): the event `id` never happened. Remove it when
+ * A lifecycle record (`event.retracted`): the event `id` never happened. Remove it when
  * `revision` is higher than the one you hold. A privacy change is never announced this way.
  */
 final readonly class EventRetracted

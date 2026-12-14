@@ -23,6 +23,8 @@ use Furni\Results\ResultContext;
  * could not be served (it failed or ran out of its time budget). {@see unavailable()} tells them apart,
  * and `meta()->availability->group('users')` says why. A section that answered with nothing is a
  * section with no items, never null.
+ *
+ * @since 1.0.0-beta.2
  */
 final readonly class HotelSearch extends Result
 {

@@ -30,6 +30,8 @@ trait BadgeListing
     /**
      * Fuzzy, ranked discovery of badges by any hotel's name or by code (1–25 hits, cost 1): a ranked
      * sample with `list()`, `first()` and `take()`, not a page. On a hotel context names are that hotel's.
+     *
+     * @since 1.0.0-beta.2
      */
     public function search(string $text): BadgeSearchQuery
     {

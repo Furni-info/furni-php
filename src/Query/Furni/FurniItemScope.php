@@ -55,6 +55,8 @@ final class FurniItemScope
     /**
      * Items that resemble this one, best first, each with its reasons (1–25, default 10; cost 2). On a
      * hotel context the ranking is price-aware and each row carries its price there.
+     *
+     * @since 1.0.0-beta.2
      */
     public function similar(): SimilarQuery
     {
