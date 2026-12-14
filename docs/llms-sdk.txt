@@ -32,6 +32,7 @@ These files ship in the Composer package, in `vendor/furni/furni-php/docs/`, so 
 - [The shop](guides/16-shop.md): NL's catalogue: pages that renumber, a missing page index, honest prices and limited counters, an item's shop history
 - [Badges, wear and leaderboards](guides/17-badges-wear-leaderboards.md): badges and their three counts, owner and wearer samples, what owner counts mean, leaderboards that rank a subset
 - [Render images and composed rooms](guides/18-render.md): canonical render URLs with no key, fetching bytes and `X-Render-*` headers, composed rooms and their limits
+- [Setting up a fansite](guides/19-fansite-setup.md): a persistent cache, what the burst and daily limits mean for a page that makes N calls, a clean busy page
 
 ## Reference
 
@@ -238,6 +239,21 @@ The SDK passes on what Furni.info knows, and nothing more:
   left out items without a price. Say "at least", and never add unknown prices up as zero.
 - **Counts mean what they say.** A bundle's `furniCount` counts different items. Each item's
   `quantity` says how many copies. Show both, not one sum.
+
+## Lists are not arrays
+
+A list or page the SDK returns (`ResultList`, `Page`) is iterable and countable, but it is **not an
+array**: `$list[0]` throws a `LogicException` that names the alternatives.
+
+```php
+$first = $list->first();     // the first item, or null when the list is empty
+foreach ($list as $item) {}  // walk it
+count($list);                // how many
+$list->toArray()[2];         // a position, when you really need one
+```
+
+This is on purpose: a list also carries `meta()`, `response()` and `execution()`, and indexing a
+possibly empty list is how "no results" turns into a crash.
 
 Next: [Search, exact lookups and enrichment](03-search-lookups-enrichment.md).
 
@@ -2864,6 +2880,13 @@ rooms*, the one keyed write surface.
 
 ## URLs: no request, no key
 
+**Keyless means uncharged.** Renders, figures, badge art, `meta()->health()`, `meta()->changelog()`,
+`coverage()` and feeds never send your key, cost 0, and answer with
+`X-RateLimit-Cost: 0`. That set is closed: everything else is charged. Two limits still apply to the keyless
+set: the burst and per-address layers. A render served from the cache, or revalidated with a 304, is
+free of the render limits too, but a render that has to be made fresh spends a per-address bucket (a 429
+with `layer` `ip`), and `fetch(useKey: true)` offers your key to lift that ceiling.
+
 ```php
 $render = $client->render();            // or Furni\Render\Render::at() with no client at all
 
@@ -2971,6 +2994,91 @@ $client->composedRooms()->delete($saved->room->id);
 - `get()` of an id that is not yours is `404 unknown-room` (`NotFoundException`).
 - `RoomSpec` only sends what you set. `RoomSpec::fromArray()` keeps fields this SDK version does not model,
   so a round trip loses nothing.
+
+
+---
+
+<!-- docs/guides/19-fansite-setup.md -->
+
+# 19. Setting up a fansite
+
+What to settle before a site that real visitors load goes live. Each point has a guide of its own; this
+is the order to do them in.
+
+## 1. A persistent cache, from the first page
+
+The default cache is **process memory**, and on an ordinary PHP-FPM site memory is gone when the page
+ends: every visit would repeat every request. Give the client a store that survives:
+
+```php
+use Furni\Cache\Cache;
+use Furni\Furni;
+
+// a directory outside the web root, writable by PHP
+$client = Furni::client(getenv('FURNI_API_KEY'), appName: 'MyFansite/1.0', cache: Cache::files(__DIR__.'/../var/furni-cache'));
+
+// or any PSR-16 cache you already run: Redis, APCu, your framework's
+$client = Furni::client(getenv('FURNI_API_KEY'), appName: 'MyFansite/1.0', cache: $psr16Cache);
+```
+
+The file cache is the right start for one server. Use a shared PSR-16 store (Redis) when several servers
+or workers serve the site, so they share what one of them fetched. How long an answer is reused is the
+server's decision (its freshness and cache headers), not a number you pick; guide 6 explains it. A cache
+hit costs nothing, so this is also the biggest saving on your budget.
+
+## 2. What the limits mean for a page that makes N calls
+
+Two limits shape a page:
+
+- **Burst.** A bucket of `capacity` requests that refills at `refillPerSecond`. A page that sends several
+  uncached requests together spends from it at once; if the bucket runs dry, the SDK waits briefly (an
+  interactive page waits at most about two seconds in total), and then the server answers 429.
+- **Daily.** A budget of cost units per day for the key (and the account behind it).
+
+Each request spends its **cost**, which the server reports (`X-RateLimit-Cost`), so a page's price is the
+sum of its uncached calls. Read your key's numbers instead of assuming them, since they are set per key
+and can change:
+
+```php
+$quota = $client->meta()->quota()->get();      // one request: ask it rarely, not on every page
+$quota->limits->burstCapacity;                 // the bucket's size
+$quota->limits->burstRefillPerSecond;          // how fast it refills
+$quota->limits->dailyRequests;                 // the key's effective daily number
+$quota->burst->remaining;                      // what is left now
+
+$client->rateLimits->layer('burst')?->remaining;   // the last response's picture: free to read
+```
+
+To keep a page inside the bucket: cache (section 1); ask for what the page shows (`with()`, one
+`hotels.search` instead of five lookups); and look before you leap with `$query->estimatedCost()` and,
+after the fact, `$result->execution()->cost` (guides 7 and 10). Keyless calls (renders, figures, badge art,
+health, changelog, coverage, feeds) cost 0, but the burst and per-address layers still apply to them
+(guide 18).
+
+## 3. A clean "busy" page
+
+When a limit is hit, the SDK throws instead of hanging. Catch the retryable errors once, at the edge of
+your page, and show a calm page with the server's own wait:
+
+```php
+use Furni\Exceptions\QuotaExceededException;
+use Furni\Exceptions\RetryableException;
+
+try {
+    $page = renderHome($client);
+} catch (RetryableException $e) {      // a 429 rate limit, or a 503: try again soon
+    http_response_code(503);
+    header('Retry-After: '.($e->retryAfter() ?? 30));
+    $page = 'Busy right now: back in a moment.';
+}
+```
+
+`retryAfter()` is the server's advice in seconds, null when it gave none. A daily limit can mean hours, so
+cap what you tell visitors. A full resource quota (`QuotaExceededException`) is not a wait: it needs
+you to free something. Everything else is a `FurniException` (guide 5).
+
+Before launch, run the page once with `$client->events()` or the execution report (guide 9) and check
+how many requests it sent on a cold cache and on a warm one.
 
 
 ---
@@ -5323,3 +5431,109 @@ The namespace to `use` for each public class, enum and interface. `Furni\Furni`,
 - `Furni\Results\Users`: `UserAchievements`
 - `Furni\Support`: `Clock`, `Sleeper`, `SystemClock`, `SystemSleeper`
 - `Furni\Testing`: `BadgeFixtures`, `EventFixtures`, `FakeClock`, `FakeSleeper`, `FeedServer`, `HotelFixtures`, `InsightFixtures`, `MarketFixtures`, `MockResponse`, `MockTransport`, `RenderFixtures`, `SearchFixtures`, `ShopFixtures`, `StatsFixtures`, `UserFixtures`
+
+## Enums
+
+Every public enum with its cases. `Case = 'value'` is the backing value (what the API sends, and what
+`from()` and `tryFrom()` take); an enum with no value is listed by case name only. `Unrecognized` is the SDK's stand-in for a value it
+does not know yet; it is never sent. Namespaces are above.
+
+- `AchievementSort`: `Name = 'name'`, `Category = 'category'`, `CreatedAt = 'created_at'`, `CreatedAtDesc = '-created_at'`
+- `Acquisition`: `Shop = 'shop'`, `Campaign = 'campaign'`, `Rare = 'rare'`, `Crafted = 'crafted'`, `Crackable = 'crackable'`, `BundleExclusive = 'bundle_exclusive'`, `Unknown = 'unknown'`, `Unrecognized = ''`
+- `ActivityClass`: `Active = 'active'`, `Recent = 'recent'`, `Idle = 'idle'`, `Dormant = 'dormant'`, `Unrecognized = ''`
+- `AsOfKind`: `Observed = 'observed'`, `Verified = 'verified'`, `Computed = 'computed'`, `Closed = 'closed'`, `Unrecognized = ''`
+- `AvailabilityReason`: `AssetsNotExtracted = 'assets-not-extracted'`, `BaselineOnly = 'baseline-only'`, `NoCraftingRelations = 'no-crafting-relations'`, `NoLootRelations = 'no-loot-relations'`, `NoMatch = 'no-match'`, `NotInAnyBundle = 'not-in-any-bundle'`, `PresenceNotStarted = 'presence-not-started'`, `RecipesNotRead = 'recipes-not-read'`, `SummaryNotStarted = 'summary-not-started'`, `ActiveCountsNotStarted = 'active-counts-not-started'`, `ConfirmationOverdue = 'confirmation-overdue'`, `NoPricedItemsMatch = 'no-priced-items-match'`, `ItemNeverPriced = 'item-never-priced'`, `PriceHeadStale = 'price-head-stale'`, `NoOpenOffers = 'no-open-offers'`, `NoOpenOffersMatch = 'no-open-offers-match'`, `SweepOverdue = 'sweep-overdue'`, `HotelOfferBookNotCollected = 'hotel-offer-book-not-collected'`, `UnresolvedListingsOmitted = 'unresolved-listings-omitted'`, `GroupedEntriesNotCollected = 'grouped-entries-not-collected'`, `NotLimitedEdition = 'not-limited-edition'`, `NoSerialsSeen = 'no-serials-seen'`, `UserNotVisited = 'user-not-visited'`, `ProgressionNotCollected = 'progression-not-collected'`, `PrivateProfile = 'private-profile'`, `HiddenOrEmpty = 'hidden-or-empty'`, `OwnListNotCollected = 'own-list-not-collected'`, `FriendsNotCollected = 'friends-not-collected'`, `ListNotRepulled = 'list-not-repulled'`, `PresenceStale = 'presence-stale'`, `NeverObservedWearing = 'never-observed-wearing'`, `BadgesNotCollected = 'badges-not-collected'`, `NoBadges = 'no-badges'`, `AchievementsNotCollected = 'achievements-not-collected'`, `NoProgress = 'no-progress'`, `GroupsNotCollected = 'groups-not-collected'`, `NoGroups = 'no-groups'`, `RoomsNotCollected = 'rooms-not-collected'`, `NoRooms = 'no-rooms'`, `NoCompleteWalk = 'no-complete-walk'`, `NoMembers = 'no-members'`, `NoSnapshotsInRange = 'no-snapshots-in-range'`, `CatalogueNotRefreshed = 'catalogue-not-refreshed'`, `NoProgressCollected = 'no-progress-collected'`, `AcquisitionIncomplete = 'acquisition-incomplete'`, `NoChangesObserved = 'no-changes-observed'`, `NoBaselinePull = 'no-baseline-pull'`, `PresenceNotTracked = 'presence-not-tracked'`, `PublicStatusUnconfirmed = 'public-status-unconfirmed'`, `NoSessionsInRange = 'no-sessions-in-range'`, `NoEventsInWindow = 'no-events-in-window'`, `ActivityFeedLagging = 'activity-feed-lagging'`, `PresenceHistoryNotRetained = 'presence-history-not-retained'`, `RangeBeforeSeries = 'range-before-series'`, `BadgeNotOnHotel = 'badge-not-on-hotel'`, `BadgeArtNotMirrored = 'badge-art-not-mirrored'`, `NoObservedOwners = 'no-observed-owners'`, `NeverObservedWorn = 'never-observed-worn'`, `NotColorable = 'not-colorable'`, `BoardEmpty = 'board-empty'`, `InsightNotRefreshed = 'insight-not-refreshed'`, `SectionUnavailable = 'section-unavailable'`, `SectionTimeout = 'section-timeout'`, `SectionFailed = 'section-failed'`, `NoSimilarItems = 'no-similar-items'`, `EventFeedLagging = 'event-feed-lagging'`, `EventFeedNotCollected = 'event-feed-not-collected'`, `NoMoversMatch = 'no-movers-match'`, `WindowNotCollected = 'window-not-collected'`, `BucketsNotClosed = 'buckets-not-closed'`, `DailyNotCollected = 'daily-not-collected'`, `HourlyNotCollected = 'hourly-not-collected'`, `HourlyNotObserved = 'hourly-not-observed'`, `NoActivityInWindow = 'no-activity-in-window'`, `HotelShopNotCollected = 'hotel-shop-not-collected'`, `ShopObservationOverdue = 'shop-observation-overdue'`, `CatalogIndexNotArchived = 'catalog-index-not-archived'`, `PageHasNoOffers = 'page-has-no-offers'`, `NoOffersMatch = 'no-offers-match'`, `NoLimitedOffers = 'no-limited-offers'`, `NeverInShopSinceTracking = 'never-in-shop-since-tracking'`, `NoDealsMatch = 'no-deals-match'`, `NoTrendingItems = 'no-trending-items'`, `NoVolumeInWindow = 'no-volume-in-window'`, `StatsNotRefreshed = 'stats-not-refreshed'`, `HistoryAcquisitionUnverified = 'history-acquisition-unverified'`, `Unrecognized = ''`
+- `AvailabilityState`: `Available = 'available'`, `KnownEmpty = 'known_empty'`, `Indeterminate = 'indeterminate'`, `NotCollected = 'not_collected'`, `NotCovered = 'not_covered'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`, `Unrecognized = ''`
+- `BadgeArtFormat`: `Gif = 'gif'`, `Png = 'png'`
+- `BadgeImageFormat`: `Gif = 'gif'`, `Png = 'png'`, `Unrecognized = ''`
+- `BadgeImageState`: `Available = 'available'`, `Missing = 'missing'`, `Unrecognized = ''`
+- `BadgeMatchedOn`: `Code = 'code'`, `Name = 'name'`, `Unrecognized = ''`
+- `BadgeOwnerSort`: `FirstSeen = 'first_seen'`, `FirstSeenDesc = '-first_seen'`, `Random = 'random'`
+- `BadgeSort`: `Code = 'code'`, `Name = 'name'`
+- `Board`: `BadgeCollectors = 'badge-collectors'`, `RarestBadges = 'rarest-badges'`, `TopRatedRooms = 'top-rated-rooms'`, `LargestGroups = 'largest-groups'`, `MostWornClothing = 'most-worn-clothing'`, `Levels = 'levels'`
+- `BundleData`: `Details = 'details'`
+- `BundleSort`: `FirstReleaseDesc = '-first_release'`, `FirstRelease = 'first_release'`, `Name = 'name'`, `NameDesc = '-name'`, `Code = 'code'`, `CodeDesc = '-code'`, `Price = 'price'`, `PriceDesc = '-price'`
+- `CacheMode`: `Default = 'default'`, `Revalidate = 'revalidate'`, `Bypass = 'bypass'`
+- `CacheStatus`: `Hit = 'hit'`, `Revalidated = 'revalidated'`, `Refreshed = 'refreshed'`, `Miss = 'miss'`, `Bypass = 'bypass'`, `NotCacheable = 'not-cacheable'`
+- `CadenceClass`: `Realtime = 'realtime'`, `NearRealtime = 'near_realtime'`, `Warm = 'warm'`, `Batch = 'batch'`, `Static = 'static'`, `Unrecognized = ''`
+- `ChangelogKind`: `Added = 'added'`, `Changed = 'changed'`, `Deprecated = 'deprecated'`, `Removed = 'removed'`, `Unrecognized = ''`
+- `ClothingData`: `Details = 'details'`
+- `ClothingSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`
+- `CostBasis`: `Learned = 'learned'`, `Default = 'default'`, `Mixed = 'mixed'`
+- `CoverageState`: `Collected = 'collected'`, `NotCollected = 'not_collected'`, `Paused = 'paused'`, `Unrecognized = ''`
+- `CrackableData`: `Details = 'details'`
+- `CrackableSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `UniqueDrops = 'unique_drops'`, `UniqueDropsDesc = '-unique_drops'`
+- `DatasetHealth`: `Ok = 'ok'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`, `Unrecognized = ''`
+- `DealConfidence`: `Low = 'low'`, `Medium = 'medium'`, `High = 'high'`, `Unrecognized = ''`
+- `DealSort`: `DiscountDesc = '-discount'`, `CurrentPrice = 'current_price'`, `SoldCount30dDesc = '-sold_count_30d'`
+- `EffectKind`: `Effect = 'fx'`, `Dance = 'dance'`, `Unrecognized = ''`
+- `Emptiness`: `KnownEmpty = 'known_empty'`, `Indeterminate = 'indeterminate'`
+- `EntryKind`: `Group = 'group'`, `Listing = 'listing'`, `Unrecognized = ''`
+- `EventSort`: `NewestFirst = '-detected_at'`, `OldestFirst = 'detected_at'`
+- `EventType`: `UserRenamed = 'user.renamed'`, `UserMottoChanged = 'user.motto_changed'`, `UserLevelUp = 'user.level_up'`, `UserOutfitChanged = 'user.outfit_changed'`, `UserBadgeFirstSeen = 'user.badge_first_seen'`, `UserFriendAdded = 'user.friend_added'`, `UserFriendRemoved = 'user.friend_removed'`, `UserGroupJoined = 'user.group_joined'`, `UserGroupLeft = 'user.group_left'`, `UserGroupAdminGained = 'user.group_admin_gained'`, `UserGroupAdminLost = 'user.group_admin_lost'`, `UserRoomAcquired = 'user.room_acquired'`, `UserRoomLost = 'user.room_lost'`, `UserCameOnline = 'user.came_online'`, `UserWentOffline = 'user.went_offline'`, `GroupMemberJoined = 'group.member_joined'`, `GroupMemberLeft = 'group.member_left'`, `GroupAdminGained = 'group.admin_gained'`, `GroupAdminLost = 'group.admin_lost'`, `RoomRenamed = 'room.renamed'`, `RoomOwnerAcquired = 'room.owner_acquired'`, `RoomOwnerLost = 'room.owner_lost'`, `Unrecognized = ''`
+- `FanOutPhase`: `Initial = 'initial'`, `Continuation = 'continuation'`
+- `Feed`: `MarketEvents = 'market_events'`, `Activity = 'activity'`
+- `FriendSort`: `Name = 'name'`, `SinceDesc = '-since'`, `Since = 'since'`
+- `FurniData`: `Details = 'details'`, `Names = 'names'`, `Revisions = 'revisions'`, `Recipes = 'recipes'`, `Bundles = 'bundles'`, `Loot = 'loot'`, `Clothing = 'clothing'`, `Market = 'market'`
+- `FurniSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`, `Revision = 'revision'`, `RevisionDesc = '-revision'`
+- `FurniType`: `Floor = 'floor'`, `Wall = 'wall'`, `Clothing = 'clothing'`, `Effect = 'effect'`, `Badge = 'badge'`, `Pet = 'pet'`, `Other = 'other'`, `Unrecognized = ''`
+- `Gender`: `Male = 'M'`, `Female = 'F'`, `Unisex = 'U'`, `Unrecognized = ''`
+- `Gesture`: `Smile = 'sml'`, `Sad = 'sad'`, `Angry = 'agr'`, `Surprised = 'srp'`, `Speak = 'spk'`, `Eyeblink = 'eyb'`
+- `GifAlpha`: `Dither = 'dither'`, `Threshold = 'threshold'`
+- `GroupType`: `Normal = 'normal'`, `Exclusive = 'exclusive'`, `Closed = 'closed'`, `Unrecognized = ''`
+- `HandMode`: `Carry = 'crr'`, `Drink = 'drk'`, `Unrecognized = ''`
+- `HealthStatus`: `Ok = 'ok'`, `Degraded = 'degraded'`, `Unrecognized = ''`
+- `HistoryPeriod`: `Days7 = '7d'`, `Days14 = '14d'`, `Days30 = '30d'`, `Days90 = '90d'`, `Year = '1y'`, `All = 'all'`
+- `HistoryResolution`: `Daily = 'daily'`, `Hourly = 'hourly'`, `Unrecognized = ''`
+- `HistorySource`: `FurniInfo = 'furni.info'`, `HabboapiSite = 'habboapi.site'`, `Unrecognized = ''`
+- `Hotel`: `NL = 'nl'`, `COM = 'com'`, `DE = 'de'`, `ES = 'es'`, `FR = 'fr'`, `FI = 'fi'`, `IT = 'it'`, `BR = 'br'`, `TR = 'tr'`, `Unrecognized = ''`
+- `HotelBadgeSort`: `Code = 'code'`, `Name = 'name'`, `OfficialOwners = 'official_owners'`, `OfficialOwnersDesc = '-official_owners'`, `Earners30d = 'earners_30d'`, `Earners30dDesc = '-earners_30d'`, `FirstSeen = 'first_seen'`, `FirstSeenDesc = '-first_seen'`
+- `HotelData`: `Presence = 'presence'`, `Population = 'population'`, `Activity = 'activity'`, `Market = 'market'`
+- `ItemOfferSort`: `Price = 'price'`, `PriceDesc = '-price'`, `FirstSeen = 'first_seen_at'`, `FirstSeenDesc = '-first_seen_at'`, `Serial = 'serial'`
+- `KeyExposure`: `Secret = 'secret'`, `Publishable = 'publishable'`
+- `LineSort`: `Release = 'release'`, `ReleaseDesc = '-release'`, `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`
+- `LootSource`: `Furni = 'furni'`, `ArchiveHabbodex = 'archive:habbodex'`, `Unrecognized = ''`
+- `LtdSort`: `LastSeenDesc = '-last_seen_at'`, `Classname = 'classname'`, `DistinctSerialsDesc = '-distinct_serials_seen'`, `OpenSerialsDesc = '-open_serials'`, `CheapestOpen = 'cheapest_open'`
+- `Mannequin`: `Default = 'default'`, `Ghost = 'ghost'`, `Outline = 'outline'`, `DefaultInverted = 'default_inverted'`, `GhostInverted = 'ghost_inverted'`, `OutlineInverted = 'outline_inverted'`
+- `MarketEventType`: `Listed = 'market.listed'`, `Delisted = 'market.delisted'`, `PriceDropped = 'market.price_dropped'`, `PriceRose = 'market.price_rose'`, `Appeared = 'market.appeared'`, `Disappeared = 'market.disappeared'`, `OfferListed = 'market.offer_listed'`, `OfferVanished = 'market.offer_vanished'`, `Unrecognized = ''`
+- `MatchedOn`: `Name = 'name'`, `FormerName = 'former_name'`, `Unrecognized = ''`
+- `MemberSort`: `SinceDesc = '-since'`, `Since = 'since'`, `Name = 'name'`, `AccountCreatedDesc = '-member_account_created_at'`
+- `MoveDirection`: `Up = 'up'`, `Down = 'down'`, `Unrecognized = ''`
+- `MoverWindow`: `Hours24 = '24h'`, `Days7 = '7d'`, `Days30 = '30d'`, `Unrecognized = ''`
+- `OfferSort`: `Price = 'price'`, `PriceDesc = '-price'`, `FirstSeen = 'first_seen_at'`, `FirstSeenDesc = '-first_seen_at'`
+- `PointType`: `Diamonds = 'diamonds'`, `Duckets = 'duckets'`, `Other = 'other'`, `Unrecognized = ''`
+- `PopularityLabel`: `VeryNiche = 'very_niche'`, `Niche = 'niche'`, `Common = 'common'`, `Popular = 'popular'`, `WildlyPopular = 'wildly_popular'`, `Unrecognized = ''`
+- `PopularityMetric`: `Wearers = 'wearers'`, `Owners = 'owners'`
+- `PresenceBucket`: `Minute = 60`, `FiveMinutes = 300`, `Hour = 3600`, `Day = 86400`
+- `PresenceTracking`: `Minute = 'minute'`, `Sweep = 'sweep'`, `Unrecognized = ''`
+- `PriceSort`: `Classname = 'classname'`, `CurrentPrice = 'current_price'`, `CurrentPriceDesc = '-current_price'`, `AsOf = 'as_of'`, `AsOfDesc = '-as_of'`, `VerifiedAt = 'verified_at'`, `VerifiedAtDesc = '-verified_at'`
+- `PriceState`: `Priced = 'priced'`, `NoOffers = 'no_offers'`, `Unknown = 'unknown'`, `Expired = 'expired'`, `Unrecognized = ''`
+- `ProductKind`: `Furni = 'furni'`, `Badge = 'badge'`, `Effect = 'effect'`, `Bot = 'bot'`, `Pet = 'pet'`, `Other = 'other'`, `Unrecognized = ''`
+- `PromoColorMethod`: `Mask = 'mask'`, `PaletteSnap = 'palette_snap'`, `Manual = 'manual'`, `Unrecognized = ''`
+- `ProvenanceKind`: `Fact = 'fact'`, `Observed = 'observed'`, `Derived = 'derived'`, `Archived = 'archived'`, `Unrecognized = ''`
+- `RarityTier`: `Unique = 'unique'`, `Legendary = 'legendary'`, `Mythical = 'mythical'`, `Epic = 'epic'`, `Rare = 'rare'`, `Uncommon = 'uncommon'`, `Common = 'common'`, `Unrecognized = ''`
+- `RecipeData`: `Details = 'details'`
+- `RecipeSort`: `Output = 'output'`, `Table = 'table'`
+- `RefKind`: `Hotel = 'hotel'`, `User = 'user'`, `Group = 'group'`, `Room = 'room'`, `Furni = 'furni'`, `Clothing = 'clothing'`, `Badge = 'badge'`, `Achievement = 'achievement'`, `Bundle = 'bundle'`, `Revision = 'revision'`, `StoredRoom = 'stored_room'`, `Unrecognized = ''`
+- `RelationState`: `NotRequested = 'not_requested'`, `NotApplicable = 'not_applicable'`, `Loaded = 'loaded'`, `Unavailable = 'unavailable'`
+- `RenderFormat`: `Webp = 'webp'`, `Png = 'png'`, `Apng = 'apng'`, `Gif = 'gif'`
+- `RevisionSource`: `Furni = 'furni'`, `Wayback = 'wayback'`, `Unrecognized = ''`
+- `SearchKind`: `Users = 'users'`, `Groups = 'groups'`, `Rooms = 'rooms'`, `Furni = 'furni'`, `Badges = 'badges'`
+- `SerialSort`: `Serial = 'serial'`, `FirstSeenDesc = '-first_seen_at'`, `LastSeenDesc = '-last_seen_at'`, `Price = 'price'`
+- `ShopCurrency`: `Credits = 'credits'`, `Diamonds = 'diamonds'`, `Duckets = 'duckets'`, `Other = 'other'`, `Unrecognized = ''`
+- `ShopHistorySort`: `FirstSeenDesc = '-first_seen_at'`, `FirstSeen = 'first_seen_at'`
+- `ShopLimitedSort`: `SoldShareDesc = '-sold_share'`, `Remaining = 'remaining'`, `FirstSeenDesc = '-first_seen_at'`, `Credits = 'credits'`
+- `ShopOfferSort`: `Page = 'page'`, `Credits = 'credits'`, `CreditsDesc = '-credits'`, `Name = 'name'`
+- `StateToken`: `Idle = 'idle'`, `Off = 'off'`, `Default = 'default'`, `Active = 'active'`, `On = 'on'`, `Toggled = 'toggled'`
+- `TimingBasis`: `Published = 'published'`, `Confirmed = 'confirmed'`, `FirstSighting = 'first_sighting'`, `MissedTwice = 'missed_twice'`, `ScrapeDiff = 'scrape_diff'`, `SweepDiff = 'sweep_diff'`, `Poll = 'poll'`, `Snapshot = 'snapshot'`, `Capture = 'capture'`, `Unrecognized = ''`
+- `TransitionKind`: `Redrawn = 'redrawn'`, `Recropped = 'recropped'`, `SpritesChanged = 'sprites_changed'`, `MetadataOnly = 'metadata_only'`, `Unrecognized = ''`
+- `UserAchievementSort`: `ScoreDesc = '-score'`, `Score = 'score'`, `Level = 'level'`, `LevelDesc = '-level'`, `Name = 'name'`
+- `UserBadgeSort`: `FirstSeenDesc = '-first_seen_at'`, `FirstSeen = 'first_seen_at'`, `Rarity = 'rarity'`, `Code = 'code'`
+- `UserGroup`: `Progression = 'progression'`, `SelectedBadges = 'selected_badges'`, `Counts = 'counts'`, `Collected = 'collected'`
+- `UserGroupSort`: `SinceDesc = '-since'`, `Since = 'since'`, `Name = 'name'`, `MemberCountDesc = '-member_count'`
+- `UserRoomSort`: `RatingDesc = '-rating'`, `Rating = 'rating'`, `CreatedAt = 'created_at'`, `CreatedAtDesc = '-created_at'`, `Name = 'name'`
+- `VisualBehaviour`: `Static = 'static'`, `Ambient = 'ambient'`, `Toggle = 'toggle'`, `Usage = 'usage'`, `Random = 'random'`, `Crackable = 'crackable'`, `Unrecognized = ''`
+- `VolumeBy`: `Credits = 'credits'`, `Sales = 'sales'`
+- `WardrobeSort`: `FirstSeenDesc = '-first_seen_at'`, `FirstSeen = 'first_seen_at'`
+- `WearColor`: `Promo = 'promo'`, `Deterministic = 'deterministic'`, `Random = 'random'`
+- `WearerSort`: `ObservedDesc = '-observed_at'`, `Random = 'random'`

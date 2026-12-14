@@ -43,7 +43,7 @@ final class MethodReference
             }
         }
 
-        return $out.self::errors($root).self::namespaces($root);
+        return $out.self::errors($root).self::namespaces($root).self::enums($root);
     }
 
     /** @return list<ReflectionClass<object>> */
@@ -202,6 +202,33 @@ final class MethodReference
         foreach ($byNamespace as $namespace => $names) {
             sort($names);
             $out .= "- `{$namespace}`: ".implode(', ', array_map(static fn(string $n): string => "`{$n}`", $names))."\n";
+        }
+
+        return $out;
+    }
+
+    /** Every enum's cases and backing values, so a value is never a guess. */
+    private static function enums(string $root): string
+    {
+        $enums = [];
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("{$root}/src", \FilesystemIterator::SKIP_DOTS)) as $file) {
+            if (! $file instanceof \SplFileInfo || $file->getExtension() !== 'php') {
+                continue;
+            }
+            $name = 'Furni\\'.str_replace('/', '\\', substr($file->getPathname(), strlen("{$root}/src/"), -4));
+            if (! enum_exists($name)) {
+                continue;
+            }
+            $class = new \ReflectionEnum($name);
+            if (! str_contains((string) $class->getDocComment(), '@internal')) {
+                $enums[$class->getShortName()] = $class;
+            }
+        }
+        ksort($enums);
+        $out = "\n## Enums\n\nEvery public enum with its cases. `Case = 'value'` is the backing value (what the API sends, and what\n`from()` and `tryFrom()` take); an enum with no value is listed by case name only. `Unrecognized` is the SDK's stand-in for a value it\ndoes not know yet; it is never sent. Namespaces are above.\n\n";
+        foreach ($enums as $short => $class) {
+            $cases = array_map(static fn(\ReflectionEnumUnitCase $c): string => $c instanceof \ReflectionEnumBackedCase ? sprintf('`%s = %s`', $c->getName(), var_export($c->getBackingValue(), true)) : "`{$c->getName()}`", $class->getCases());
+            $out .= "- `{$short}`: ".implode(', ', $cases)."\n";
         }
 
         return $out;

@@ -25,6 +25,7 @@ because you rarely need them.
 | 16 | [The shop](16-shop.md) | NL's catalogue: pages that renumber, a missing page index, honest prices and limited counters, an item's shop history |
 | 17 | [Badges, wear and leaderboards](17-badges-wear-leaderboards.md) | badges and their three counts, owner and wearer samples, what owner counts mean, leaderboards that rank a subset |
 | 18 | [Render images and composed rooms](18-render.md) | canonical render URLs with no key, fetching bytes and `X-Render-*` headers, composed rooms and their limits |
+| 19 | [Setting up a fansite](19-fansite-setup.md) | a persistent cache, what the burst and daily limits mean for a page that makes N calls, a clean busy page |
 
 Every model's fields, types and reading methods are in the generated
 [model and field reference](../reference/MODELS.md).

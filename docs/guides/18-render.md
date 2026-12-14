@@ -7,6 +7,13 @@ rooms*, the one keyed write surface.
 
 ## URLs: no request, no key
 
+**Keyless means uncharged.** Renders, figures, badge art, `meta()->health()`, `meta()->changelog()`,
+`coverage()` and feeds never send your key, cost 0, and answer with
+`X-RateLimit-Cost: 0`. That set is closed: everything else is charged. Two limits still apply to the keyless
+set: the burst and per-address layers. A render served from the cache, or revalidated with a 304, is
+free of the render limits too, but a render that has to be made fresh spends a per-address bucket (a 429
+with `layer` `ip`), and `fetch(useKey: true)` offers your key to lift that ceiling.
+
 ```php
 $render = $client->render();            // or Furni\Render\Render::at() with no client at all
 

@@ -84,4 +84,19 @@ The SDK passes on what Furni.info knows, and nothing more:
 - **Counts mean what they say.** A bundle's `furniCount` counts different items. Each item's
   `quantity` says how many copies. Show both, not one sum.
 
+## Lists are not arrays
+
+A list or page the SDK returns (`ResultList`, `Page`) is iterable and countable, but it is **not an
+array**: `$list[0]` throws a `LogicException` that names the alternatives.
+
+```php
+$first = $list->first();     // the first item, or null when the list is empty
+foreach ($list as $item) {}  // walk it
+count($list);                // how many
+$list->toArray()[2];         // a position, when you really need one
+```
+
+This is on purpose: a list also carries `meta()`, `response()` and `execution()`, and indexing a
+possibly empty list is how "no results" turns into a crash.
+
 Next: [Search, exact lookups and enrichment](03-search-lookups-enrichment.md).

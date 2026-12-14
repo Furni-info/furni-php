@@ -32,6 +32,7 @@ These files ship in the Composer package, in `vendor/furni/furni-php/docs/`, so 
 - [The shop](guides/16-shop.md): NL's catalogue: pages that renumber, a missing page index, honest prices and limited counters, an item's shop history
 - [Badges, wear and leaderboards](guides/17-badges-wear-leaderboards.md): badges and their three counts, owner and wearer samples, what owner counts mean, leaderboards that rank a subset
 - [Render images and composed rooms](guides/18-render.md): canonical render URLs with no key, fetching bytes and `X-Render-*` headers, composed rooms and their limits
+- [Setting up a fansite](guides/19-fansite-setup.md): a persistent cache, what the burst and daily limits mean for a page that makes N calls, a clean busy page
 
 ## Reference
 

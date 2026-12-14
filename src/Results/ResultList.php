@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Furni\Results;
 
+use ArrayAccess;
 use ArrayIterator;
 use Countable;
 use Furni\Enums\AvailabilityState;
@@ -17,9 +18,15 @@ use Traversable;
  *
  * @template-covariant T
  *
+ * It is deliberately not an array: reading `$list[0]` (or writing or unsetting an offset) throws a
+ * `LogicException` that says what to write instead (`first()`, iteration, `toArray()`); `isset($list[0])`
+ * is simply false, so template engines that probe `ArrayAccess` before calling a method keep working.
+ * `ArrayAccess` is implemented only for that message.
+ *
  * @implements IteratorAggregate<int, T>
+ * @implements ArrayAccess<int, mixed>
  */
-readonly class ResultList extends Result implements Countable, IteratorAggregate
+readonly class ResultList extends Result implements ArrayAccess, Countable, IteratorAggregate
 {
     /**
      * @param list<T> $items
@@ -40,6 +47,32 @@ readonly class ResultList extends Result implements Countable, IteratorAggregate
     public function count(): int
     {
         return count($this->items);
+    }
+
+    /** A list has no offsets, so nothing is set: template engines (Twig) probe `isset($list[$name])` before calling a method, and that must not throw. */
+    public function offsetExists(mixed $offset): bool
+    {
+        return false;
+    }
+
+    public function offsetGet(mixed $offset): mixed
+    {
+        throw self::notAnArray();
+    }
+
+    public function offsetSet(mixed $offset, mixed $value): void
+    {
+        throw self::notAnArray();
+    }
+
+    public function offsetUnset(mixed $offset): void
+    {
+        throw self::notAnArray();
+    }
+
+    private static function notAnArray(): \LogicException
+    {
+        return new \LogicException('A result list is not an array and has no offsets. Use first() for the first item (null when empty), foreach to walk it, count() for its size, or toArray()[$i] for a position.');
     }
 
     public function isEmpty(): bool

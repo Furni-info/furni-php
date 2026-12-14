@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added every public enum, with its cases and backing values, to `docs/reference/METHODS.md` (generated, with a staleness test).
+- Added guide 19, "Setting up a fansite": a persistent cache, what the burst and daily limits mean for a page that makes N calls, and a clean "busy" page. Guide 18 says what keyless means (cost 0, but the burst and per-address limits still apply).
+- Guide 2 says a result list is not an array. Reading, writing or unsetting an offset (`$list[0]`) now throws a `LogicException` that points at `first()`, iteration and `toArray()`; `isset($list[0])` is simply false, so template engines such as Twig keep working.
+
 ## 1.0.0-beta.2 — 2026-12-15
 
 The guides and the method reference mark each feature added since 1.0.0-beta.1 **Since 1.0.0-beta.2**.

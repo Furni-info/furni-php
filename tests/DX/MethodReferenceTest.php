@@ -35,6 +35,9 @@ final class MethodReferenceTest extends TestCase
             '| `RateLimitExceededException` | `FurniApiException` | HTTP 429, slug `rate-limit-exceeded` |',
             '| `ConfigurationException` | `InvalidArgumentException` | no API answer',
             '## Namespaces',
+            '## Enums',
+            "- `SearchKind`: `Users = 'users'`",
+            '`PriceState`',
             '**Since 1.0.0-beta.2.**',
         ] as $needle) {
             self::assertStringContainsString($needle, $reference);
