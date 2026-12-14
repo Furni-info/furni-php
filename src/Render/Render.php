@@ -140,7 +140,7 @@ final class Render
             return new RenderImage('', null, $response->headers->get('ETag') ?? $ifNoneMatch, $response->headers->get('Cache-Control'), true, $response->headers);
         }
         if ($response->status >= 400) {
-            throw ExceptionMapper::fromResponse(self::asProblem($response), $runtime->redactor);
+            throw ExceptionMapper::fromResponse(self::asProblem($response, $render->url()), $runtime->redactor);
         }
         $type = strtolower(trim(explode(';', $response->headers->get('Content-Type') ?? '')[0]));
         if ($response->status < 200 || $response->status >= 300 || ! str_starts_with($type, 'image/')) {
@@ -166,16 +166,23 @@ final class Render
     }
 
     /**
-     * An error answer as problem+json: image routes may answer an error as a 1×1 pixel (`Accept:
+     * An error answer as problem+json (a badge's missing art is named as such): image routes may answer an error as a 1×1 pixel (`Accept:
      * image/*`), always with `X-Error: <slug>`, so the slug and status are rebuilt into a problem.
      */
-    private static function asProblem(Response $response): Response
+    private static function asProblem(Response $response, string $url): Response
     {
         if (str_starts_with(strtolower($response->headers->get('Content-Type') ?? ''), 'application/problem+json')) {
             return $response;
         }
         $slug = $response->headers->get('X-Error');
-        $problem = ['status' => $response->status, 'title' => $slug ?? 'Error', 'detail' => 'The render route answered an error without a problem document'.($slug === null ? '.' : " (X-Error: {$slug}).")];
+        $detail = $slug === null
+            ? sprintf('The image route answered HTTP %d with no X-Error header.', $response->status)
+            : sprintf('The image route answered HTTP %d (X-Error: %s). Image requests get a 1×1 pixel on an error so an <img> never breaks; the X-Error header carries the reason.', $response->status, $slug);
+        if ($slug === 'not-found' && preg_match('#/badges/([^/?]+)/image(?:\?|$)#', $url, $m) === 1) {
+            // A badge with no published art: its detail says image.state is `missing`.
+            $detail = sprintf('Badge %s has no published art (its image.state is missing), or no such badge exists (HTTP 404, X-Error: not-found).', rawurldecode($m[1]));
+        }
+        $problem = ['status' => $response->status, 'title' => $slug ?? 'Error', 'detail' => $detail];
         if ($slug !== null && preg_match('/^[a-z0-9-]+$/', $slug) === 1) {
             $problem['type'] = Problem::TYPE_PREFIX.$slug;
         }

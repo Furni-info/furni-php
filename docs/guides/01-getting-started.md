@@ -14,10 +14,21 @@ It needs PHP 8.2 or newer, with the `json` extension. `curl` is recommended.
 ## One client, reused
 
 ```php
+use Furni\Cache\Cache;
 use Furni\Furni;
 
-$client = Furni::client(getenv('FURNI_API_KEY'));
+$client = Furni::client(getenv('FURNI_API_KEY'), appName: 'MyFansite/1.0', cache: Cache::files(__DIR__.'/var/furni-cache'));
 ```
+
+The `cache:` is there from day one: the default cache lives in process memory, which an ordinary PHP-FPM
+site loses at the end of every page (guide 6, and guide 19 for a site that real visitors load). A
+script can leave it out.
+
+**One name, two meanings.** `Furni\Furni` is the client's entry class, and `Furni` is also the root
+namespace. After `use Furni\Furni;`, a relative `Furni\Enums\PriceState` in the same file means
+`Furni\Furni\Enums\PriceState` and fails with "class not found". Write one `use` line per class
+(`use Furni\Enums\PriceState;`) or start the name with a backslash (`\Furni\Enums\PriceState`). The
+method reference ends with the namespace of every class.
 
 Create the client **once** per process and pass it to the code that needs it. It owns:
 - the connection pool;

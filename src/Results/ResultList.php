@@ -110,6 +110,12 @@ readonly class ResultList extends Result implements ArrayAccess, Countable, Iter
         return $this->items[0] ?? null;
     }
 
+    /** @return T|null the last element, or null for an empty list (no request is made) */
+    public function last(): mixed
+    {
+        return $this->items === [] ? null : $this->items[array_key_last($this->items)];
+    }
+
     /** @return list<T> */
     public function toArray(): array
     {

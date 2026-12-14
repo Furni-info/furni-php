@@ -22,6 +22,17 @@ trait WireEnum
         return self::tryFrom($value) ?? self::from('');
     }
 
+    /**
+     * The real cases, without `Unrecognized`: loop over this, not `cases()`, to build a picker or a table
+     * (`cases()` ends with a blank `Unrecognized` entry).
+     *
+     * @return list<self>
+     */
+    public static function known(): array
+    {
+        return array_values(array_filter(self::cases(), static fn(self $case): bool => $case->value !== ''));
+    }
+
     public function isRecognized(): bool
     {
         return $this->value !== '';

@@ -222,6 +222,10 @@ foreach ($log as $event) {
 - **A side is a state or a listing.** `before`/`after` are `MarketState` (`openOffers`,
   `currentPrice`) for item-level events; a listing event's listing is `$event->listing` (the market's
   `ListingEntry`), and its other side is null.
+- **Say "seen by", not "at", for a wide window.** A quiet item's change can have happened any time in the hours
+  before it surfaced, so `timing->earliest` to `timing->latest` may span half a day. On a long window show
+  the day it was seen by (“seen by 2 Jul”, from `latest`), and keep the exact time for events whose window is
+  minutes wide.
 - **Vanished is not sold.** An offer that vanished was sold, expired or withdrawn; `isRemoval()`
   marks the two types that never assert a cause.
 - **The log settles and is corrected.** Rows younger than two minutes are held back, and the item

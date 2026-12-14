@@ -15,7 +15,7 @@ free of the render limits too, but a render that has to be made fresh spends a p
 with `layer` `ip`), and `fetch(useKey: true)` offers your key to lift that ceiling.
 
 ```php
-$render = $client->render();            // or Furni\Render\Render::at() with no client at all
+$render = $client->render();            // or \Furni\Render\Render::at() with no client at all
 
 $render->furni('throne')->scale(2)->format(RenderFormat::Png)->direction(2)->state('active')->url();
 // https://api.furni.info/v1/render/furni/throne@2x.png?dir=2&state=active
@@ -54,6 +54,10 @@ Closed lists are typed, open ones stay strings. `Gesture` (`sml sad agr srp spk 
 ## Badge art
 
 `$client->render()->badge('ACH_Login1')->url()` is the game's own art for a named badge: keyless, cost 0, byte-identical.
+A badge with no published art (`image.state` is `missing` on the badge) answers `fetch()` with a
+`NotFoundException` that says so (“Badge X2603 has no published art…”): check `image.state` first, or catch it.
+An image route answers any error as a 1×1 pixel with an `X-Error` header, so `<img>` never breaks; the SDK
+builds the typed exception from that header on every render route.
 It is not a render route: no scale and no webp, one option `format(BadgeArtFormat::Gif|Png)`. Asking for a format the code has
 no art in is a 404 (never a substitution), and a known code while the API holds no art mirror is `503 unavailable` with a
 `Retry-After`. A group's composed badge code is `not-found` here (group badges are not in V1). `fetch()` reads it like a render.

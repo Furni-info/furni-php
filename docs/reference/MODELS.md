@@ -2500,6 +2500,7 @@ One page of a paginated query, from `->page(limit:, cursor:)`. Pure data: it hol
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
 - `isEmpty(): bool`
+- `last(): mixed`
 - `map(callable $fn): array`
 
 ### Relation
@@ -2537,6 +2538,7 @@ The results of a bounded query, fetched eagerly: iterable, countable, pure data.
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
 - `isEmpty(): bool`
+- `last(): mixed`
 - `map(callable $fn): array`
 
 ### ResultMap
@@ -2818,6 +2820,7 @@ The nine hotels, in the API's fixed order.
 - `first(): mixed`
 - `for(Hotel $hotel): ?HotelEntry` — The entry for one hotel. No I/O.
 - `isEmpty(): bool`
+- `last(): mixed`
 - `map(callable $fn): array`
 
 ### HotelPresence
@@ -2853,6 +2856,7 @@ One consistent walk of a sweep-based collection (`offers()->snapshot()`, `ltd()-
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
 - `isEmpty(): bool`
+- `last(): mixed`
 - `map(callable $fn): array`
 
 ### FurniMarket
@@ -2952,6 +2956,7 @@ The coverage ledger (`/meta/coverage`, keyless): one row per hotel and dataset. 
 - `emptiness(): ?Emptiness` — What an empty list means: null when it is not empty. `KnownEmpty` only when the server said so (`known_empty`); every other empty answer is `Indeterminate`, so a hidden friend list or a partial member list is never read as "none".
 - `first(): mixed`
 - `isEmpty(): bool`
+- `last(): mixed`
 - `map(callable $fn): array`
 
 ### Health

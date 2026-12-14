@@ -1184,7 +1184,7 @@ One item's market (`->furni()->item('throne')->market()`). Getting the scope mak
 
 - `events(): ItemMarketEventsQuery` — The item's market log on the context's hotel, newest first: `page()`, `stream()`, `watch()`.
 - `get(): FurniMarket` — The item's price heads: every hotel from the client, the context's hotel from a hotel context. Throws: `NotFoundException`.
-- `history(): MarketHistoryQuery` — The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`. Pick `resolution(HistoryResolution::Hourly)`: daily points are not served yet.
+- `history(): MarketHistoryQuery` — The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`. Hourly unless you say otherwise: the server's own default is daily, and daily points are not served yet (`resolution(HistoryResolution::Daily)` asks for them anyway and gets `DataUnavailableException`).
 - `offers(): ItemOffersQuery` — The item's open book on the context's hotel: `get()` for all of it, or `page()` / `stream()`.
 - `serials(): SerialsQuery` — Every serial seen listed on the context's hotel (LTDs): `get()`, `page()`, `stream()`.
 
@@ -1258,7 +1258,7 @@ Also has the methods of `PaginatedQuery`.
 - `get(): MarketHistory` — The whole window: every page at 2000 (usually one request). Throws: `DataUnavailableException`, `NotFoundException`.
 - `page(int|null $limit = null, string|null $cursor = null): Page<HistoryPoint>` — Exactly one page (one request).
 - `period(HistoryPeriod $period): MarketHistoryQuery` — The window back from now; replaces `between()`. The server's default is `Days30`.
-- `resolution(HistoryResolution $resolution): MarketHistoryQuery` — The bucket size; the server's default is `Daily` (not served yet). `Unrecognized` is refused (`InvalidArgumentException`).
+- `resolution(HistoryResolution $resolution): MarketHistoryQuery` — The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`, not served yet). `Unrecognized` is refused (`InvalidArgumentException`).
 - `stream(): Stream<HistoryPoint>` — Every point, lazily, 2000 per request as you iterate.
 - `take(int $n): BoundedMarketHistoryQuery` — At most `n` points: offers `list()`.
 
@@ -2348,19 +2348,20 @@ The namespace to `use` for each public class, enum and interface. `Furni\Furni`,
 ## Enums
 
 Every public enum with its cases. `Case = 'value'` is the backing value (what the API sends, and what
-`from()` and `tryFrom()` take); an enum with no value is listed by case name only. `Unrecognized` is the SDK's stand-in for a value it
-does not know yet; it is never sent. Namespaces are above.
+`from()` and `tryFrom()` take); an enum with no value is listed by case name only. Response-side enums also have an `Unrecognized` case (the SDK's
+stand-in for a value it does not know yet; it is never sent and is left out of the lists below): loop over
+`Hotel::known()` or `SomeEnum::known()`, never `cases()`, to build a picker or a table. Namespaces are above.
 
 - `AchievementSort`: `Name = 'name'`, `Category = 'category'`, `CreatedAt = 'created_at'`, `CreatedAtDesc = '-created_at'`
-- `Acquisition`: `Shop = 'shop'`, `Campaign = 'campaign'`, `Rare = 'rare'`, `Crafted = 'crafted'`, `Crackable = 'crackable'`, `BundleExclusive = 'bundle_exclusive'`, `Unknown = 'unknown'`, `Unrecognized = ''`
-- `ActivityClass`: `Active = 'active'`, `Recent = 'recent'`, `Idle = 'idle'`, `Dormant = 'dormant'`, `Unrecognized = ''`
-- `AsOfKind`: `Observed = 'observed'`, `Verified = 'verified'`, `Computed = 'computed'`, `Closed = 'closed'`, `Unrecognized = ''`
-- `AvailabilityReason`: `AssetsNotExtracted = 'assets-not-extracted'`, `BaselineOnly = 'baseline-only'`, `NoCraftingRelations = 'no-crafting-relations'`, `NoLootRelations = 'no-loot-relations'`, `NoMatch = 'no-match'`, `NotInAnyBundle = 'not-in-any-bundle'`, `PresenceNotStarted = 'presence-not-started'`, `RecipesNotRead = 'recipes-not-read'`, `SummaryNotStarted = 'summary-not-started'`, `ActiveCountsNotStarted = 'active-counts-not-started'`, `ConfirmationOverdue = 'confirmation-overdue'`, `NoPricedItemsMatch = 'no-priced-items-match'`, `ItemNeverPriced = 'item-never-priced'`, `PriceHeadStale = 'price-head-stale'`, `NoOpenOffers = 'no-open-offers'`, `NoOpenOffersMatch = 'no-open-offers-match'`, `SweepOverdue = 'sweep-overdue'`, `HotelOfferBookNotCollected = 'hotel-offer-book-not-collected'`, `UnresolvedListingsOmitted = 'unresolved-listings-omitted'`, `GroupedEntriesNotCollected = 'grouped-entries-not-collected'`, `NotLimitedEdition = 'not-limited-edition'`, `NoSerialsSeen = 'no-serials-seen'`, `UserNotVisited = 'user-not-visited'`, `ProgressionNotCollected = 'progression-not-collected'`, `PrivateProfile = 'private-profile'`, `HiddenOrEmpty = 'hidden-or-empty'`, `OwnListNotCollected = 'own-list-not-collected'`, `FriendsNotCollected = 'friends-not-collected'`, `ListNotRepulled = 'list-not-repulled'`, `PresenceStale = 'presence-stale'`, `NeverObservedWearing = 'never-observed-wearing'`, `BadgesNotCollected = 'badges-not-collected'`, `NoBadges = 'no-badges'`, `AchievementsNotCollected = 'achievements-not-collected'`, `NoProgress = 'no-progress'`, `GroupsNotCollected = 'groups-not-collected'`, `NoGroups = 'no-groups'`, `RoomsNotCollected = 'rooms-not-collected'`, `NoRooms = 'no-rooms'`, `NoCompleteWalk = 'no-complete-walk'`, `NoMembers = 'no-members'`, `NoSnapshotsInRange = 'no-snapshots-in-range'`, `CatalogueNotRefreshed = 'catalogue-not-refreshed'`, `NoProgressCollected = 'no-progress-collected'`, `AcquisitionIncomplete = 'acquisition-incomplete'`, `NoChangesObserved = 'no-changes-observed'`, `NoBaselinePull = 'no-baseline-pull'`, `PresenceNotTracked = 'presence-not-tracked'`, `PublicStatusUnconfirmed = 'public-status-unconfirmed'`, `NoSessionsInRange = 'no-sessions-in-range'`, `NoEventsInWindow = 'no-events-in-window'`, `ActivityFeedLagging = 'activity-feed-lagging'`, `PresenceHistoryNotRetained = 'presence-history-not-retained'`, `RangeBeforeSeries = 'range-before-series'`, `BadgeNotOnHotel = 'badge-not-on-hotel'`, `BadgeArtNotMirrored = 'badge-art-not-mirrored'`, `NoObservedOwners = 'no-observed-owners'`, `NeverObservedWorn = 'never-observed-worn'`, `NotColorable = 'not-colorable'`, `BoardEmpty = 'board-empty'`, `InsightNotRefreshed = 'insight-not-refreshed'`, `SectionUnavailable = 'section-unavailable'`, `SectionTimeout = 'section-timeout'`, `SectionFailed = 'section-failed'`, `NoSimilarItems = 'no-similar-items'`, `EventFeedLagging = 'event-feed-lagging'`, `EventFeedNotCollected = 'event-feed-not-collected'`, `NoMoversMatch = 'no-movers-match'`, `WindowNotCollected = 'window-not-collected'`, `BucketsNotClosed = 'buckets-not-closed'`, `DailyNotCollected = 'daily-not-collected'`, `HourlyNotCollected = 'hourly-not-collected'`, `HourlyNotObserved = 'hourly-not-observed'`, `NoActivityInWindow = 'no-activity-in-window'`, `HotelShopNotCollected = 'hotel-shop-not-collected'`, `ShopObservationOverdue = 'shop-observation-overdue'`, `CatalogIndexNotArchived = 'catalog-index-not-archived'`, `PageHasNoOffers = 'page-has-no-offers'`, `NoOffersMatch = 'no-offers-match'`, `NoLimitedOffers = 'no-limited-offers'`, `NeverInShopSinceTracking = 'never-in-shop-since-tracking'`, `NoDealsMatch = 'no-deals-match'`, `NoTrendingItems = 'no-trending-items'`, `NoVolumeInWindow = 'no-volume-in-window'`, `StatsNotRefreshed = 'stats-not-refreshed'`, `HistoryAcquisitionUnverified = 'history-acquisition-unverified'`, `Unrecognized = ''`
-- `AvailabilityState`: `Available = 'available'`, `KnownEmpty = 'known_empty'`, `Indeterminate = 'indeterminate'`, `NotCollected = 'not_collected'`, `NotCovered = 'not_covered'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`, `Unrecognized = ''`
+- `Acquisition`: `Shop = 'shop'`, `Campaign = 'campaign'`, `Rare = 'rare'`, `Crafted = 'crafted'`, `Crackable = 'crackable'`, `BundleExclusive = 'bundle_exclusive'`, `Unknown = 'unknown'`
+- `ActivityClass`: `Active = 'active'`, `Recent = 'recent'`, `Idle = 'idle'`, `Dormant = 'dormant'`
+- `AsOfKind`: `Observed = 'observed'`, `Verified = 'verified'`, `Computed = 'computed'`, `Closed = 'closed'`
+- `AvailabilityReason`: `AssetsNotExtracted = 'assets-not-extracted'`, `BaselineOnly = 'baseline-only'`, `NoCraftingRelations = 'no-crafting-relations'`, `NoLootRelations = 'no-loot-relations'`, `NoMatch = 'no-match'`, `NotInAnyBundle = 'not-in-any-bundle'`, `PresenceNotStarted = 'presence-not-started'`, `RecipesNotRead = 'recipes-not-read'`, `SummaryNotStarted = 'summary-not-started'`, `ActiveCountsNotStarted = 'active-counts-not-started'`, `ConfirmationOverdue = 'confirmation-overdue'`, `NoPricedItemsMatch = 'no-priced-items-match'`, `ItemNeverPriced = 'item-never-priced'`, `PriceHeadStale = 'price-head-stale'`, `NoOpenOffers = 'no-open-offers'`, `NoOpenOffersMatch = 'no-open-offers-match'`, `SweepOverdue = 'sweep-overdue'`, `HotelOfferBookNotCollected = 'hotel-offer-book-not-collected'`, `UnresolvedListingsOmitted = 'unresolved-listings-omitted'`, `GroupedEntriesNotCollected = 'grouped-entries-not-collected'`, `NotLimitedEdition = 'not-limited-edition'`, `NoSerialsSeen = 'no-serials-seen'`, `UserNotVisited = 'user-not-visited'`, `ProgressionNotCollected = 'progression-not-collected'`, `PrivateProfile = 'private-profile'`, `HiddenOrEmpty = 'hidden-or-empty'`, `OwnListNotCollected = 'own-list-not-collected'`, `FriendsNotCollected = 'friends-not-collected'`, `ListNotRepulled = 'list-not-repulled'`, `PresenceStale = 'presence-stale'`, `NeverObservedWearing = 'never-observed-wearing'`, `BadgesNotCollected = 'badges-not-collected'`, `NoBadges = 'no-badges'`, `AchievementsNotCollected = 'achievements-not-collected'`, `NoProgress = 'no-progress'`, `GroupsNotCollected = 'groups-not-collected'`, `NoGroups = 'no-groups'`, `RoomsNotCollected = 'rooms-not-collected'`, `NoRooms = 'no-rooms'`, `NoCompleteWalk = 'no-complete-walk'`, `NoMembers = 'no-members'`, `NoSnapshotsInRange = 'no-snapshots-in-range'`, `CatalogueNotRefreshed = 'catalogue-not-refreshed'`, `NoProgressCollected = 'no-progress-collected'`, `AcquisitionIncomplete = 'acquisition-incomplete'`, `NoChangesObserved = 'no-changes-observed'`, `NoBaselinePull = 'no-baseline-pull'`, `PresenceNotTracked = 'presence-not-tracked'`, `PublicStatusUnconfirmed = 'public-status-unconfirmed'`, `NoSessionsInRange = 'no-sessions-in-range'`, `NoEventsInWindow = 'no-events-in-window'`, `ActivityFeedLagging = 'activity-feed-lagging'`, `PresenceHistoryNotRetained = 'presence-history-not-retained'`, `RangeBeforeSeries = 'range-before-series'`, `BadgeNotOnHotel = 'badge-not-on-hotel'`, `BadgeArtNotMirrored = 'badge-art-not-mirrored'`, `NoObservedOwners = 'no-observed-owners'`, `NeverObservedWorn = 'never-observed-worn'`, `NotColorable = 'not-colorable'`, `BoardEmpty = 'board-empty'`, `InsightNotRefreshed = 'insight-not-refreshed'`, `SectionUnavailable = 'section-unavailable'`, `SectionTimeout = 'section-timeout'`, `SectionFailed = 'section-failed'`, `NoSimilarItems = 'no-similar-items'`, `EventFeedLagging = 'event-feed-lagging'`, `EventFeedNotCollected = 'event-feed-not-collected'`, `NoMoversMatch = 'no-movers-match'`, `WindowNotCollected = 'window-not-collected'`, `BucketsNotClosed = 'buckets-not-closed'`, `DailyNotCollected = 'daily-not-collected'`, `HourlyNotCollected = 'hourly-not-collected'`, `HourlyNotObserved = 'hourly-not-observed'`, `NoActivityInWindow = 'no-activity-in-window'`, `HotelShopNotCollected = 'hotel-shop-not-collected'`, `ShopObservationOverdue = 'shop-observation-overdue'`, `CatalogIndexNotArchived = 'catalog-index-not-archived'`, `PageHasNoOffers = 'page-has-no-offers'`, `NoOffersMatch = 'no-offers-match'`, `NoLimitedOffers = 'no-limited-offers'`, `NeverInShopSinceTracking = 'never-in-shop-since-tracking'`, `NoDealsMatch = 'no-deals-match'`, `NoTrendingItems = 'no-trending-items'`, `NoVolumeInWindow = 'no-volume-in-window'`, `StatsNotRefreshed = 'stats-not-refreshed'`, `HistoryAcquisitionUnverified = 'history-acquisition-unverified'`
+- `AvailabilityState`: `Available = 'available'`, `KnownEmpty = 'known_empty'`, `Indeterminate = 'indeterminate'`, `NotCollected = 'not_collected'`, `NotCovered = 'not_covered'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`
 - `BadgeArtFormat`: `Gif = 'gif'`, `Png = 'png'`
-- `BadgeImageFormat`: `Gif = 'gif'`, `Png = 'png'`, `Unrecognized = ''`
-- `BadgeImageState`: `Available = 'available'`, `Missing = 'missing'`, `Unrecognized = ''`
-- `BadgeMatchedOn`: `Code = 'code'`, `Name = 'name'`, `Unrecognized = ''`
+- `BadgeImageFormat`: `Gif = 'gif'`, `Png = 'png'`
+- `BadgeImageState`: `Available = 'available'`, `Missing = 'missing'`
+- `BadgeMatchedOn`: `Code = 'code'`, `Name = 'name'`
 - `BadgeOwnerSort`: `FirstSeen = 'first_seen'`, `FirstSeenDesc = '-first_seen'`, `Random = 'random'`
 - `BadgeSort`: `Code = 'code'`, `Name = 'name'`
 - `Board`: `BadgeCollectors = 'badge-collectors'`, `RarestBadges = 'rarest-badges'`, `TopRatedRooms = 'top-rated-rooms'`, `LargestGroups = 'largest-groups'`, `MostWornClothing = 'most-worn-clothing'`, `Levels = 'levels'`
@@ -2368,84 +2369,84 @@ does not know yet; it is never sent. Namespaces are above.
 - `BundleSort`: `FirstReleaseDesc = '-first_release'`, `FirstRelease = 'first_release'`, `Name = 'name'`, `NameDesc = '-name'`, `Code = 'code'`, `CodeDesc = '-code'`, `Price = 'price'`, `PriceDesc = '-price'`
 - `CacheMode`: `Default = 'default'`, `Revalidate = 'revalidate'`, `Bypass = 'bypass'`
 - `CacheStatus`: `Hit = 'hit'`, `Revalidated = 'revalidated'`, `Refreshed = 'refreshed'`, `Miss = 'miss'`, `Bypass = 'bypass'`, `NotCacheable = 'not-cacheable'`
-- `CadenceClass`: `Realtime = 'realtime'`, `NearRealtime = 'near_realtime'`, `Warm = 'warm'`, `Batch = 'batch'`, `Static = 'static'`, `Unrecognized = ''`
-- `ChangelogKind`: `Added = 'added'`, `Changed = 'changed'`, `Deprecated = 'deprecated'`, `Removed = 'removed'`, `Unrecognized = ''`
+- `CadenceClass`: `Realtime = 'realtime'`, `NearRealtime = 'near_realtime'`, `Warm = 'warm'`, `Batch = 'batch'`, `Static = 'static'`
+- `ChangelogKind`: `Added = 'added'`, `Changed = 'changed'`, `Deprecated = 'deprecated'`, `Removed = 'removed'`
 - `ClothingData`: `Details = 'details'`
 - `ClothingSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`
 - `CostBasis`: `Learned = 'learned'`, `Default = 'default'`, `Mixed = 'mixed'`
-- `CoverageState`: `Collected = 'collected'`, `NotCollected = 'not_collected'`, `Paused = 'paused'`, `Unrecognized = ''`
+- `CoverageState`: `Collected = 'collected'`, `NotCollected = 'not_collected'`, `Paused = 'paused'`
 - `CrackableData`: `Details = 'details'`
 - `CrackableSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `UniqueDrops = 'unique_drops'`, `UniqueDropsDesc = '-unique_drops'`
-- `DatasetHealth`: `Ok = 'ok'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`, `Unrecognized = ''`
-- `DealConfidence`: `Low = 'low'`, `Medium = 'medium'`, `High = 'high'`, `Unrecognized = ''`
+- `DatasetHealth`: `Ok = 'ok'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`
+- `DealConfidence`: `Low = 'low'`, `Medium = 'medium'`, `High = 'high'`
 - `DealSort`: `DiscountDesc = '-discount'`, `CurrentPrice = 'current_price'`, `SoldCount30dDesc = '-sold_count_30d'`
-- `EffectKind`: `Effect = 'fx'`, `Dance = 'dance'`, `Unrecognized = ''`
+- `EffectKind`: `Effect = 'fx'`, `Dance = 'dance'`
 - `Emptiness`: `KnownEmpty = 'known_empty'`, `Indeterminate = 'indeterminate'`
-- `EntryKind`: `Group = 'group'`, `Listing = 'listing'`, `Unrecognized = ''`
+- `EntryKind`: `Group = 'group'`, `Listing = 'listing'`
 - `EventSort`: `NewestFirst = '-detected_at'`, `OldestFirst = 'detected_at'`
-- `EventType`: `UserRenamed = 'user.renamed'`, `UserMottoChanged = 'user.motto_changed'`, `UserLevelUp = 'user.level_up'`, `UserOutfitChanged = 'user.outfit_changed'`, `UserBadgeFirstSeen = 'user.badge_first_seen'`, `UserFriendAdded = 'user.friend_added'`, `UserFriendRemoved = 'user.friend_removed'`, `UserGroupJoined = 'user.group_joined'`, `UserGroupLeft = 'user.group_left'`, `UserGroupAdminGained = 'user.group_admin_gained'`, `UserGroupAdminLost = 'user.group_admin_lost'`, `UserRoomAcquired = 'user.room_acquired'`, `UserRoomLost = 'user.room_lost'`, `UserCameOnline = 'user.came_online'`, `UserWentOffline = 'user.went_offline'`, `GroupMemberJoined = 'group.member_joined'`, `GroupMemberLeft = 'group.member_left'`, `GroupAdminGained = 'group.admin_gained'`, `GroupAdminLost = 'group.admin_lost'`, `RoomRenamed = 'room.renamed'`, `RoomOwnerAcquired = 'room.owner_acquired'`, `RoomOwnerLost = 'room.owner_lost'`, `Unrecognized = ''`
+- `EventType`: `UserRenamed = 'user.renamed'`, `UserMottoChanged = 'user.motto_changed'`, `UserLevelUp = 'user.level_up'`, `UserOutfitChanged = 'user.outfit_changed'`, `UserBadgeFirstSeen = 'user.badge_first_seen'`, `UserFriendAdded = 'user.friend_added'`, `UserFriendRemoved = 'user.friend_removed'`, `UserGroupJoined = 'user.group_joined'`, `UserGroupLeft = 'user.group_left'`, `UserGroupAdminGained = 'user.group_admin_gained'`, `UserGroupAdminLost = 'user.group_admin_lost'`, `UserRoomAcquired = 'user.room_acquired'`, `UserRoomLost = 'user.room_lost'`, `UserCameOnline = 'user.came_online'`, `UserWentOffline = 'user.went_offline'`, `GroupMemberJoined = 'group.member_joined'`, `GroupMemberLeft = 'group.member_left'`, `GroupAdminGained = 'group.admin_gained'`, `GroupAdminLost = 'group.admin_lost'`, `RoomRenamed = 'room.renamed'`, `RoomOwnerAcquired = 'room.owner_acquired'`, `RoomOwnerLost = 'room.owner_lost'`
 - `FanOutPhase`: `Initial = 'initial'`, `Continuation = 'continuation'`
 - `Feed`: `MarketEvents = 'market_events'`, `Activity = 'activity'`
 - `FriendSort`: `Name = 'name'`, `SinceDesc = '-since'`, `Since = 'since'`
 - `FurniData`: `Details = 'details'`, `Names = 'names'`, `Revisions = 'revisions'`, `Recipes = 'recipes'`, `Bundles = 'bundles'`, `Loot = 'loot'`, `Clothing = 'clothing'`, `Market = 'market'`
 - `FurniSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`, `Revision = 'revision'`, `RevisionDesc = '-revision'`
-- `FurniType`: `Floor = 'floor'`, `Wall = 'wall'`, `Clothing = 'clothing'`, `Effect = 'effect'`, `Badge = 'badge'`, `Pet = 'pet'`, `Other = 'other'`, `Unrecognized = ''`
-- `Gender`: `Male = 'M'`, `Female = 'F'`, `Unisex = 'U'`, `Unrecognized = ''`
+- `FurniType`: `Floor = 'floor'`, `Wall = 'wall'`, `Clothing = 'clothing'`, `Effect = 'effect'`, `Badge = 'badge'`, `Pet = 'pet'`, `Other = 'other'`
+- `Gender`: `Male = 'M'`, `Female = 'F'`, `Unisex = 'U'`
 - `Gesture`: `Smile = 'sml'`, `Sad = 'sad'`, `Angry = 'agr'`, `Surprised = 'srp'`, `Speak = 'spk'`, `Eyeblink = 'eyb'`
 - `GifAlpha`: `Dither = 'dither'`, `Threshold = 'threshold'`
-- `GroupType`: `Normal = 'normal'`, `Exclusive = 'exclusive'`, `Closed = 'closed'`, `Unrecognized = ''`
-- `HandMode`: `Carry = 'crr'`, `Drink = 'drk'`, `Unrecognized = ''`
-- `HealthStatus`: `Ok = 'ok'`, `Degraded = 'degraded'`, `Unrecognized = ''`
+- `GroupType`: `Normal = 'normal'`, `Exclusive = 'exclusive'`, `Closed = 'closed'`
+- `HandMode`: `Carry = 'crr'`, `Drink = 'drk'`
+- `HealthStatus`: `Ok = 'ok'`, `Degraded = 'degraded'`
 - `HistoryPeriod`: `Days7 = '7d'`, `Days14 = '14d'`, `Days30 = '30d'`, `Days90 = '90d'`, `Year = '1y'`, `All = 'all'`
-- `HistoryResolution`: `Daily = 'daily'`, `Hourly = 'hourly'`, `Unrecognized = ''`
-- `HistorySource`: `FurniInfo = 'furni.info'`, `HabboapiSite = 'habboapi.site'`, `Unrecognized = ''`
-- `Hotel`: `NL = 'nl'`, `COM = 'com'`, `DE = 'de'`, `ES = 'es'`, `FR = 'fr'`, `FI = 'fi'`, `IT = 'it'`, `BR = 'br'`, `TR = 'tr'`, `Unrecognized = ''`
+- `HistoryResolution`: `Daily = 'daily'`, `Hourly = 'hourly'`
+- `HistorySource`: `FurniInfo = 'furni.info'`, `HabboapiSite = 'habboapi.site'`
+- `Hotel`: `NL = 'nl'`, `COM = 'com'`, `DE = 'de'`, `ES = 'es'`, `FR = 'fr'`, `FI = 'fi'`, `IT = 'it'`, `BR = 'br'`, `TR = 'tr'`
 - `HotelBadgeSort`: `Code = 'code'`, `Name = 'name'`, `OfficialOwners = 'official_owners'`, `OfficialOwnersDesc = '-official_owners'`, `Earners30d = 'earners_30d'`, `Earners30dDesc = '-earners_30d'`, `FirstSeen = 'first_seen'`, `FirstSeenDesc = '-first_seen'`
 - `HotelData`: `Presence = 'presence'`, `Population = 'population'`, `Activity = 'activity'`, `Market = 'market'`
 - `ItemOfferSort`: `Price = 'price'`, `PriceDesc = '-price'`, `FirstSeen = 'first_seen_at'`, `FirstSeenDesc = '-first_seen_at'`, `Serial = 'serial'`
 - `KeyExposure`: `Secret = 'secret'`, `Publishable = 'publishable'`
 - `LineSort`: `Release = 'release'`, `ReleaseDesc = '-release'`, `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`
-- `LootSource`: `Furni = 'furni'`, `ArchiveHabbodex = 'archive:habbodex'`, `Unrecognized = ''`
+- `LootSource`: `Furni = 'furni'`, `ArchiveHabbodex = 'archive:habbodex'`
 - `LtdSort`: `LastSeenDesc = '-last_seen_at'`, `Classname = 'classname'`, `DistinctSerialsDesc = '-distinct_serials_seen'`, `OpenSerialsDesc = '-open_serials'`, `CheapestOpen = 'cheapest_open'`
 - `Mannequin`: `Default = 'default'`, `Ghost = 'ghost'`, `Outline = 'outline'`, `DefaultInverted = 'default_inverted'`, `GhostInverted = 'ghost_inverted'`, `OutlineInverted = 'outline_inverted'`
-- `MarketEventType`: `Listed = 'market.listed'`, `Delisted = 'market.delisted'`, `PriceDropped = 'market.price_dropped'`, `PriceRose = 'market.price_rose'`, `Appeared = 'market.appeared'`, `Disappeared = 'market.disappeared'`, `OfferListed = 'market.offer_listed'`, `OfferVanished = 'market.offer_vanished'`, `Unrecognized = ''`
-- `MatchedOn`: `Name = 'name'`, `FormerName = 'former_name'`, `Unrecognized = ''`
+- `MarketEventType`: `Listed = 'market.listed'`, `Delisted = 'market.delisted'`, `PriceDropped = 'market.price_dropped'`, `PriceRose = 'market.price_rose'`, `Appeared = 'market.appeared'`, `Disappeared = 'market.disappeared'`, `OfferListed = 'market.offer_listed'`, `OfferVanished = 'market.offer_vanished'`
+- `MatchedOn`: `Name = 'name'`, `FormerName = 'former_name'`
 - `MemberSort`: `SinceDesc = '-since'`, `Since = 'since'`, `Name = 'name'`, `AccountCreatedDesc = '-member_account_created_at'`
-- `MoveDirection`: `Up = 'up'`, `Down = 'down'`, `Unrecognized = ''`
-- `MoverWindow`: `Hours24 = '24h'`, `Days7 = '7d'`, `Days30 = '30d'`, `Unrecognized = ''`
+- `MoveDirection`: `Up = 'up'`, `Down = 'down'`
+- `MoverWindow`: `Hours24 = '24h'`, `Days7 = '7d'`, `Days30 = '30d'`
 - `OfferSort`: `Price = 'price'`, `PriceDesc = '-price'`, `FirstSeen = 'first_seen_at'`, `FirstSeenDesc = '-first_seen_at'`
-- `PointType`: `Diamonds = 'diamonds'`, `Duckets = 'duckets'`, `Other = 'other'`, `Unrecognized = ''`
-- `PopularityLabel`: `VeryNiche = 'very_niche'`, `Niche = 'niche'`, `Common = 'common'`, `Popular = 'popular'`, `WildlyPopular = 'wildly_popular'`, `Unrecognized = ''`
+- `PointType`: `Diamonds = 'diamonds'`, `Duckets = 'duckets'`, `Other = 'other'`
+- `PopularityLabel`: `VeryNiche = 'very_niche'`, `Niche = 'niche'`, `Common = 'common'`, `Popular = 'popular'`, `WildlyPopular = 'wildly_popular'`
 - `PopularityMetric`: `Wearers = 'wearers'`, `Owners = 'owners'`
 - `PresenceBucket`: `Minute = 60`, `FiveMinutes = 300`, `Hour = 3600`, `Day = 86400`
-- `PresenceTracking`: `Minute = 'minute'`, `Sweep = 'sweep'`, `Unrecognized = ''`
+- `PresenceTracking`: `Minute = 'minute'`, `Sweep = 'sweep'`
 - `PriceSort`: `Classname = 'classname'`, `CurrentPrice = 'current_price'`, `CurrentPriceDesc = '-current_price'`, `AsOf = 'as_of'`, `AsOfDesc = '-as_of'`, `VerifiedAt = 'verified_at'`, `VerifiedAtDesc = '-verified_at'`
-- `PriceState`: `Priced = 'priced'`, `NoOffers = 'no_offers'`, `Unknown = 'unknown'`, `Expired = 'expired'`, `Unrecognized = ''`
-- `ProductKind`: `Furni = 'furni'`, `Badge = 'badge'`, `Effect = 'effect'`, `Bot = 'bot'`, `Pet = 'pet'`, `Other = 'other'`, `Unrecognized = ''`
-- `PromoColorMethod`: `Mask = 'mask'`, `PaletteSnap = 'palette_snap'`, `Manual = 'manual'`, `Unrecognized = ''`
-- `ProvenanceKind`: `Fact = 'fact'`, `Observed = 'observed'`, `Derived = 'derived'`, `Archived = 'archived'`, `Unrecognized = ''`
-- `RarityTier`: `Unique = 'unique'`, `Legendary = 'legendary'`, `Mythical = 'mythical'`, `Epic = 'epic'`, `Rare = 'rare'`, `Uncommon = 'uncommon'`, `Common = 'common'`, `Unrecognized = ''`
+- `PriceState`: `Priced = 'priced'`, `NoOffers = 'no_offers'`, `Unknown = 'unknown'`, `Expired = 'expired'`
+- `ProductKind`: `Furni = 'furni'`, `Badge = 'badge'`, `Effect = 'effect'`, `Bot = 'bot'`, `Pet = 'pet'`, `Other = 'other'`
+- `PromoColorMethod`: `Mask = 'mask'`, `PaletteSnap = 'palette_snap'`, `Manual = 'manual'`
+- `ProvenanceKind`: `Fact = 'fact'`, `Observed = 'observed'`, `Derived = 'derived'`, `Archived = 'archived'`
+- `RarityTier`: `Unique = 'unique'`, `Legendary = 'legendary'`, `Mythical = 'mythical'`, `Epic = 'epic'`, `Rare = 'rare'`, `Uncommon = 'uncommon'`, `Common = 'common'`
 - `RecipeData`: `Details = 'details'`
 - `RecipeSort`: `Output = 'output'`, `Table = 'table'`
-- `RefKind`: `Hotel = 'hotel'`, `User = 'user'`, `Group = 'group'`, `Room = 'room'`, `Furni = 'furni'`, `Clothing = 'clothing'`, `Badge = 'badge'`, `Achievement = 'achievement'`, `Bundle = 'bundle'`, `Revision = 'revision'`, `StoredRoom = 'stored_room'`, `Unrecognized = ''`
+- `RefKind`: `Hotel = 'hotel'`, `User = 'user'`, `Group = 'group'`, `Room = 'room'`, `Furni = 'furni'`, `Clothing = 'clothing'`, `Badge = 'badge'`, `Achievement = 'achievement'`, `Bundle = 'bundle'`, `Revision = 'revision'`, `StoredRoom = 'stored_room'`
 - `RelationState`: `NotRequested = 'not_requested'`, `NotApplicable = 'not_applicable'`, `Loaded = 'loaded'`, `Unavailable = 'unavailable'`
 - `RenderFormat`: `Webp = 'webp'`, `Png = 'png'`, `Apng = 'apng'`, `Gif = 'gif'`
-- `RevisionSource`: `Furni = 'furni'`, `Wayback = 'wayback'`, `Unrecognized = ''`
+- `RevisionSource`: `Furni = 'furni'`, `Wayback = 'wayback'`
 - `SearchKind`: `Users = 'users'`, `Groups = 'groups'`, `Rooms = 'rooms'`, `Furni = 'furni'`, `Badges = 'badges'`
 - `SerialSort`: `Serial = 'serial'`, `FirstSeenDesc = '-first_seen_at'`, `LastSeenDesc = '-last_seen_at'`, `Price = 'price'`
-- `ShopCurrency`: `Credits = 'credits'`, `Diamonds = 'diamonds'`, `Duckets = 'duckets'`, `Other = 'other'`, `Unrecognized = ''`
+- `ShopCurrency`: `Credits = 'credits'`, `Diamonds = 'diamonds'`, `Duckets = 'duckets'`, `Other = 'other'`
 - `ShopHistorySort`: `FirstSeenDesc = '-first_seen_at'`, `FirstSeen = 'first_seen_at'`
 - `ShopLimitedSort`: `SoldShareDesc = '-sold_share'`, `Remaining = 'remaining'`, `FirstSeenDesc = '-first_seen_at'`, `Credits = 'credits'`
 - `ShopOfferSort`: `Page = 'page'`, `Credits = 'credits'`, `CreditsDesc = '-credits'`, `Name = 'name'`
 - `StateToken`: `Idle = 'idle'`, `Off = 'off'`, `Default = 'default'`, `Active = 'active'`, `On = 'on'`, `Toggled = 'toggled'`
-- `TimingBasis`: `Published = 'published'`, `Confirmed = 'confirmed'`, `FirstSighting = 'first_sighting'`, `MissedTwice = 'missed_twice'`, `ScrapeDiff = 'scrape_diff'`, `SweepDiff = 'sweep_diff'`, `Poll = 'poll'`, `Snapshot = 'snapshot'`, `Capture = 'capture'`, `Unrecognized = ''`
-- `TransitionKind`: `Redrawn = 'redrawn'`, `Recropped = 'recropped'`, `SpritesChanged = 'sprites_changed'`, `MetadataOnly = 'metadata_only'`, `Unrecognized = ''`
+- `TimingBasis`: `Published = 'published'`, `Confirmed = 'confirmed'`, `FirstSighting = 'first_sighting'`, `MissedTwice = 'missed_twice'`, `ScrapeDiff = 'scrape_diff'`, `SweepDiff = 'sweep_diff'`, `Poll = 'poll'`, `Snapshot = 'snapshot'`, `Capture = 'capture'`
+- `TransitionKind`: `Redrawn = 'redrawn'`, `Recropped = 'recropped'`, `SpritesChanged = 'sprites_changed'`, `MetadataOnly = 'metadata_only'`
 - `UserAchievementSort`: `ScoreDesc = '-score'`, `Score = 'score'`, `Level = 'level'`, `LevelDesc = '-level'`, `Name = 'name'`
 - `UserBadgeSort`: `FirstSeenDesc = '-first_seen_at'`, `FirstSeen = 'first_seen_at'`, `Rarity = 'rarity'`, `Code = 'code'`
 - `UserGroup`: `Progression = 'progression'`, `SelectedBadges = 'selected_badges'`, `Counts = 'counts'`, `Collected = 'collected'`
 - `UserGroupSort`: `SinceDesc = '-since'`, `Since = 'since'`, `Name = 'name'`, `MemberCountDesc = '-member_count'`
 - `UserRoomSort`: `RatingDesc = '-rating'`, `Rating = 'rating'`, `CreatedAt = 'created_at'`, `CreatedAtDesc = '-created_at'`, `Name = 'name'`
-- `VisualBehaviour`: `Static = 'static'`, `Ambient = 'ambient'`, `Toggle = 'toggle'`, `Usage = 'usage'`, `Random = 'random'`, `Crackable = 'crackable'`, `Unrecognized = ''`
+- `VisualBehaviour`: `Static = 'static'`, `Ambient = 'ambient'`, `Toggle = 'toggle'`, `Usage = 'usage'`, `Random = 'random'`, `Crackable = 'crackable'`
 - `VolumeBy`: `Credits = 'credits'`, `Sales = 'sales'`
 - `WardrobeSort`: `FirstSeenDesc = '-first_seen_at'`, `FirstSeen = 'first_seen_at'`
 - `WearColor`: `Promo = 'promo'`, `Deterministic = 'deterministic'`, `Random = 'random'`

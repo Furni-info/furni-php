@@ -62,11 +62,12 @@ final class FurniMarketScope
 
     /**
      * The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`.
-     * Pick `resolution(HistoryResolution::Hourly)`: daily points are not served yet.
+     * Hourly unless you say otherwise: the server's own default is daily, and daily points are not served yet
+     * (`resolution(HistoryResolution::Daily)` asks for them anyway and gets `DataUnavailableException`).
      */
     public function history(): MarketHistoryQuery
     {
-        return new MarketHistoryQuery($this->context, $this->spec('furni.market.history'));
+        return new MarketHistoryQuery($this->context, $this->spec('furni.market.history')->withFilters(['resolution' => HistoryResolution::Hourly->value]));
     }
 
     private function spec(string $operation): QuerySpec

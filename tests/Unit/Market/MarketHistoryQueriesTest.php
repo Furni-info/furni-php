@@ -108,11 +108,13 @@ final class MarketHistoryQueriesTest extends TestCase
         self::assertSame([Emptiness::KnownEmpty, AvailabilityReason::NoActivityInWindow], [$empty->emptiness(), $empty->meta()->availability->reasonCode], 'daily only');
         self::assertSame([0, HistoryResolution::Daily], [count($daily->get()), $daily->get()->resolution]);
 
+        $default = $client->hotel(Hotel::FR)->furni()->item('throne')->market()->history()->get();
+        self::assertSame(HistoryResolution::Hourly, $default->resolution, 'without resolution() the SDK asks for hourly: the server default (daily) is not served yet');
+
         foreach ([
             'hourly not held' => [static fn() => $item(Hotel::TR, 'throne')->get(), AvailabilityReason::HourlyNotCollected],
             'item not observed' => [static fn() => $item(Hotel::NL, 'hc_chr')->get(), AvailabilityReason::HourlyNotObserved],
             'no hourly points is never known_empty' => [static fn() => $item(Hotel::NL, 'chair_norja')->page(), AvailabilityReason::HourlyNotObserved],
-            'daily, by default' => [static fn() => $client->hotel(Hotel::NL)->furni()->item('throne')->market()->history()->get(), AvailabilityReason::DailyNotCollected],
             'daily, chosen' => [static fn() => $client->hotel(Hotel::NL)->furni()->item('throne')->market()->history()->resolution(HistoryResolution::Daily)->page(), AvailabilityReason::DailyNotCollected],
         ] as $case => [$call, $reason]) {
             try {

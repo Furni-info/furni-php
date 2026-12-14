@@ -24,8 +24,12 @@ is null. Counts, rarity and their filters and sorts belong to one hotel, so they
 `$client->hotel(…)->badges()` only: `filter(rarity:)` and `HotelBadgeSort::OfficialOwners`,
 `Earners30d` and `FirstSeen` are not on the client's builder at all, and PHPStan says so.
 
-Sorts ascend, as everywhere: `HotelBadgeSort::OfficialOwners` lists the rarest first (fewest
-holders), `FirstSeen` the oldest first sighting first, a badge without a count last.
+A sort enum has an ascending case and, mostly, a descending twin named with `Desc` (`OfficialOwners` and
+`OfficialOwnersDesc`; the wire value of a descending one starts with `-`). Ascending by itself is the
+default: `HotelBadgeSort::OfficialOwners` lists the rarest first (fewest holders), `FirstSeen` the oldest
+first sighting first, a badge without a count last. For the most owners, or the newest first, pick the
+`Desc` case (`OfficialOwnersDesc`, `FirstSeenDesc`, `Earners30dDesc`). The same holds for every sort
+enum, `FurniSort::ReleaseDesc` included: read the cases in the method reference's enum list.
 
 ## Three counts, three meanings
 

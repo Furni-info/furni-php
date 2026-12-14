@@ -225,9 +225,9 @@ final class MethodReference
             }
         }
         ksort($enums);
-        $out = "\n## Enums\n\nEvery public enum with its cases. `Case = 'value'` is the backing value (what the API sends, and what\n`from()` and `tryFrom()` take); an enum with no value is listed by case name only. `Unrecognized` is the SDK's stand-in for a value it\ndoes not know yet; it is never sent. Namespaces are above.\n\n";
+        $out = "\n## Enums\n\nEvery public enum with its cases. `Case = 'value'` is the backing value (what the API sends, and what\n`from()` and `tryFrom()` take); an enum with no value is listed by case name only. Response-side enums also have an `Unrecognized` case (the SDK's\nstand-in for a value it does not know yet; it is never sent and is left out of the lists below): loop over\n`Hotel::known()` or `SomeEnum::known()`, never `cases()`, to build a picker or a table. Namespaces are above.\n\n";
         foreach ($enums as $short => $class) {
-            $cases = array_map(static fn(\ReflectionEnumUnitCase $c): string => $c instanceof \ReflectionEnumBackedCase ? sprintf('`%s = %s`', $c->getName(), var_export($c->getBackingValue(), true)) : "`{$c->getName()}`", $class->getCases());
+            $cases = array_map(static fn(\ReflectionEnumUnitCase $c): string => $c instanceof \ReflectionEnumBackedCase ? sprintf('`%s = %s`', $c->getName(), var_export($c->getBackingValue(), true)) : "`{$c->getName()}`", array_filter($class->getCases(), static fn(\ReflectionEnumUnitCase $c): bool => $c->getName() !== 'Unrecognized'));
             $out .= "- `{$short}`: ".implode(', ', $cases)."\n";
         }
 

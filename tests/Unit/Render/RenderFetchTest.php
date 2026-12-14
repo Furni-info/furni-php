@@ -81,6 +81,21 @@ final class RenderFetchTest extends TestCase
         self::assertSame('"abc"', $t->sent()[0]->headers->get('If-None-Match'));
     }
 
+    public function test_a_badge_with_no_art_is_named_in_the_not_found_message(): void
+    {
+        $t = new MockTransport();
+        $t->push(self::image(['X-Error' => 'not-found'], 404));
+        $client = Furni::client(transport: $t);
+
+        try {
+            $client->render()->fetch($client->render()->badge('X2603'));
+            self::fail('404');
+        } catch (NotFoundException $e) {
+            self::assertStringContainsString('Badge X2603 has no published art', $e->getMessage());
+            self::assertSame('not-found', $e->slug());
+        }
+    }
+
     public function test_an_error_pixel_becomes_the_typed_exception_from_x_error(): void
     {
         $t = new MockTransport();

@@ -27,8 +27,9 @@ use Furni\Results\Page;
  * }
  * ```
  *
- * Choose the resolution: the server's default is `Daily`, which is not served yet (`get()`
- * throws `DataUnavailableException`, reason `DailyNotCollected`). `Hourly` reaches back 90 days;
+ * The resolution is `Hourly` unless you choose: the server's own default is `Daily`, which is not served
+ * yet (`resolution(HistoryResolution::Daily)` makes `get()` throw `DataUnavailableException`, reason
+ * `DailyNotCollected`). `Hourly` reaches back 90 days;
  * an older window is `InvalidParameterException`. Without `period()` or `between()` the window is
  * the last 30 days.
  *
@@ -45,7 +46,7 @@ use Furni\Results\Page;
  */
 final class MarketHistoryQuery extends PaginatedQuery
 {
-    /** The bucket size; the server's default is `Daily` (not served yet). `Unrecognized` is refused (`InvalidArgumentException`). */
+    /** The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`, not served yet). `Unrecognized` is refused (`InvalidArgumentException`). */
     public function resolution(HistoryResolution $resolution): static
     {
         return $this->filtered(['resolution' => $resolution->value]);

@@ -30,6 +30,15 @@ final class ResultListOffsetTest extends TestCase
         self::assertTrue(empty($list[0]), 'empty() asks offsetExists first and must not throw');
     }
 
+    public function test_last_is_the_final_item_or_null(): void
+    {
+        $list = Furni::client('test-key', transport: SearchFixtures::transport())->badges()->search('login')->list();
+        $items = $list->toArray();
+
+        self::assertSame(end($items), $list->last());
+        self::assertNull(Furni::client('test-key', transport: SearchFixtures::transport())->badges()->search(SearchFixtures::NO_MATCH)->list()->last());
+    }
+
     public function test_writing_and_unsetting_refuse_with_the_same_advice(): void
     {
         $list = Furni::client('test-key', transport: SearchFixtures::transport())->badges()->search('login')->list();

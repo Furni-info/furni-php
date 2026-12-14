@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added `known()` to every response-side enum (`Hotel::known()` already existed): the real cases without `Unrecognized`, for pickers and tables. The method reference's enum list leaves `Unrecognized` out and says so.
+- Added `ResultList::last()` beside `first()`.
+- `furni()->item($cn)->market()->history()` asks for `resolution=hourly` unless you call `resolution()`: the server's default (daily) is not served yet, so the old default threw `DataUnavailableException`.
+- A render fetch that fails with `X-Error: not-found` on a badge says "Badge X2603 has no published art"; every other image-route error names the status and `X-Error` instead of "without a problem document" (image routes answer errors as a pixel by design).
+- Guides: guide 1 shows `cache:` from the first example and warns once about `use Furni\Furni;` against the root namespace; guide 2 documents `known()`, `last()` and readonly list properties; guide 9 explains `raw()`; guide 12 on wording a wide event window ("seen by"); guide 17 no longer says sorts ascend everywhere.
 - Added every public enum, with its cases and backing values, to `docs/reference/METHODS.md` (generated, with a staleness test).
 - Added guide 19, "Setting up a fansite": a persistent cache, what the burst and daily limits mean for a page that makes N calls, and a clean "busy" page. Guide 18 says what keyless means (cost 0, but the burst and per-address limits still apply).
 - Guide 2 says a result list is not an array. Reading, writing or unsetting an offset (`$list[0]`) now throws a `LogicException` that points at `first()`, iteration and `toArray()`; `isset($list[0])` is simply false, so template engines such as Twig keep working.

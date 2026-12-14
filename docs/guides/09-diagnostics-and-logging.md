@@ -262,6 +262,26 @@ refused before it is sent. URLs never carry the key: it travels in a header. Fre
 passed to `raw()`) is scrubbed of every configured secret, raw and URL-encoded, and of anything
 shaped like a credential. Events are plain data, safe to serialize or send to a metrics service.
 
+## `raw()`: a path the SDK does not model
+
+`$client->raw()->get(string $path, array $query = []): RawResult` calls any Furni.info path through the
+same pipeline as everything else: your key, the cache, retries, rate-limit tracking, redaction and the
+typed exceptions all apply. Use it for an endpoint this SDK version has no method for yet, or to see a
+response exactly as sent.
+
+```php
+$result = $client->raw()->get('/furni/throne', ['hotel' => 'nl']);   // path is relative to the base URL, starts with /
+$result->data();                  // `data` exactly as received (arrays and scalars, no model)
+$result->meta()->freshness->asOf; // the typed meta
+$result->response()->requestId(); // status, headers, cost, cache status
+```
+
+The query takes scalars, booleans, dates, enums and lists (nulls are skipped); it does not go in the
+path. It sits on a context, so `$client->withProfile(Profile::background())->raw()` waits like the
+background profile. It does not build models and does not follow pages: walk a cursor yourself. Separately,
+`raw()` on a *model* (`$throne->raw()`) is that object's fields exactly as received, for a field this SDK
+version does not model.
+
 ## No global "last response"
 
 There is no `$client->lastResponse()`. Under concurrency, "last" would belong to whichever task
