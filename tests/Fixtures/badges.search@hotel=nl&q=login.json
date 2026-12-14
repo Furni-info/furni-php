@@ -1,0 +1,116 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400"
+    },
+    "body": {
+        "data": [
+            {
+                "code": "ACH_Login1",
+                "name": "Dagelijkse bezoeker",
+                "description": "Je bent 1 dag ingelogd.",
+                "achievement": {
+                    "base": "Login",
+                    "level": 1
+                },
+                "image": {
+                    "state": "available",
+                    "format": "gif"
+                },
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de"
+                ],
+                "score": 0.88,
+                "matched_on": "name",
+                "matched_name": "Dagelijkse bezoeker",
+                "matched_hotel": "nl"
+            },
+            {
+                "code": "ACH_Login2",
+                "name": "Daily visitor",
+                "description": "You logged in for 2 days.",
+                "achievement": {
+                    "base": "Login",
+                    "level": 2
+                },
+                "image": {
+                    "state": "available",
+                    "format": "gif"
+                },
+                "hotels": [
+                    "nl",
+                    "com",
+                    "de"
+                ],
+                "score": 0.74,
+                "matched_on": "name",
+                "matched_name": "Daily visitor",
+                "matched_hotel": "com"
+            },
+            {
+                "code": "TBU01",
+                "name": null,
+                "description": null,
+                "achievement": null,
+                "image": {
+                    "state": "missing",
+                    "format": null
+                },
+                "hotels": [
+                    "com"
+                ],
+                "score": 0.61,
+                "matched_on": "code",
+                "matched_name": "TBU01",
+                "matched_hotel": null
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T08:12:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 14400,
+                "next_expected_at": "2026-09-17T12:12:00Z",
+                "age_s": 8000
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "achievement": "derived",
+                    "score": "derived",
+                    "matched_on": "derived",
+                    "matched_name": "derived",
+                    "matched_hotel": "derived"
+                }
+            },
+            "availability": {
+                "state": "available",
+                "complete": false,
+                "reason": "badge-art-not-mirrored",
+                "groups": {
+                    "image": {
+                        "state": "available",
+                        "complete": false,
+                        "reason": "badge-art-not-mirrored"
+                    }
+                }
+            },
+            "page": {
+                "count": 3,
+                "limit": 15,
+                "next_cursor": null
+            },
+            "method": {
+                "name": "badge-search",
+                "version": "2026.12",
+                "url": "https://furni.info/docs/methods/badge-search"
+            }
+        }
+    }
+}

@@ -1,0 +1,187 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "3",
+        "Cache-Control": "no-store"
+    },
+    "body": {
+        "data": {
+            "users": {
+                "items": [
+                    {
+                        "user": {
+                            "habbo_id": "hhnl-9f1c2a7e",
+                            "hotel": "nl",
+                            "name": "Example-Ana",
+                            "figure": "hr-3871-35.hd-3091-1370",
+                            "motto": "building things",
+                            "gender": "M",
+                            "online": false,
+                            "member_since": "2004-08-14T12:01:33Z",
+                            "profile_visible": true,
+                            "observations": {
+                                "activity_class": "recent",
+                                "first_seen_at": "2026-08-07T09:12:00Z",
+                                "last_seen_at": "2026-09-17T09:58:21Z",
+                                "last_seen_online_at": "2026-09-16T21:40:10Z",
+                                "last_changed_at": null,
+                                "visibility_checked_at": "2026-09-17T09:58:21Z"
+                            }
+                        },
+                        "matched_on": "name",
+                        "matched_name": "Example-Ana",
+                        "score": 0.94
+                    }
+                ],
+                "has_more": true,
+                "search_url": "https://api.furni.info/v1/hotels/nl/users/search?q=ana&limit=25"
+            },
+            "groups": {
+                "items": [],
+                "has_more": false,
+                "search_url": "https://api.furni.info/v1/hotels/nl/groups/search?q=ana&limit=25"
+            },
+            "rooms": null,
+            "furni": {
+                "items": [
+                    {
+                        "classname": "throne",
+                        "name": "Troon",
+                        "name_hotel": "nl",
+                        "type": "floor",
+                        "category": "chair",
+                        "line": "rare",
+                        "capabilities": {
+                            "tradeable": true,
+                            "rare": false,
+                            "ltd": false,
+                            "nft": false,
+                            "is_clothing": false
+                        },
+                        "release_year": 2001,
+                        "score": 0.97,
+                        "matched_name": "Troon"
+                    }
+                ],
+                "has_more": false,
+                "search_url": "https://api.furni.info/v1/furni/search?q=ana&hotel=nl&limit=25"
+            },
+            "badges": {
+                "items": [
+                    {
+                        "code": "ACH_Login1",
+                        "name": "Dagelijkse bezoeker",
+                        "description": "Je bent 1 dag ingelogd.",
+                        "achievement": {
+                            "base": "Login",
+                            "level": 1
+                        },
+                        "image": {
+                            "state": "available",
+                            "format": "gif"
+                        },
+                        "hotels": [
+                            "nl",
+                            "com",
+                            "de"
+                        ],
+                        "score": 0.88,
+                        "matched_on": "name",
+                        "matched_name": "Dagelijkse bezoeker",
+                        "matched_hotel": "nl"
+                    }
+                ],
+                "has_more": false,
+                "search_url": "https://api.furni.info/v1/badges/search?q=ana&hotel=nl&limit=25"
+            }
+        },
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T08:12:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "warm",
+                "cadence_s": 900,
+                "next_expected_at": "2026-09-17T10:20:00Z",
+                "age_s": 8000,
+                "groups": {
+                    "users": {
+                        "as_of": "2026-09-17T10:05:00Z",
+                        "as_of_kind": "computed",
+                        "cadence_class": "warm",
+                        "cadence_s": 900
+                    },
+                    "groups": {
+                        "as_of": "2026-09-17T10:05:00Z",
+                        "as_of_kind": "computed",
+                        "cadence_class": "warm",
+                        "cadence_s": 900
+                    },
+                    "furni": {
+                        "as_of": "2026-09-17T10:05:00Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "batch",
+                        "cadence_s": 14400
+                    },
+                    "badges": {
+                        "as_of": "2026-09-17T10:05:00Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "batch",
+                        "cadence_s": 14400
+                    }
+                }
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "users.items.score": "derived",
+                    "users.items.matched_on": "derived",
+                    "users.has_more": "derived",
+                    "groups.items.score": "derived",
+                    "groups.has_more": "derived",
+                    "furni.items.score": "derived",
+                    "furni.items.capabilities": "derived",
+                    "furni.items.release_year": "derived",
+                    "furni.has_more": "derived",
+                    "badges.items.achievement": "derived",
+                    "badges.items.score": "derived",
+                    "badges.items.matched_on": "derived",
+                    "badges.items.matched_name": "derived",
+                    "badges.items.matched_hotel": "derived",
+                    "badges.has_more": "derived"
+                }
+            },
+            "availability": {
+                "state": "available",
+                "complete": false,
+                "reason": "section-unavailable",
+                "groups": {
+                    "users": {
+                        "state": "available"
+                    },
+                    "groups": {
+                        "state": "known_empty",
+                        "reason": "no-match"
+                    },
+                    "rooms": {
+                        "state": "unavailable",
+                        "reason": "section-timeout",
+                        "detail": "The rooms search did not finish within its 1 s budget."
+                    },
+                    "furni": {
+                        "state": "available"
+                    },
+                    "badges": {
+                        "state": "available"
+                    }
+                }
+            },
+            "method": {
+                "name": "hotel-search",
+                "version": "2026.12",
+                "url": "https://furni.info/docs/methods/hotel-search"
+            }
+        }
+    }
+}

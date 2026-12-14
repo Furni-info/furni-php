@@ -36,7 +36,7 @@ final class Operations
     private const COSTS = [
         'meta.health' => 0, 'meta.quota' => 0, 'meta.changelog' => 0, 'meta.coverage' => 0, 'figures.decode' => 0, 'figures.encode' => 0, 'render.room.decor' => 0,
         'furni.index' => 2, 'clothing.index' => 2, 'bundles.index' => 2, 'recipes.index' => 2, 'crackables.index' => 2,
-        'market.prices' => 3, 'market.offers' => 3, 'market.ltd' => 2, 'presence.history' => 2, 'users.timeline' => 2, 'users.search' => 2, 'groups.search' => 2, 'rooms.search' => 2, 'badges.index' => 2, 'clothing.popular' => 2, 'insights.leaderboards' => 2, 'market.events' => 2, 'rooms.composed.create' => 3, 'insights.movers' => 2, 'insights.deals' => 2, 'insights.trending' => 2, 'insights.volume' => 2,
+        'market.prices' => 3, 'market.offers' => 3, 'market.ltd' => 2, 'presence.history' => 2, 'users.timeline' => 2, 'users.search' => 2, 'groups.search' => 2, 'rooms.search' => 2, 'badges.index' => 2, 'clothing.popular' => 2, 'insights.leaderboards' => 2, 'market.events' => 2, 'rooms.composed.create' => 3, 'insights.movers' => 2, 'hotels.search' => 3, 'furni.similar' => 2, 'insights.deals' => 2, 'insights.trending' => 2, 'insights.volume' => 2,
     ];
 
     /** The activity ticker's types, shared by its pages and its tail. */
@@ -192,6 +192,7 @@ final class Operations
             new Operation('furni.revision', 'F1', "/furni/{$cn}/revisions/{rev}", keyed: true, hotel: HotelParam::None),
             new Operation('furni.recipes', 'F1', "/furni/{$cn}/recipes", keyed: true, hotel: HotelParam::Valuation, params: [Param::hotel()]),
             new Operation('furni.loot', 'F1', "/furni/{$cn}/loot", keyed: true, hotel: HotelParam::Localize, params: [Param::hotel()]),
+            new Operation('furni.similar', 'F1', "/furni/{$cn}/similar", keyed: true, hotel: HotelParam::Valuation, params: [Param::hotel(), Param::limit(25, 10)], list: true),
             new Operation('furni.bundles', 'F1', "/furni/{$cn}/bundles", keyed: true, hotel: HotelParam::Localize, params: [
                 Param::hotel(), Param::limit(200, 50), Param::cursor(), Param::sort(['-first_release_seen_at']),
             ], paginated: true, pagedField: 'bundles'),
@@ -504,6 +505,13 @@ final class Operations
         return [
             new Operation('users.search', 'F6', '/hotels/{hotel}/users/search', keyed: true, hotel: $none, params: [
                 Param::string('q', required: true), Param::bool('former_names'), Param::limit(25, 10),
+            ], list: true),
+            // `types` is a comma list like an embed list (de-duplicated, sorted); `limit` is per section.
+            new Operation('hotels.search', 'F6', '/hotels/{hotel}/search', keyed: true, hotel: $none, params: [
+                Param::string('q', required: true), new Param('types', ParamType::Include, false, ['users', 'groups', 'rooms', 'furni', 'badges']), Param::limit(10, 5),
+            ]),
+            new Operation('badges.search', 'F6', '/badges/search', keyed: true, hotel: HotelParam::Localize, params: [
+                Param::string('q', required: true), Param::hotel(), Param::limit(25, 15),
             ], list: true),
             new Operation('groups.search', 'F6', '/hotels/{hotel}/groups/search', keyed: true, hotel: $none, params: [
                 Param::string('q', required: true), Param::enum('type', ['normal', 'exclusive', 'closed']), Param::limit(25, 10),

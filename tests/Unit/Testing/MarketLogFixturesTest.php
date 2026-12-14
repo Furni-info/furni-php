@@ -113,6 +113,9 @@ final class MarketLogFixturesTest extends TestCase
         self::assertSame([0.85, 14], [$movers->filter(window: MoverWindow::Days7)->first()?->change, $movers->filter(window: MoverWindow::Days7)->first()?->soldCountWindow]);
         self::assertSame([-0.4, MoveDirection::Down], [$movers->filter(direction: MoveDirection::Down)->first()?->change, $movers->filter(direction: MoveDirection::Down)->first()?->direction]);
         self::assertCount(2, $movers->filter(window: MoverWindow::Days7)->take(10)->list(), 'the server\'s min_sold 3 drops a 2-sale mover');
+        $closed = $movers->filter(window: MoverWindow::Days7)->first();
+        self::assertSame(['2026-09-10', '2026-09-16'], [$closed?->fromDay?->format('Y-m-d'), $closed?->toDay?->format('Y-m-d')], '7d and 30d: the closed days the two prices average');
+        self::assertSame([null, null], [$day->first()?->fromDay, $day->first()?->toDay], '24h: the start-of-window price and the current price, so no days');
         self::assertSame(['rare_parasol'], array_map(static fn($m): string => $m->furni->id, $movers->filter(minPrice: 500)->take(10)->list()->toArray()), 'min_price on the starting price');
         self::assertSame(Emptiness::KnownEmpty, $movers->filter(window: MoverWindow::Days7, minSold: 100)->page()->emptiness());
         self::assertNotNull($day->first()?->freshness->asOf);

@@ -75,6 +75,15 @@ final class ErasuresTest extends TestCase
         $ids = array_map(static fn(ErasureNotice $n): string => $n->id, iterator_to_array($this->client()->erasures()->stream(), false));
         self::assertSame(['N1', 'N2', 'N3'], $ids);
 
+        $seen = [];
+        $recording = new MockTransport(function (Request $r) use (&$seen): Response {
+            $seen[] = $r->operation;
+
+            return $this->erasures($r);
+        });
+        $this->client(transport: $recording)->erasures()->page();
+        self::assertSame(['erasures.list'], $seen, 'the request carries the contract\'s operationId');
+
         $page = $this->client()->erasures()->since('2026-11-02T10:00:00Z')->page();
         self::assertSame(['N2', 'N3'], array_map(static fn(ErasureNotice $n): string => $n->id, $page['notices']), 'inclusive: ties at the boundary are kept');
         self::assertSame([Hotel::NL, 'hhnl-00000002'], [$page['notices'][0]->hotel, $page['notices'][0]->habboId]);

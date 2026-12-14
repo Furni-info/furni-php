@@ -66,7 +66,7 @@ final class ErasuresQuery
             'cursor' => $cursor,
         ], static fn(?string $v): bool => $v !== null);
         $qs = QueryString::build($query);
-        $response = $this->runtime->send(new Request('GET', $this->runtime->config->baseUrl.'/erasures'.($qs === '' ? '' : '?'.$qs), operation: 'erasures.index'));
+        $response = $this->runtime->send(new Request('GET', $this->runtime->config->baseUrl.'/erasures'.($qs === '' ? '' : '?'.$qs), operation: 'erasures.list'));
         if ($response->status === 410) {
             $json = json_decode($response->body, true);
             $problem = is_array($json) ? Problem::fromArray($json) : null;

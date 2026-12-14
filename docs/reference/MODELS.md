@@ -111,6 +111,23 @@ One public player in a badge's owner sample, with our first sighting of the badg
 | `firstSeenAt` | `DateTimeImmutable` |  |
 | `timing` | `Timing` |  |
 
+### BadgeSearchHit
+
+One badge search hit (`/badges/search`), in the server's ranking: a ranked sample, not an enumeration.
+
+| field | type | |
+|---|---|---|
+| `code` | `string` |  |
+| `name` | `?string` |  |
+| `description` | `?string` |  |
+| `achievement` | `?BadgeAchievement` |  |
+| `image` | `?BadgeImage` |  |
+| `hotels` | `list<Hotel>` |  |
+| `score` | `float` | Similarity of the kept candidate, 0–1. The ranking is the server's: do not re-sort by this. |
+| `matchedOn` | `BadgeMatchedOn` |  |
+| `matchedName` | `string` | The name text or the code that matched. |
+| `matchedHotel` | `?Hotel` | The hotel whose name matched; null when the code matched. |
+
 ### BadgeSummary
 
 A badge (`/badges`): its identity and art, the hotels it exists on, and on a hotel context its `facet` there. `image` is null while no art mirror is held (group `image`, `badge-art-not-mirrored`).
@@ -835,6 +852,16 @@ The `observations` group (observed, not published). `firstSeenAt` is when the ca
 | `revisionCount` | `int` | Wire `revision_count`. |
 | `latestRevisionAt` | `?DateTimeImmutable` | Wire `latest_revision_at`. |
 
+### FurniSearchHit
+
+One furni search hit as a hotel-wide search carries it (the `/furni/search` item): the item's `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and `matchedName` (the localization, or classname, that matched). `$client->furni()->search()` returns the same hits as `FurniMatch`, which can carry relations; this one is plain data.
+
+| field | type | |
+|---|---|---|
+| `summary` | `FurniSummary` |  |
+| `score` | `float` |  |
+| `matchedName` | `string` |  |
+
 ### FurniSummary
 
 A catalogue entry as lists and searches return it (schema 06 FurniSummary).
@@ -1067,6 +1094,17 @@ How a revision changed from `fromRevision` (derived).
 | `spritesRemoved` | `int` | Wire `sprites_removed`. |
 | `spritesRedrawn` | `int` | Wire `sprites_redrawn`. |
 | `fromRevision` | `int` | Wire `from_revision`. |
+
+### SimilarItem
+
+An item that resembles another (`->item($cn)->similar()`), in the server's order.
+
+| field | type | |
+|---|---|---|
+| `furni` | `FurniSummary` |  |
+| `score` | `float` |  |
+| `reasons` | `list<string>` |  |
+| `price` | `?PriceHead` |  |
 
 ### SummaryCapabilities
 
@@ -1413,6 +1451,8 @@ An item whose price moved over a window. `change` is relative (`(priceTo − pri
 | `window` | `MoverWindow` |  |
 | `priceFrom` | `int` |  |
 | `priceTo` | `int` |  |
+| `fromDay` | `?DateTimeImmutable` |  |
+| `toDay` | `?DateTimeImmutable` |  |
 | `change` | `float` |  |
 | `direction` | `MoveDirection` |  |
 | `soldCountWindow` | `?int` |  |
@@ -1673,6 +1713,26 @@ The app a key belongs to (`/meta/quota`).
 | `id` | `int` |  |
 | `name` | `string` |  |
 
+### QuotaDaily
+
+The daily limits in cost units. `account` is the pool shared by the account's apps; `app` is the app's own counter (null unless a cap is set); `publishable` is the publishable scope (null unless the key is a publishable key). `binding` names the layer a 429 would name next (`daily`, `app_daily` or `publishable_daily`); null while the quota store is degraded, and an open string, so a layer this SDK does not know still arrives as it was sent.
+
+| field | type | |
+|---|---|---|
+| `account` | `QuotaDailyScope` |  |
+| `app` | `?QuotaDailyScope` |  |
+| `publishable` | `?QuotaDailyScope` |  |
+| `binding` | `?string` |  |
+
+### QuotaDailyScope
+
+One daily counter, in cost units: what the scope has used today and what is left. Both are null while Furni.info's quota store is degraded.
+
+| field | type | |
+|---|---|---|
+| `used` | `?int` |  |
+| `remaining` | `?int` |  |
+
 ### QuotaKey
 
 The key that made the request (`/meta/quota`). `exposure` says whether it is a secret key.
@@ -1696,6 +1756,9 @@ The limits enforced on the key. Only enforced limits appear.
 | `streams` | `int` | Concurrent streams; 0 when the server states none (the SSE streams left V1, and the field with them). |
 | `upstreamDaily` | `int` |  |
 | `storedRooms` | `?int` | Composed rooms the key may keep stored; null: not enforced. |
+| `accountDailyRequests` | `?int` | The account's daily pool, shared by its apps; null when the server does not state it. |
+| `appDailyCap` | `?int` | The owner's per-app cap on the pool; null: no cap is set. |
+| `publishableDailyRequests` | `?int` | The daily budget of the app's publishable keys; null for a secret key. |
 
 ### QuotaUsage
 
@@ -1852,6 +1915,18 @@ A Habbo room (OBJECTS RoomSummary), as of the last observation of its owner's ro
 | `maxVisitors` | `?int` |  |
 | `thumbnailUrl` | `?string` |  |
 | `observations` | `RoomObservations` |  |
+
+## `Furni\Data\Search`
+
+### SearchSection
+
+One kind's part of a hotel-wide search: at most `take` hits in that kind's own order, whether the kind's query found more than it returned, and the URL of that kind's own search for more.
+
+| field | type | |
+|---|---|---|
+| `items` | `list<T>` |  |
+| `hasMore` | `bool` | The kind found more hits than were returned. Never a count, and not a promise that 25 more exist. |
+| `searchUrl` | `string` | The kind's own search for the same text (limit 25): the way to see more. |
 
 ## `Furni\Data\Shop`
 
@@ -2893,6 +2968,7 @@ The caller's full limit picture and live usage (`/meta/quota`): the source of tr
 | `limits` | `QuotaLimits` |  |
 | `burst` | `BurstBucket` |  |
 | `usageToday` | `QuotaUsage` |  |
+| `daily` | `?QuotaDaily` | The daily counters per scope (account pool, app cap, publishable keys); null from a server that does not state them. |
 | `resetsAt` | `DateTimeImmutable` |  |
 
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
@@ -2926,6 +3002,25 @@ A recipe found by enumeration (the recipe graph or a table's recipes). The root 
 - `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
 - `loaded(UnitEnum $key): bool` — Whether a relation was requested and loaded (no I/O).
 - `relation(UnitEnum $key): Relation` — The relation and its state (no I/O). A relation this result type does not declare is a programming error.
+
+## `Furni\Results\Search`
+
+### HotelSearch
+
+The best few matches of each kind for one hotel (`$nl->search('ana')->get()`), grouped by kind. There is no ranking across kinds: do not merge the sections or compare a user's score with a room's.
+
+| field | type | |
+|---|---|---|
+| `users` | `SearchSection<UserSearchHit>\|null` |  |
+| `groups` | `SearchSection<GroupSearchHit>\|null` |  |
+| `rooms` | `SearchSection<RoomSearchHit>\|null` |  |
+| `furni` | `SearchSection<FurniSearchHit>\|null` |  |
+| `badges` | `SearchSection<BadgeSearchHit>\|null` |  |
+| `requested` | `list<SearchKind>` |  |
+
+- `deprecation(): ?Deprecation` — The deprecation notice the response carried, or null (see {@see Deprecation}).
+- `section(SearchKind $kind): ?SearchSection` — One kind's section, or null when it was not requested or could not be served.
+- `unavailable(): array` — The requested kinds that could not be served (failed, or out of time). The call still succeeded: the other sections are good. Retry the call, or the kind's own search, for these.
 
 ## `Furni\Results\Users`
 

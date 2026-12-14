@@ -1,0 +1,104 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=14400, s-maxage=14400, stale-while-revalidate=28800"
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "classname": "sofa_silo",
+                    "name": "Silo Bank",
+                    "name_hotel": "nl",
+                    "type": "floor",
+                    "category": "sofa",
+                    "line": "silo",
+                    "capabilities": {
+                        "tradeable": true,
+                        "rare": false,
+                        "ltd": false,
+                        "nft": false,
+                        "is_clothing": false
+                    },
+                    "release_year": 2012
+                },
+                "score": 0.8,
+                "reasons": [
+                    "same_category",
+                    "price_band",
+                    "co_listed"
+                ],
+                "price": {
+                    "hotel": "nl",
+                    "state": "priced",
+                    "current_price": 135,
+                    "average_price": 140,
+                    "sold_count": null,
+                    "open_offers": 9,
+                    "freshness": {
+                        "as_of": "2026-09-28T10:11:02Z",
+                        "as_of_kind": "observed",
+                        "cadence_class": "near_realtime",
+                        "cadence_s": 60,
+                        "next_expected_at": null,
+                        "age_s": 41,
+                        "verified_at": null
+                    }
+                }
+            },
+            {
+                "furni": {
+                    "classname": "chair_norja",
+                    "name": "Norja Stoel",
+                    "name_hotel": "nl",
+                    "type": "floor",
+                    "category": "sofa",
+                    "line": "norja",
+                    "capabilities": {
+                        "tradeable": true,
+                        "rare": false,
+                        "ltd": false,
+                        "nft": false,
+                        "is_clothing": false
+                    },
+                    "release_year": 2009
+                },
+                "score": 0.45,
+                "reasons": [
+                    "same_category",
+                    "same_release"
+                ],
+                "price": null
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T08:12:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "batch",
+                "cadence_s": 14400,
+                "next_expected_at": "2026-09-17T12:12:00Z",
+                "age_s": 8000
+            },
+            "provenance": {
+                "default": "derived"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "page": {
+                "count": 2,
+                "limit": 10,
+                "next_cursor": null
+            },
+            "method": {
+                "name": "similar-items",
+                "version": "2026.12",
+                "url": "https://furni.info/docs/methods/similar-items"
+            }
+        }
+    }
+}

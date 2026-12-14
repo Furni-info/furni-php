@@ -52,6 +52,15 @@ final class FurniItemScope
         return $this->lookup()->lookup(true);
     }
 
+    /**
+     * Items that resemble this one, best first, each with its reasons (1–25, default 10; cost 2). On a
+     * hotel context the ranking is price-aware and each row carries its price there.
+     */
+    public function similar(): SimilarQuery
+    {
+        return new SimilarQuery($this->context, $this->spec('furni.similar'));
+    }
+
     /** Name, description and numeric id on every hotel (hotel-independent). */
     public function names(): NamesQuery
     {

@@ -64,6 +64,8 @@ final class S0ResourcesTest extends TestCase
         self::assertSame(8.0, $quota->limits->burstRefillPerSecond);
         self::assertSame(1, $quota->burst->fullInSeconds);
         self::assertSame(203, $quota->usageToday->cost);
+        self::assertSame([250000, null, null], [$quota->limits->accountDailyRequests, $quota->limits->appDailyCap, $quota->limits->publishableDailyRequests]);
+        self::assertSame([203, 249797, null, null, 'daily'], [$quota->daily?->account->used, $quota->daily?->account->remaining, $quota->daily?->app, $quota->daily?->publishable, $quota->daily?->binding]);
         self::assertSame('2026-09-18T00:00:00+00:00', $quota->resetsAt->format(DATE_ATOM));
     }
 

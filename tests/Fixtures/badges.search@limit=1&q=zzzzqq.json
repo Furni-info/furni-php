@@ -1,0 +1,46 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "1",
+        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=14400"
+    },
+    "body": {
+        "data": [],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "hotel": "nl",
+            "freshness": {
+                "as_of": "2026-09-17T08:12:00Z",
+                "as_of_kind": "observed",
+                "cadence_class": "batch",
+                "cadence_s": 14400,
+                "next_expected_at": "2026-09-17T12:12:00Z",
+                "age_s": 8000
+            },
+            "provenance": {
+                "default": "fact",
+                "fields": {
+                    "achievement": "derived",
+                    "score": "derived",
+                    "matched_on": "derived",
+                    "matched_name": "derived",
+                    "matched_hotel": "derived"
+                }
+            },
+            "availability": {
+                "state": "known_empty",
+                "reason": "no-match"
+            },
+            "page": {
+                "count": 0,
+                "limit": 1,
+                "next_cursor": null
+            },
+            "method": {
+                "name": "badge-search",
+                "version": "2026.12",
+                "url": "https://furni.info/docs/methods/badge-search"
+            }
+        }
+    }
+}

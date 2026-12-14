@@ -89,4 +89,44 @@ combination costs one request, not nine. When a group is collected on some hotel
 carry it as `null` and the relation is `Unavailable`, with the group's reason
 (`meta()->availability->group('market')`, `complete` false).
 
+## One call for a search box, badge search and similar items
+
+`$nl->search($q)` asks for the best few users, groups, rooms, furni and badges on one hotel in one
+request (cost 1 to 3), grouped by kind. There is no ranking across kinds: show the sections side by side.
+
+```php
+use Furni\Enums\SearchKind;
+
+$result = $nl->search('ana')->types(SearchKind::Users, SearchKind::Furni)->take(3)->get();
+
+foreach ($result->users?->items ?? [] as $hit) { /* UserSearchHit */ }
+$result->furni?->hasMore;        // more than 3 matched; searchUrl is that kind's own search for more
+$result->unavailable();          // kinds that failed or ran out of time: the call still succeeded
+```
+
+A section is null when the kind was not requested **or** could not be served; `unavailable()` tells
+them apart, and `meta()->availability->group('rooms')` says why. A section with no matches is a
+section with no items, never null. Only when every requested kind fails is the call a
+`TemporarilyUnavailableException`. Text is 2 to 80 characters; `take()` is 1 to 10 per kind.
+
+`$client->badges()->search($q)` (or `$nl->badges()->search($q)`, which names badges in that hotel's
+language) finds badges by any hotel's name or by code, 1 to 25 hits, in the server's order:
+`take()`, `list()`, `first()`. `matchedOn` and `matchedName` say what matched and `matchedHotel` whose wording.
+
+`$nl->furni()->item('throne')->similar()` lists items that resemble one by line, category, price band
+and co-listing (1 to 25, default 10), each with its `reasons`. On a hotel context each row carries its
+`price` there.
+
+### Testing it
+
+`Furni\Testing\SearchFixtures` answers all three for tests, on every hotel. The text picks the case:
+an ordinary text fills every requested kind; `SearchFixtures::NO_MATCH` finds nothing;
+`SearchFixtures::ONE_KIND_TIMES_OUT` times the rooms section out (`unavailable()` is
+`[SearchKind::Rooms]`); `SearchFixtures::ALL_KINDS_FAIL` is the 503.
+
+```php
+$nl = Furni::client('test-key', transport: SearchFixtures::transport())->hotel(Hotel::NL);
+$nl->search(SearchFixtures::ONE_KIND_TIMES_OUT)->get()->unavailable();   // [SearchKind::Rooms]
+```
+
 Next: [Pagination and streaming](04-pagination-and-streaming.md).

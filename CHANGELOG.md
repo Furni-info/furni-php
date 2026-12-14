@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added `$client->hotel(Hotel::NL)->search($q)`: the best few users, groups, rooms, furni and badges for one hotel in one request, grouped by kind. `types(SearchKind ...)` narrows the kinds, `take(1..10)` sets the hits per kind and `get()` returns a `HotelSearch` with five nullable `SearchSection`s. A section is null when the kind was not requested or could not be served; `unavailable()` names the kinds that failed, and the call still succeeds.
+- Added `$client->badges()->search($q)` (and `$client->hotel(...)->badges()->search($q)`): fuzzy, ranked badge discovery by any hotel's name or by code, 1 to 25 hits (`take()`, `list()`, `first()`).
+- Added `->furni()->item($cn)->similar()`: items that resemble one by line, category, price band and co-listing, each with its `reasons` and, on a hotel context, its `price`. `take(1..25)`, `list()`, `first()`.
+- Added `Furni\Testing\SearchFixtures`, contract-valid answers and a transport for the three, so a search box or a finder can be tested without the network.
+- `Mover` has `fromDay` and `toDay`: for the 7-day and 30-day windows the two prices are daily averages of closed days, and these are the days. Both are null for 24h.
+- `Quota` has `daily` (the account pool, the app cap and the publishable scope, each with `used` and `remaining`, and the `binding` layer), and `QuotaLimits` has `accountDailyRequests`, `appDailyCap` and `publishableDailyRequests`. All are null from a server that does not state them. `RateLimitExceededException::layer()` may also return `app_daily` and `publishable_daily`.
+- New availability reasons: `section-unavailable`, `section-timeout`, `section-failed`, `no-similar-items`.
+- The erasures request is labelled `erasures.list`, as the API names it, in diagnostics and logs.
 - The V2 example's scrape guard answers a cached live-update or suggest response with its own JSON headers, and SCRAPE-GUARD.md lists the guard's known limits.
 - The V2 example has a scrape guard, so a demo's server-side key can't be used to read Furni.info in bulk: per-visitor request, API-call, paging and write limits (429 with `Retry-After`), a per-request cap on API calls, a daily budget (503 when spent), a short answer cache for the live-update and suggest routes, a render-option filter on the image proxy, and `robots.txt`. On in live mode; see `examples/reference-fansite-v2/docs/SCRAPE-GUARD.md`.
 - `MarketStats::$trades24h`, `$trades7d`, `$creditVolume24h` and `$creditVolume7d` are now `?int`. Null means there is no data for that day (the boundary day, or every one of the seven), never zero; the answer is then also incomplete (`history-acquisition-unverified`). Code that treated them as `int` must handle null. `InsightFixtures` gains an `it` case with the four sums null. The V2 example's market-stats page says "not known" for a null sum.

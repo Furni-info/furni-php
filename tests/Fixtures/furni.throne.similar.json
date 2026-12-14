@@ -1,0 +1,62 @@
+{
+    "status": 200,
+    "headers": {
+        "X-RateLimit-Cost": "2",
+        "Cache-Control": "public, max-age=14400, s-maxage=14400, stale-while-revalidate=28800"
+    },
+    "body": {
+        "data": [
+            {
+                "furni": {
+                    "classname": "sofa_silo",
+                    "name": "Silo Bank",
+                    "name_hotel": "nl",
+                    "type": "floor",
+                    "category": "sofa",
+                    "line": "silo",
+                    "capabilities": {
+                        "tradeable": true,
+                        "rare": false,
+                        "ltd": false,
+                        "nft": false,
+                        "is_clothing": false
+                    },
+                    "release_year": 2012
+                },
+                "score": 0.5,
+                "reasons": [
+                    "same_category",
+                    "co_listed"
+                ],
+                "price": null
+            }
+        ],
+        "meta": {
+            "generated_at": "2026-09-17T10:15:02Z",
+            "freshness": {
+                "as_of": "2026-09-17T08:12:00Z",
+                "as_of_kind": "computed",
+                "cadence_class": "batch",
+                "cadence_s": 14400,
+                "next_expected_at": "2026-09-17T12:12:00Z",
+                "age_s": 8000
+            },
+            "provenance": {
+                "default": "derived"
+            },
+            "availability": {
+                "state": "available"
+            },
+            "page": {
+                "count": 1,
+                "limit": 10,
+                "next_cursor": null
+            },
+            "method": {
+                "name": "similar-items",
+                "version": "2026.12",
+                "url": "https://furni.info/docs/methods/similar-items"
+            }
+        }
+    }
+}

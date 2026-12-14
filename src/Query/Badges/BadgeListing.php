@@ -10,6 +10,7 @@ use Furni\Data\Badges\BadgeSummary;
 use Furni\Hydration\Reader;
 use Furni\Query\FetchOne;
 use Furni\Query\QuerySpec;
+use Furni\Query\Search\BadgeSearchQuery;
 use Furni\Query\Stream;
 use Furni\Results\Page;
 
@@ -24,6 +25,15 @@ trait BadgeListing
     public function changedSince(DateTimeInterface|string $since): static
     {
         return $this->filtered(['changed_since' => $since]);
+    }
+
+    /**
+     * Fuzzy, ranked discovery of badges by any hotel's name or by code (1–25 hits, cost 1): a ranked
+     * sample with `list()`, `first()` and `take()`, not a page. On a hotel context names are that hotel's.
+     */
+    public function search(string $text): BadgeSearchQuery
+    {
+        return new BadgeSearchQuery($this->context, $this->derivedSpec('badges.search', 'search()', "the badge list's", '->badges()')->withFilters(['q' => $text]));
     }
 
     /** At most `n` rows: offers `list()`. */

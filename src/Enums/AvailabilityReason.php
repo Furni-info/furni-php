@@ -92,6 +92,12 @@ enum AvailabilityReason: string
     case BoardEmpty = 'board-empty';
     case InsightNotRefreshed = 'insight-not-refreshed';
 
+    // Hotel-wide search and similar items.
+    case SectionUnavailable = 'section-unavailable';
+    case SectionTimeout = 'section-timeout';
+    case SectionFailed = 'section-failed';
+    case NoSimilarItems = 'no-similar-items';
+
     // Market log and movers (unresolved-listings-omitted belongs to the market).
     case EventFeedLagging = 'event-feed-lagging';
     case EventFeedNotCollected = 'event-feed-not-collected';

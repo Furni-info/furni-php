@@ -19,6 +19,7 @@ use Furni\Query\Meta\CoverageQuery;
 use Furni\Query\Presence\PresenceScope;
 use Furni\Query\QuerySpec;
 use Furni\Query\Recipes\RecipesQuery;
+use Furni\Query\Search\HotelSearchQuery;
 use Furni\RateLimit\RateLimitState;
 use Furni\Resources\FiguresResource;
 use Furni\Resources\GroupsResource;
@@ -66,6 +67,16 @@ final class HotelContext
     public function furni(): FurniQuery
     {
         return new FurniQuery($this->context, new QuerySpec('furni.index'));
+    }
+
+    /**
+     * One call for a search box: the best few users, groups, rooms, furni and badges matching `$q` on this
+     * hotel, grouped by kind (`types()`, `take()`, `get()`). 2–80 characters. Getting it makes no
+     * request until `get()`.
+     */
+    public function search(string $q): HotelSearchQuery
+    {
+        return new HotelSearchQuery($this->context, (new QuerySpec('hotels.search', ['hotel' => $this->hotel->value]))->withFilters(['q' => $q]));
     }
 
     /**

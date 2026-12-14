@@ -13,15 +13,15 @@ use PHPUnit\Framework\TestCase;
 
 final class OperationsTest extends TestCase
 {
-    public function test_the_frozen_surface_is_exactly_102_operations(): void
+    public function test_the_frozen_surface_is_exactly_105_operations(): void
     {
         $bySlice = ['F0' => 0, 'F1' => 0, 'F2' => 0, 'F3' => 0, 'F4' => 0, 'F5' => 0, 'F6' => 0, 'F7' => 0, 'F8' => 0, 'F9' => 0];
         foreach (Operations::all() as $operation) {
             $bySlice[$operation->slice]++;
         }
 
-        self::assertCount(102, Operations::all());
-        self::assertSame(['F0' => 5, 'F1' => 33, 'F2' => 10, 'F3' => 18, 'F4' => 13, 'F5' => 3, 'F6' => 3, 'F7' => 8, 'F8' => 4, 'F9' => 5], $bySlice);
+        self::assertCount(105, Operations::all());
+        self::assertSame(['F0' => 5, 'F1' => 34, 'F2' => 10, 'F3' => 18, 'F4' => 13, 'F5' => 3, 'F6' => 5, 'F7' => 8, 'F8' => 4, 'F9' => 5], $bySlice);
     }
 
     public function test_the_keyless_set_is_closed(): void

@@ -7,6 +7,7 @@ namespace Furni\Results\Meta;
 use DateTimeImmutable;
 use Furni\Data\Meta\BurstBucket;
 use Furni\Data\Meta\QuotaApp;
+use Furni\Data\Meta\QuotaDaily;
 use Furni\Data\Meta\QuotaKey;
 use Furni\Data\Meta\QuotaLimits;
 use Furni\Data\Meta\QuotaUsage;
@@ -32,6 +33,8 @@ final readonly class Quota extends Result
         public QuotaLimits $limits,
         public BurstBucket $burst,
         public QuotaUsage $usageToday,
+        /** The daily counters per scope (account pool, app cap, publishable keys); null from a server that does not state them. */
+        public ?QuotaDaily $daily,
         public DateTimeImmutable $resetsAt,
         private array $raw,
         ResultContext $context,
@@ -49,6 +52,7 @@ final readonly class Quota extends Result
             limits: QuotaLimits::fromReader($r->object('limits')),
             burst: BurstBucket::fromReader($r->object('burst')),
             usageToday: QuotaUsage::fromReader($r->object('usage_today')),
+            daily: $r->has('daily') ? QuotaDaily::fromReader($r->object('daily')) : null,
             resetsAt: $r->timestamp('resets_at'),
             raw: $r->data(),
             context: $context,

@@ -35,7 +35,7 @@ paths:
         -
           name: q
           in: query
-          description: 'Substring on the code or the name (the English name without `hotel`).'
+          description: 'Substring on the code or the name (the English name without `hotel`); use /badges/search for ranked matching.'
           schema:
             type: string
             maxLength: 60
@@ -311,6 +311,266 @@ paths:
         shape: BadgeSummary
         cardinality: list
         paginated: true
+      security:
+        -
+          bearerKey: []
+  /badges/search:
+    get:
+      operationId: badges.search
+      summary: "Fuzzy, ranked badge discovery by any hotel's name or by code; a ranked sample, not an enumeration."
+      tags:
+        - badges
+      parameters:
+        -
+          name: q
+          in: query
+          required: true
+          description: 'At least 2 characters.'
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 80
+        -
+          name: hotel
+          in: query
+          description: "Localizes `name` and `description`; that hotel's names win an exact score tie."
+          schema:
+            type: string
+            enum:
+              - nl
+              - com
+              - de
+              - es
+              - fr
+              - fi
+              - it
+              - br
+              - tr
+        -
+          name: limit
+          in: query
+          description: 'Result cap (default 15, max 25); bounded, no cursor.'
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 25
+            default: 15
+      responses:
+        200:
+          description: Envelope
+          headers:
+            X-Request-Id:
+              description: '26-char ULID minted per request; equals `request_id` in a problem body.'
+              schema:
+                type: string
+                pattern: '^[0-9A-Z]{26}$'
+            Cache-Control:
+              schema:
+                type: string
+            Vary:
+              schema:
+                type: string
+                const: Accept
+            X-RateLimit-Cost:
+              schema:
+                type: integer
+            ETag:
+              description: 'Weak validator over the semantic representation; the sole V1 conditional validator. Never accompanied by Last-Modified.'
+              schema:
+                type: string
+                pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            RateLimit:
+              schema:
+                type: string
+            RateLimit-Policy:
+              schema:
+                type: string
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BadgeSearchHit'
+                  meta:
+                    type: object
+                    required:
+                      - generated_at
+                      - freshness
+                      - provenance
+                      - availability
+                      - page
+                      - method
+                    properties:
+                      generated_at:
+                        type: string
+                        format: date-time
+                      freshness:
+                        $ref: '#/components/schemas/Freshness'
+                      provenance:
+                        $ref: '#/components/schemas/Provenance'
+                      availability:
+                        $ref: '#/components/schemas/Availability'
+                      hotel:
+                        type: string
+                        enum:
+                          - nl
+                          - com
+                          - de
+                          - es
+                          - fr
+                          - fi
+                          - it
+                          - br
+                          - tr
+                      coverage:
+                        $ref: '#/components/schemas/Coverage'
+                      page:
+                        $ref: '#/components/schemas/Page'
+                      method:
+                        $ref: '#/components/schemas/Method'
+                      population:
+                        $ref: '#/components/schemas/Population'
+                    additionalProperties: false
+        304:
+          description: 'Not modified (If-None-Match matched the weak ETag).'
+          headers:
+            X-Request-Id:
+              description: '26-char ULID minted per request; equals `request_id` in a problem body.'
+              schema:
+                type: string
+                pattern: '^[0-9A-Z]{26}$'
+            Cache-Control:
+              schema:
+                type: string
+            Vary:
+              schema:
+                type: string
+                const: Accept
+            X-RateLimit-Cost:
+              schema:
+                type: integer
+            ETag:
+              description: 'Weak validator over the semantic representation; the sole V1 conditional validator. Never accompanied by Last-Modified.'
+              schema:
+                type: string
+                pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            RateLimit:
+              schema:
+                type: string
+            RateLimit-Policy:
+              schema:
+                type: string
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
+        400:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - invalid-parameter
+            - unknown-parameter
+        401:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - unauthorized
+        403:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - suspended
+            - forbidden-origin
+        404:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - not-found
+        405:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - method-not-allowed
+        406:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - not-acceptable
+        429:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - rate-limit-exceeded
+        503:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - temporarily-unavailable
+      x-furni-cost: 1
+      x-furni-cadence: batch
+      x-furni-validator: m
+      x-furni-provenance:
+        default: fact
+        fields:
+          achievement: derived
+          score: derived
+          matched_on: derived
+          matched_name: derived
+          matched_hotel: derived
+      x-furni-reasons:
+        - no-match
+        - badge-art-not-mirrored
+      x-furni-datasets:
+        - badges
+      x-furni-data:
+        shape: BadgeSearchHit
+        cardinality: list
+        paginated: false
       security:
         -
           bearerKey: []
@@ -601,6 +861,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The bytes are the art as published, without added metadata.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
           content:
             image/gif:
               schema:
@@ -6756,6 +7021,7 @@ paths:
           description: 'At least 2 characters.'
           schema:
             type: string
+            minLength: 2
             maxLength: 80
         -
           name: hotel
@@ -8531,7 +8797,7 @@ paths:
           x-furni-slugs:
             - temporarily-unavailable
       x-furni-cost: 1
-      x-furni-cadence: near_realtime
+      x-furni-cadence: warm
       x-furni-validator: m
       x-furni-provenance:
         default: observed
@@ -10783,7 +11049,7 @@ paths:
           x-furni-slugs:
             - temporarily-unavailable
       x-furni-cost: 1
-      x-furni-cadence: static
+      x-furni-cadence: batch
       x-furni-validator: m
       x-furni-provenance:
         default: fact
@@ -12614,6 +12880,7 @@ paths:
           description: '2–60 characters.'
           schema:
             type: string
+            minLength: 2
             maxLength: 60
         -
           name: type
@@ -13382,7 +13649,7 @@ paths:
   '/hotels/{hotel}/groups/{id}/members/events':
     get:
       operationId: groups.members.events
-      summary: 'Join / leave / admin timeline of the group, newest first.'
+      summary: "Join / leave / admin timeline of the group, newest first. not_collected no-complete-walk means this group has no membership event recorded yet (per group, not the hotel's coverage)."
       tags:
         - groups
       parameters:
@@ -14282,7 +14549,7 @@ paths:
         -
           name: window
           in: query
-          description: '24h (served), 7d, 30d (not collected until Daily History).'
+          description: "24h: the market event log against the current price. 7d, 30d: the closed days ending at the hotel's newest closed day."
           schema:
             type: string
             enum:
@@ -14301,7 +14568,7 @@ paths:
         -
           name: min_sold
           in: query
-          description: 'Minimum published sales in the window; not applied for window=24h (no 24-hour sales fact).'
+          description: 'Minimum published sales in the window (sold_count_window, default 3); applied for 7d and 30d, not for window=24h (no 24-hour sales fact).'
           schema:
             type: integer
             minimum: 0
@@ -14540,6 +14807,10 @@ paths:
             - temporarily-unavailable
       x-furni-cost: 2
       x-furni-cadence: warm
+      x-furni-cadence-by:
+        window=24h: warm
+        window=7d: batch
+        window=30d: batch
       x-furni-validator: m
       x-furni-provenance:
         default: derived
@@ -14553,6 +14824,8 @@ paths:
         - no-movers-match
         - insight-not-refreshed
         - window-not-collected
+        - buckets-not-closed
+        - acquisition-incomplete
       x-furni-datasets:
         - movers
       x-furni-data:
@@ -15416,7 +15689,7 @@ paths:
           x-furni-slugs:
             - temporarily-unavailable
       x-furni-cost: 2
-      x-furni-cadence: near_realtime
+      x-furni-cadence: warm
       x-furni-validator: m
       x-furni-provenance:
         default: observed
@@ -17179,7 +17452,7 @@ paths:
           name: numeric_id
           in: query
           required: true
-          description: "The room's numeric id as the game client and navigator use it."
+          description: "The room's numeric id: the identifier the game uses for rooms."
           schema:
             type: integer
             minimum: 1
@@ -17418,6 +17691,7 @@ paths:
           description: '2–60 characters.'
           schema:
             type: string
+            minLength: 2
             maxLength: 60
         -
           name: category
@@ -18696,6 +18970,286 @@ paths:
         shape: RatingPoint
         cardinality: list
         paginated: true
+      security:
+        -
+          bearerKey: []
+  '/hotels/{hotel}/search':
+    get:
+      operationId: hotels.search
+      summary: 'The best few matches of each kind (users, groups, rooms, furni, badges) for one hotel, grouped by kind; no cross-kind ranking.'
+      tags:
+        - hotel_search
+      parameters:
+        -
+          name: hotel
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - nl
+              - com
+              - de
+              - es
+              - fr
+              - fi
+              - it
+              - br
+              - tr
+        -
+          name: q
+          in: query
+          required: true
+          description: '2–80 characters. A kind whose own search takes a shorter text (users 30, groups and rooms 60) answers known_empty for a longer q.'
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 80
+        -
+          name: types
+          in: query
+          description: 'An include list: a comma list of users, groups, rooms, furni, badges (default all five). Duplicates are ignored; order does not matter.'
+          schema:
+            type: string
+            maxLength: 64
+        -
+          name: limit
+          in: query
+          description: 'Per section (default 5, max 10).'
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10
+            default: 5
+      responses:
+        200:
+          description: Envelope
+          headers:
+            X-Request-Id:
+              description: '26-char ULID minted per request; equals `request_id` in a problem body.'
+              schema:
+                type: string
+                pattern: '^[0-9A-Z]{26}$'
+            Cache-Control:
+              schema:
+                type: string
+            Vary:
+              schema:
+                type: string
+                const: Accept
+            X-RateLimit-Cost:
+              schema:
+                type: integer
+            ETag:
+              description: 'Weak validator over the semantic representation; the sole V1 conditional validator. Never accompanied by Last-Modified.'
+              schema:
+                type: string
+                pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            RateLimit:
+              schema:
+                type: string
+            RateLimit-Policy:
+              schema:
+                type: string
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
+            X-Search-Mode:
+              description: '`parallel` when sections ran concurrently, `sequential` when they ran one after another (no capacity free, or a single kind). Operational, not a contract field.'
+              required: true
+              schema:
+                type: string
+              example: parallel
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                additionalProperties: false
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HotelSearch'
+                  meta:
+                    type: object
+                    required:
+                      - generated_at
+                      - freshness
+                      - provenance
+                      - availability
+                      - hotel
+                      - method
+                    properties:
+                      generated_at:
+                        type: string
+                        format: date-time
+                      freshness:
+                        $ref: '#/components/schemas/Freshness'
+                      provenance:
+                        $ref: '#/components/schemas/Provenance'
+                      availability:
+                        $ref: '#/components/schemas/Availability'
+                      hotel:
+                        type: string
+                        enum:
+                          - nl
+                          - com
+                          - de
+                          - es
+                          - fr
+                          - fi
+                          - it
+                          - br
+                          - tr
+                      method:
+                        $ref: '#/components/schemas/Method'
+                      population:
+                        $ref: '#/components/schemas/Population'
+                    additionalProperties: false
+        304:
+          description: 'Not modified (If-None-Match matched the weak ETag).'
+          headers:
+            X-Request-Id:
+              description: '26-char ULID minted per request; equals `request_id` in a problem body.'
+              schema:
+                type: string
+                pattern: '^[0-9A-Z]{26}$'
+            Cache-Control:
+              schema:
+                type: string
+            Vary:
+              schema:
+                type: string
+                const: Accept
+            X-RateLimit-Cost:
+              schema:
+                type: integer
+            ETag:
+              description: 'Weak validator over the semantic representation; the sole V1 conditional validator. Never accompanied by Last-Modified.'
+              schema:
+                type: string
+                pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            RateLimit:
+              schema:
+                type: string
+            RateLimit-Policy:
+              schema:
+                type: string
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
+        400:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - invalid-parameter
+            - unknown-parameter
+        401:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - unauthorized
+        403:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - suspended
+            - forbidden-origin
+        404:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - not-found
+        405:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - method-not-allowed
+        406:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - not-acceptable
+        429:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - rate-limit-exceeded
+        503:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - temporarily-unavailable
+      x-furni-cost: 3
+      x-furni-cadence: warm
+      x-furni-validator: c
+      x-furni-provenance:
+        default: fact
+        fields:
+          users.items.score: derived
+          users.items.matched_on: derived
+          users.has_more: derived
+          groups.items.score: derived
+          groups.has_more: derived
+          rooms.items.score: derived
+          rooms.has_more: derived
+          furni.items.score: derived
+          furni.items.capabilities: derived
+          furni.items.release_year: derived
+          furni.has_more: derived
+          badges.items.achievement: derived
+          badges.items.score: derived
+          badges.items.matched_on: derived
+          badges.items.matched_name: derived
+          badges.items.matched_hotel: derived
+          badges.has_more: derived
+      x-furni-reasons:
+        - no-match
+        - section-unavailable
+        - section-timeout
+        - section-failed
+      x-furni-datasets: []
+      x-furni-data:
+        shape: HotelSearch
+        cardinality: object
+        paginated: false
       security:
         -
           bearerKey: []
@@ -20316,6 +20870,7 @@ paths:
           description: '2–30 characters.'
           schema:
             type: string
+            minLength: 2
             maxLength: 30
         -
           name: limit
@@ -20553,7 +21108,7 @@ paths:
   '/hotels/{hotel}/users/{id}':
     get:
       operationId: users.show
-      summary: "The profile: Habbo's card, the collected progression and showcase, relationship counts, and when each deep dataset was last collected."
+      summary: "The profile: Habbo's card, the collected progression and showcase, relationship counts, and when each deep dataset was last collected. An id known only from a /users/resolve live lookup serves that card (source habbo_live) for up to 7 days after the lookup."
       tags:
         - users
       parameters:
@@ -21072,6 +21627,7 @@ paths:
         - achievements-not-collected
         - no-progress
         - no-match
+        - user-not-visited
       x-furni-datasets:
         - user_achievements
       x-furni-data:
@@ -21375,6 +21931,7 @@ paths:
         - badges-not-collected
         - no-badges
         - no-match
+        - user-not-visited
       x-furni-datasets:
         - user_badges
       x-furni-data:
@@ -21665,6 +22222,7 @@ paths:
         - own-list-not-collected
         - list-not-repulled
         - no-match
+        - user-not-visited
       x-furni-datasets:
         - friends
       x-furni-data:
@@ -22236,6 +22794,7 @@ paths:
         - no-groups
         - own-list-not-collected
         - no-match
+        - user-not-visited
       x-furni-datasets:
         - groups
       x-furni-data:
@@ -23283,6 +23842,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           x-furni-slugs:
+            - private-profile
             - suspended
             - forbidden-origin
         404:
@@ -23420,7 +23980,11 @@ paths:
                 additionalProperties: false
                 properties:
                   data:
-                    $ref: '#/components/schemas/Outfit'
+                    oneOf:
+                      -
+                        $ref: '#/components/schemas/Outfit'
+                      -
+                        type: 'null'
                   meta:
                     type: object
                     required:
@@ -23573,7 +24137,8 @@ paths:
           'parts[].capabilities': derived
         groups:
           valuation: derived
-      x-furni-reasons: []
+      x-furni-reasons:
+        - user-not-visited
       x-furni-datasets:
         - users
       x-furni-data:
@@ -24080,6 +24645,10 @@ paths:
             - temporarily-unavailable
       x-furni-cost: 1
       x-furni-cadence: near_realtime
+      x-furni-cadence-by:
+        tracking=minute: near_realtime
+        tracking=sweep: warm
+        not_collected: warm
       x-furni-validator: c
       x-furni-provenance:
         default: observed
@@ -24088,6 +24657,7 @@ paths:
       x-furni-reasons:
         - presence-stale
         - public-status-unconfirmed
+        - user-not-visited
       x-furni-datasets:
         - presence
       x-furni-data:
@@ -24368,6 +24938,7 @@ paths:
       x-furni-reasons:
         - rooms-not-collected
         - no-rooms
+        - user-not-visited
       x-furni-datasets:
         - rooms
       x-furni-data:
@@ -24932,6 +25503,7 @@ paths:
         - no-sessions-in-range
         - presence-not-tracked
         - public-status-unconfirmed
+        - user-not-visited
       x-furni-datasets:
         - sessions
       x-furni-data:
@@ -25331,52 +25903,61 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - data
-                  - meta
-                additionalProperties: false
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/WardrobeItem'
-                  meta:
+                oneOf:
+                  -
                     type: object
                     required:
-                      - generated_at
-                      - freshness
-                      - provenance
-                      - availability
-                      - hotel
-                      - page
-                    properties:
-                      generated_at:
-                        type: string
-                        format: date-time
-                      freshness:
-                        $ref: '#/components/schemas/Freshness'
-                      provenance:
-                        $ref: '#/components/schemas/Provenance'
-                      availability:
-                        $ref: '#/components/schemas/Availability'
-                      hotel:
-                        type: string
-                        enum:
-                          - nl
-                          - com
-                          - de
-                          - es
-                          - fr
-                          - fi
-                          - it
-                          - br
-                          - tr
-                      coverage:
-                        $ref: '#/components/schemas/Coverage'
-                      page:
-                        $ref: '#/components/schemas/Page'
+                      - data
+                      - meta
                     additionalProperties: false
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/WardrobeItem'
+                      meta:
+                        type: object
+                        required:
+                          - generated_at
+                          - freshness
+                          - provenance
+                          - availability
+                          - hotel
+                          - page
+                        properties:
+                          generated_at: { type: string, format: date-time }
+                          freshness: { $ref: '#/components/schemas/Freshness' }
+                          provenance: { $ref: '#/components/schemas/Provenance' }
+                          availability: { $ref: '#/components/schemas/Availability' }
+                          hotel: { type: string, enum: [nl, com, de, es, fr, fi, it, br, tr] }
+                          coverage: { $ref: '#/components/schemas/Coverage' }
+                          page: { $ref: '#/components/schemas/Page' }
+                        additionalProperties: false
+                  -
+                    type: object
+                    required:
+                      - data
+                      - meta
+                    additionalProperties: false
+                    properties:
+                      data:
+                        type: 'null'
+                      meta:
+                        type: object
+                        required:
+                          - generated_at
+                          - freshness
+                          - provenance
+                          - availability
+                          - hotel
+                        properties:
+                          generated_at: { type: string, format: date-time }
+                          freshness: { $ref: '#/components/schemas/Freshness' }
+                          provenance: { $ref: '#/components/schemas/Provenance' }
+                          availability: { $ref: '#/components/schemas/Availability' }
+                          hotel: { type: string, enum: [nl, com, de, es, fr, fi, it, br, tr] }
+                          coverage: { $ref: '#/components/schemas/Coverage' }
+                        additionalProperties: false
         304:
           description: 'Not modified (If-None-Match matched the weak ETag).'
           headers:
@@ -25494,6 +26075,7 @@ paths:
       x-furni-reasons:
         - never-observed-wearing
         - no-match
+        - user-not-visited
       x-furni-datasets:
         - wardrobe
       x-furni-data:
@@ -26011,6 +26593,14 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+        400:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - unknown-parameter
         404:
           description: Problem
           content:
@@ -26125,6 +26715,14 @@ paths:
                       availability:
                         $ref: '#/components/schemas/Availability'
                     additionalProperties: false
+        400:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - unknown-parameter
         401:
           description: Problem
           content:
@@ -27395,6 +27993,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Kind:
               description: 'Always `avatar`.'
               required: true
@@ -27970,6 +28573,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Kind:
               description: 'Always `avatar`.'
               required: true
@@ -28506,6 +29114,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -28939,6 +29552,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -29338,6 +29956,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Classname:
               description: 'The item rendered.'
               required: true
@@ -29937,6 +30560,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Kind:
               description: 'Always `avatar`.'
               required: true
@@ -30453,6 +31081,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Kind:
               description: 'Always `avatar`.'
               required: true
@@ -30866,6 +31499,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Kind:
               description: 'Always `avatar`.'
               required: true
@@ -31233,6 +31871,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -31597,6 +32240,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -32119,6 +32767,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
           content:
             image/png:
               schema:
@@ -32291,7 +32944,7 @@ paths:
   '/render/room/{spec}':
     get:
       operationId: render.stored_room
-      summary: 'Render a stored room (a composed room or an operator capture) by its id.'
+      summary: 'Render a stored room (a room composed and saved in the portal) by its id.'
       tags:
         - render
       parameters:
@@ -32348,6 +33001,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -32726,6 +33384,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -33096,6 +33759,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Room-Size:
               description: "The floorplan's size in tiles, `<columns>x<rows>`."
               required: true
@@ -33599,6 +34267,11 @@ paths:
               schema:
                 type: string
                 pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
             X-Render-Kind:
               description: 'Always `avatar`.'
               required: true
@@ -34160,6 +34833,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
           x-furni-slugs:
             - missing-spec
+            - unknown-parameter
             - bad-request
         401:
           description: Problem
@@ -34240,6 +34914,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           x-furni-slugs:
+            - read-only
             - temporarily-unavailable
       x-furni-cost: 3
       x-furni-cadence: static
@@ -34370,6 +35045,7 @@ paths:
           x-furni-slugs:
             - invalid-parameter
             - invalid-cursor
+            - unknown-parameter
         401:
           description: Problem
           content:
@@ -34509,6 +35185,14 @@ paths:
                       availability:
                         $ref: '#/components/schemas/Availability'
                     additionalProperties: false
+        400:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - unknown-parameter
         401:
           description: Problem
           content:
@@ -34648,6 +35332,14 @@ paths:
                       availability:
                         $ref: '#/components/schemas/Availability'
                     additionalProperties: false
+        400:
+          description: Problem
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          x-furni-slugs:
+            - unknown-parameter
         401:
           description: Problem
           content:
@@ -34698,6 +35390,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           x-furni-slugs:
+            - read-only
             - temporarily-unavailable
       x-furni-cost: 1
       x-furni-cadence: static
@@ -35336,6 +36029,118 @@ components:
           description: "basis: first_sighting; earliest = the latest older first sighting among the user's badges (the UserBadge rule), null when none."
           x-furni-provenance: observed
       additionalProperties: false
+    BadgeSearchHit:
+      type: object
+      required:
+        - code
+        - name
+        - description
+        - achievement
+        - image
+        - hotels
+        - score
+        - matched_on
+        - matched_name
+        - matched_hotel
+      properties:
+        code:
+          type: string
+          description: 'Global code.'
+          x-furni-provenance: fact
+        name:
+          type:
+            - string
+            - 'null'
+          description: "Localized to ?hotel= when the badge is published there; the com hotel's English text otherwise (null when not on com)."
+          x-furni-provenance: fact
+        description:
+          type:
+            - string
+            - 'null'
+          x-furni-provenance: fact
+        achievement:
+          type:
+            - object
+            - 'null'
+          required:
+            - base
+            - level
+          properties:
+            base:
+              type: string
+            level:
+              type:
+                - integer
+                - 'null'
+          additionalProperties: false
+          description: 'For every ACH_ code: base and level parsed from the code; level null when the code carries none.'
+          x-furni-provenance: derived
+        image:
+          type:
+            - object
+            - 'null'
+          required:
+            - state
+            - format
+          properties:
+            state:
+              type: string
+              enum:
+                - available
+                - missing
+            format:
+              type:
+                - string
+                - 'null'
+              enum:
+                - gif
+                - png
+                - null
+          additionalProperties: false
+          description: 'The art state from the held mirror; null while the art is not mirrored (availability.groups.image).'
+          x-furni-provenance: fact
+          x-furni-group: image
+        hotels:
+          type: array
+          items:
+            type: string
+          description: 'Hotels where the badge exists.'
+          x-furni-provenance: fact
+        score:
+          type: number
+          description: 'The similarity of the kept candidate, 0–1, three decimals.'
+          x-furni-provenance: derived
+        matched_on:
+          type: string
+          enum:
+            - code
+            - name
+          description: 'What the kept candidate was: a name or the code.'
+          x-furni-provenance: derived
+        matched_name:
+          type: string
+          description: "The name text or the code that matched, verbatim; may be another hotel's text than `name`."
+          x-furni-provenance: derived
+        matched_hotel:
+          type:
+            - string
+            - 'null'
+          enum:
+            - nl
+            - com
+            - de
+            - es
+            - fr
+            - fi
+            - it
+            - br
+            - tr
+            - null
+          description: 'The hotel whose name matched; null when the code matched.'
+          x-furni-provenance: derived
+      additionalProperties: false
+      x-furni-groups:
+        - image
     BadgeSubject:
       type: object
       required:
@@ -37463,12 +38268,14 @@ components:
           type:
             - integer
             - 'null'
+          description: 'The interval collection aims for. null when there is none, and always on a not_collected or not_covered answer (no cadence promise).'
         next_expected_at:
           type:
             - string
             - 'null'
           format: date-time
           pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+          description: "`as_of` + `cadence_s`: when the next observation would land if collection keeps its cadence. An estimate, never a promise, and not rolled forward: a time in the past means the next observation is late. Whether an answer is `stale` is decided only by the dataset's critical threshold, never by this field. null whenever `cadence_s` is null."
         age_s:
           type: integer
         groups:
@@ -39054,6 +39861,157 @@ components:
           description: 'The newest observation the lane produced.'
           x-furni-provenance: observed
       additionalProperties: false
+    HotelSearch:
+      type: object
+      required: []
+      properties:
+        users:
+          oneOf:
+            -
+              $ref: '#/components/schemas/HotelSearchUsersSection'
+            -
+              type: 'null'
+          description: 'Present when `users` was requested; null when that section failed or timed out (availability.groups.users).'
+          x-furni-group: users
+        groups:
+          oneOf:
+            -
+              $ref: '#/components/schemas/HotelSearchGroupsSection'
+            -
+              type: 'null'
+          description: 'Present when `groups` was requested; null when that section failed or timed out (availability.groups.groups).'
+          x-furni-group: groups
+        rooms:
+          oneOf:
+            -
+              $ref: '#/components/schemas/HotelSearchRoomsSection'
+            -
+              type: 'null'
+          description: 'Present when `rooms` was requested; null when that section failed or timed out (availability.groups.rooms).'
+          x-furni-group: rooms
+        furni:
+          oneOf:
+            -
+              $ref: '#/components/schemas/HotelSearchFurniSection'
+            -
+              type: 'null'
+          description: 'Present when `furni` was requested; null when that section failed or timed out (availability.groups.furni).'
+          x-furni-group: furni
+        badges:
+          oneOf:
+            -
+              $ref: '#/components/schemas/HotelSearchBadgesSection'
+            -
+              type: 'null'
+          description: 'Present when `badges` was requested; null when that section failed or timed out (availability.groups.badges).'
+          x-furni-group: badges
+      additionalProperties: false
+      x-furni-groups:
+        - users
+        - groups
+        - rooms
+        - furni
+        - badges
+    HotelSearchBadgesSection:
+      type: object
+      required:
+        - items
+        - has_more
+        - search_url
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BadgeSearchHit'
+          description: "At most `limit` items, exactly the /badges/search item, in that search's own order."
+        has_more:
+          type: boolean
+          description: "The kind's query found more hits than `limit` (one row more was asked for); never a count."
+          x-furni-provenance: derived
+        search_url:
+          type: string
+          description: "The kind's own search for the same q (and hotel) with limit=25, to see more."
+      additionalProperties: false
+    HotelSearchFurniSection:
+      type: object
+      required:
+        - items
+        - has_more
+        - search_url
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FurniSearchHit'
+          description: "At most `limit` items, exactly the /furni/search item, in that search's own order."
+        has_more:
+          type: boolean
+          description: "The kind's query found more hits than `limit` (one row more was asked for); never a count."
+          x-furni-provenance: derived
+        search_url:
+          type: string
+          description: "The kind's own search for the same q (and hotel) with limit=25, to see more."
+      additionalProperties: false
+    HotelSearchGroupsSection:
+      type: object
+      required:
+        - items
+        - has_more
+        - search_url
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupSearchHit'
+          description: "At most `limit` items, exactly the /hotels/{hotel}/groups/search item, in that search's own order."
+        has_more:
+          type: boolean
+          description: "The kind's query found more hits than `limit` (one row more was asked for); never a count."
+          x-furni-provenance: derived
+        search_url:
+          type: string
+          description: "The kind's own search for the same q (and hotel) with limit=25, to see more."
+      additionalProperties: false
+    HotelSearchRoomsSection:
+      type: object
+      required:
+        - items
+        - has_more
+        - search_url
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomSearchHit'
+          description: "At most `limit` items, exactly the /hotels/{hotel}/rooms/search item, in that search's own order."
+        has_more:
+          type: boolean
+          description: "The kind's query found more hits than `limit` (one row more was asked for); never a count."
+          x-furni-provenance: derived
+        search_url:
+          type: string
+          description: "The kind's own search for the same q (and hotel) with limit=25, to see more."
+      additionalProperties: false
+    HotelSearchUsersSection:
+      type: object
+      required:
+        - items
+        - has_more
+        - search_url
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchHit'
+          description: "At most `limit` items, exactly the /hotels/{hotel}/users/search item, in that search's own order."
+        has_more:
+          type: boolean
+          description: "The kind's query found more hits than `limit` (one row more was asked for); never a count."
+          x-furni-provenance: derived
+        search_url:
+          type: string
+          description: "The kind's own search for the same q (and hotel) with limit=25, to see more."
+      additionalProperties: false
     HotelSummary:
       type: object
       required:
@@ -40439,6 +41397,8 @@ components:
         - window
         - price_from
         - price_to
+        - from_day
+        - to_day
         - change
         - direction
         - sold_count_window
@@ -40459,11 +41419,25 @@ components:
           x-furni-provenance: fact
         price_from:
           type: integer
-          description: 'The price at the start of the window.'
+          description: '24h: the price at the start of the window. 7d/30d: the average sold price of the first day in the window with a published sale (from_day).'
           x-furni-provenance: fact
         price_to:
           type: integer
-          description: 'The current price.'
+          description: '24h: the current price. 7d/30d: the average sold price of the last day in the window with a published sale (to_day), not a current price.'
+          x-furni-provenance: fact
+        from_day:
+          type:
+            - string
+            - 'null'
+          format: date
+          description: '7d/30d: the day price_from is the average of; null for 24h.'
+          x-furni-provenance: fact
+        to_day:
+          type:
+            - string
+            - 'null'
+          format: date
+          description: '7d/30d: the day price_to is the average of; null for 24h.'
           x-furni-provenance: fact
         change:
           type: number
@@ -40479,7 +41453,7 @@ components:
           type:
             - integer
             - 'null'
-          description: 'Published sales in the window from closed days; null for 24h — Habbo publishes sales per closed day only.'
+          description: "7d/30d: the sum of the published daily sales over the window's closed days; null for 24h — Habbo publishes sales per closed day only."
           x-furni-provenance: fact
         freshness:
           $ref: '#/components/schemas/Freshness'
@@ -41018,12 +41992,14 @@ components:
           type:
             - integer
             - 'null'
+          description: 'The interval collection aims for. null when there is none, and always on a not_collected or not_covered answer (no cadence promise).'
         next_expected_at:
           type:
             - string
             - 'null'
           format: date-time
           pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+          description: "`as_of` + `cadence_s`: when the next observation would land if collection keeps its cadence. An estimate, never a promise, and not rolled forward: a time in the past means the next observation is late. Whether an answer is `stale` is decided only by the dataset's critical threshold, never by this field. null whenever `cadence_s` is null."
         age_s:
           type: integer
         verified_at:
@@ -41166,6 +42142,7 @@ components:
             - 'https://api.furni.info/errors/invalid-spec'
             - 'https://api.furni.info/errors/rate-limit-exceeded'
             - 'https://api.furni.info/errors/temporarily-unavailable'
+            - 'https://api.furni.info/errors/read-only'
             - 'https://api.furni.info/errors/not-acceptable'
             - 'https://api.furni.info/errors/invalid-classname'
             - 'https://api.furni.info/errors/invalid-state'
@@ -41225,12 +42202,7 @@ components:
           type: integer
         layer:
           type: string
-          enum:
-            - burst
-            - daily
-            - feed
-            - ip
-            - upstream
+          description: "The limit that refused a 429 (rate-limit-exceeded). An open string: a value not listed here means \"some limit\"; wait Retry-After. Known values: burst (per app), ip (per address), daily (the account's daily pool), app_daily (the app's daily cap), publishable_daily (the app's publishable keys' daily budget), feed (feed routes), upstream (live lookups)."
         candidates:
           type: array
           items:
@@ -41363,6 +42335,7 @@ components:
         - limits
         - burst
         - usage_today
+        - daily
         - resets_at
       properties:
         app:
@@ -41402,6 +42375,9 @@ components:
             - burst_capacity
             - burst_refill_per_s
             - daily_requests
+            - account_daily_requests
+            - app_daily_cap
+            - publishable_daily_requests
             - upstream_daily
             - stored_rooms
           properties:
@@ -41411,12 +42387,22 @@ components:
               type: number
             daily_requests:
               type: integer
+            account_daily_requests:
+              type: integer
+            app_daily_cap:
+              type:
+                - integer
+                - 'null'
+            publishable_daily_requests:
+              type:
+                - integer
+                - 'null'
             upstream_daily:
               type: integer
             stored_rooms:
               type: integer
           additionalProperties: false
-          description: "Only enforced limits. stored_rooms: the app's stored-room quota (by tier)."
+          description: "Only enforced limits. daily_requests: the key's effective daily number, the smallest of account_daily_requests (the account's pool), app_daily_cap (the owner's cap, null when none) and publishable_daily_requests (publishable keys; null for a secret key). stored_rooms: the app's stored-room quota (by tier)."
         burst:
           type: object
           required:
@@ -41446,6 +42432,75 @@ components:
             cost:
               type: integer
           additionalProperties: false
+          description: "The app's own admitted use today, every key together."
+        daily:
+          type: object
+          required:
+            - account
+            - app
+            - publishable
+            - binding
+          properties:
+            account:
+              type: object
+              required:
+                - used
+                - remaining
+              properties:
+                used:
+                  type:
+                    - integer
+                    - 'null'
+                remaining:
+                  type:
+                    - integer
+                    - 'null'
+              additionalProperties: false
+            app:
+              type:
+                - object
+                - 'null'
+              required:
+                - used
+                - remaining
+              properties:
+                used:
+                  type:
+                    - integer
+                    - 'null'
+                remaining:
+                  type:
+                    - integer
+                    - 'null'
+              additionalProperties: false
+            publishable:
+              type:
+                - object
+                - 'null'
+              required:
+                - used
+                - remaining
+              properties:
+                used:
+                  type:
+                    - integer
+                    - 'null'
+                remaining:
+                  type:
+                    - integer
+                    - 'null'
+              additionalProperties: false
+            binding:
+              type:
+                - string
+                - 'null'
+              enum:
+                - daily
+                - app_daily
+                - publishable_daily
+                - null
+          additionalProperties: false
+          description: "The daily limits in cost units: account is the pool shared by the account's apps, app the app's own counter (only when a cap is set), publishable the publishable scope (only for a publishable key). binding names the layer a 429 would name next. used, remaining and binding are null while the quota store is degraded."
         resets_at:
           type: string
           format: date-time
@@ -42319,7 +43374,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: "first_seen_at is the earliest observation the API holds: null for a room known from a collected room list until ownership events are served; a room first known through a live lookup carries that lookup's time."
+          description: "first_seen_at is the earliest observation the API holds: for a room from a collected room list, when its earliest acquired event was detected (null when it has none, as for a room first seen before the ownership event log began); a room first known through a live lookup carries that lookup's time."
           x-furni-provenance: observed
         owner_card:
           oneOf:
@@ -42867,7 +43922,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: "first_seen_at is the earliest observation the API holds: null for a room known from a collected room list until ownership events are served; a room first known through a live lookup carries that lookup's time."
+          description: "first_seen_at is the earliest observation the API holds: for a room from a collected room list, when its earliest acquired event was detected (null when it has none, as for a room first seen before the ownership event log began); a room first known through a live lookup carries that lookup's time."
           x-furni-provenance: observed
       additionalProperties: false
     SearchHit:
@@ -44873,6 +45928,7 @@ components:
             - M
             - F
             - null
+          description: "null when never observed from a source that carries it; always null when meta.provenance.source is habbo_live (Habbo's public document has no gender)."
           x-furni-provenance: fact
         online:
           type:
@@ -44938,6 +45994,7 @@ components:
                 - dormant
                 - null
           additionalProperties: false
+          description: "When source is habbo_live (an id known only from a live lookup, not yet collected), every stamp is the lookup's time and last_changed_at is null. Such a card is held for up to 7 days after the last lookup; after that the id is 404 again until it is collected or resolved anew."
           x-furni-provenance: observed
         progression:
           type:
@@ -44978,7 +46035,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: 'Collected profile fields; null when not_collected or on a private profile.'
+          description: 'Collected profile fields; null when not_collected or on a private profile. With source habbo_live all four groups are null, not_collected user-not-visited.'
           x-furni-provenance: fact
           x-furni-group: progression
         selected_badges:
@@ -45719,6 +46776,10 @@ x-furni-errors:
     status: 503
     title: 'Temporarily unavailable'
     type: 'https://api.furni.info/errors/temporarily-unavailable'
+  read-only:
+    status: 503
+    title: 'Read only'
+    type: 'https://api.furni.info/errors/read-only'
   not-acceptable:
     status: 406
     title: 'Not acceptable'
@@ -45869,7 +46930,7 @@ x-furni-errors:
     type: 'https://api.furni.info/errors/meta-too-large'
   capture-pending:
     status: 423
-    title: 'Capture pending'
+    title: 'Stored room not ready'
     type: 'https://api.furni.info/errors/capture-pending'
   quota-exceeded:
     status: 429

@@ -17,6 +17,8 @@
                 "window": "24h",
                 "price_from": 120,
                 "price_to": 185,
+                "from_day": null,
+                "to_day": null,
                 "change": 0.542,
                 "direction": "up",
                 "sold_count_window": null,

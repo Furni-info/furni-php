@@ -238,7 +238,7 @@ final class StatsFixtures
     public static function movers(string $hotel = 'nl', array $query = []): Response
     {
         $window = $query['window'] ?? '24h';
-        $provenance = ['default' => 'derived', 'fields' => ['furni' => 'fact', 'price_from' => 'fact', 'price_to' => 'fact', 'sold_count_window' => 'fact', 'freshness' => 'observed']];
+        $provenance = ['default' => 'derived', 'fields' => ['furni' => 'fact', 'price_from' => 'fact', 'price_to' => 'fact', 'from_day' => 'fact', 'to_day' => 'fact', 'sold_count_window' => 'fact', 'freshness' => 'observed']];
         $method = ['name' => 'movers', 'version' => '2026.11', 'url' => 'https://furni.info/docs/methods/movers'];
         $note = $window === '24h'
             ? '24h window: no 24-hour sales fact exists, so min_sold is not applied and sold_count_window is null; min_price applies.'
@@ -334,7 +334,7 @@ final class StatsFixtures
     /**
      * The movers of one window on `$hotel`, unsorted and unfiltered.
      *
-     * @return list<array{furni: array{kind: string, id: string, name: string}, hotel: string, window: string, price_from: int, price_to: int, change: float, direction: string, sold_count_window: int|null, freshness: array<string, mixed>}>
+     * @return list<array{furni: array{kind: string, id: string, name: string}, hotel: string, window: string, price_from: int, price_to: int, from_day: string|null, to_day: string|null, change: float, direction: string, sold_count_window: int|null, freshness: array<string, mixed>}>
      */
     private static function moverRows(string $hotel, string $window): array
     {
@@ -346,6 +346,7 @@ final class StatsFixtures
         $out = [];
         foreach ($rows as $i => [$classname, $name, $from, $to, $sold]) {
             $out[] = ['furni' => ['kind' => 'furni', 'id' => $classname, 'name' => $name], 'hotel' => $hotel, 'window' => $window, 'price_from' => $from, 'price_to' => $to,
+                'from_day' => $window === '24h' ? null : ($window === '7d' ? '2026-09-10' : '2026-08-18'), 'to_day' => $window === '24h' ? null : '2026-09-16',
                 'change' => round(($to - $from) / $from, 4), 'direction' => $to >= $from ? 'up' : 'down', 'sold_count_window' => $sold,
                 'freshness' => ['as_of' => sprintf('2026-09-17T10:%02d:02Z', 10 - $i), 'as_of_kind' => 'observed', 'cadence_class' => 'near_realtime', 'cadence_s' => 60, 'next_expected_at' => sprintf('2026-09-17T10:%02d:02Z', 11 - $i), 'age_s' => 101 + 60 * $i]];
         }
