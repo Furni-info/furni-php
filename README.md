@@ -2,7 +2,7 @@
 
 The official PHP SDK for [Furni.info](https://furni.info), the Habbo developer platform.
 
-> **Status: beta (1.0.0-beta.1).** The platform status resources, and the furni, clothing, bundle,
+> **Status: beta (1.0.0-beta.2).** The platform status resources, and the furni, clothing, bundle,
 > recipe, crackable, figure, market, user, room, group, shop, badge and render families are
 > implemented, with caching, pagination, enrichment, concurrency, feeds, events and logging.
 

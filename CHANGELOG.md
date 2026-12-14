@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-Everything below is not in a release yet: it is planned for `1.0.0-beta.2`. The guides and the method
-reference mark each such feature **Since 1.0.0-beta.2**.
+## 1.0.0-beta.2 — 2026-12-15
+
+The guides and the method reference mark each feature added since 1.0.0-beta.1 **Since 1.0.0-beta.2**.
+The Composer package now includes `docs/`. `Furni\Version::SDK` now reports the release (beta.1 sent `furni-php/0.1.0-dev` in its User-Agent).
 
 - Added `docs/llms.txt` (an index in the llmstxt.org format: what the SDK is, the install line, the guides in reading order, the references) and `docs/llms-sdk.txt` (that index, every guide and the method reference in one file). Both are generated, and a test fails when they are stale.
 - Added `docs/reference/METHODS.md`: every public method of every resource family with its parameters, return type and declared exceptions, the map from API error slugs to exception classes, and the namespace of every public class. Generated, with a staleness test.
