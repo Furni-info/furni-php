@@ -60,7 +60,8 @@
                         },
                         "release_year": 2001,
                         "score": 0.97,
-                        "matched_name": "Troon"
+                        "matched_name": "Troon",
+                        "matched_hotel": "nl"
                     }
                 ],
                 "has_more": false,

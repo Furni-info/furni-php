@@ -96,6 +96,7 @@
             "valuation": {
                 "hotel": "nl",
                 "total": 380,
+                "total_reason": null,
                 "priced_parts": 1,
                 "unpriced_parts": 2,
                 "as_of": "2026-09-17T10:11:00Z"

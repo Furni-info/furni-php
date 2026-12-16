@@ -61,7 +61,7 @@ final class BadgeAndHotelSearchTest extends TestCase
         self::assertSame(['Example-Ana', true], [$search->users?->items[0]->user->name, $search->users?->hasMore]);
         self::assertSame([[], false], [$search->groups?->items, $search->groups?->hasMore], 'answered with nothing: a section with no items, not null');
         self::assertNull($search->rooms, 'requested, but its query timed out');
-        self::assertSame(['throne', 'Troon', 0.97], [$search->furni?->items[0]->summary->classname, $search->furni?->items[0]->summary->name, $search->furni?->items[0]->score]);
+        self::assertSame(['throne', 'Troon', 0.97, Hotel::NL], [$search->furni?->items[0]->summary->classname, $search->furni?->items[0]->summary->name, $search->furni?->items[0]->score, $search->furni?->items[0]->matchedHotel]);
         self::assertSame('ACH_Login1', $search->badges?->items[0]->code);
         self::assertStringContainsString('/v1/furni/search?q=ana&hotel=nl&limit=25', (string) $search->furni?->searchUrl);
 

@@ -114,6 +114,7 @@ final class UsersQueriesTest extends TestCase
         self::assertNull($outfit->parts[1]->furni, 'a base part has no item');
         self::assertSame(PriceState::Priced, $outfit->parts[2]->price?->state);
         self::assertSame([380, 1, 2], [$outfit->valuation?->total, $outfit->valuation?->pricedParts, $outfit->valuation?->unpricedParts]);
+        self::assertNull($outfit->valuation?->totalReason, 'a total is a number: no reason');
         self::assertSame('outfit-valuation', $outfit->meta()->method?->name);
     }
 

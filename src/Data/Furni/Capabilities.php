@@ -17,6 +17,7 @@ final readonly class Capabilities
         public bool $tradeable,
         public bool $rare,
         public bool $ltd,
+        /** The item is part of Habbo's NFT range (classname starts `nft_`, or Habbo's data marks it). It does not say the item is traded or priced anywhere. */
         public bool $nft,
         /** Wire `wall_item`. */
         public bool $wallItem,

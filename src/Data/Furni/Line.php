@@ -16,7 +16,7 @@ final readonly class Line
         public string $line,
         /** Wire `item_count`. */
         public int $itemCount,
-        /** Wire `first_release_year`. */
+        /** Wire `first_release_year`: the earliest estimated art year among the line's items (not a launch year); null when none has one. */
         public ?int $firstReleaseYear,
     ) {}
 

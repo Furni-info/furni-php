@@ -9,6 +9,7 @@ use Furni\Enums\FurniType;
 use Furni\Execution\Relations\FurniRelations;
 use Furni\Execution\Relations\RelationRegistry;
 use Furni\FurniData;
+use Furni\Hotel;
 use Furni\Hydration\Reader;
 use Furni\Operations\Operations;
 use Furni\Query\Enrichable;
@@ -78,7 +79,7 @@ final class FurniSearch extends Query
         $matches = [];
         foreach ($summaries as $i => $summary) {
             $hit = Reader::of($summary->raw(), 'data['.$i.']');
-            $matches[] = new FurniMatch($summary, $hit->float('score'), $hit->string('matched_name'), $context, $relations[$i]);
+            $matches[] = new FurniMatch($summary, $hit->float('score'), $hit->string('matched_name'), $hit->nullableEnum('matched_hotel', Hotel::class), $context, $relations[$i]);
         }
 
         return new ResultList($matches, $context);

@@ -31,7 +31,7 @@ final readonly class FurniSummary
         /** The furniline, or null. */
         public ?string $line,
         public SummaryCapabilities $capabilities,
-        /** Wire `release_year`: an estimate, null when unknown. */
+        /** Wire `release_year`: an estimate of the year of the item's current art (a re-exported classic reads its re-export year), not its launch year; null means older than the estimate reaches (2014) or unknown. */
         public ?int $releaseYear,
         private array $raw,
     ) {}

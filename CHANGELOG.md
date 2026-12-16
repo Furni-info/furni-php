@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added `matchedHotel` (`Hotel|null`) to furni search matches: the hotel whose name text matched, null when the classname matched. With `hotel`, a furni search lists that hotel's matches first, so `score` is no longer monotonic down the list.
+- Added `Ref::$image` (`BadgeImage|null`): a badge reference says whether its art exists and in which format. Null on every other kind of reference.
+- Added `OutfitValuation::$totalReason` (`OutfitTotalReason|null`: `NoTradeableParts`, `NoCurrentPrices`): why `total` is null.
+- Added `AvailabilityReason::NotMarketplaceTraded`: an item whose classname begins `nft_` is not traded on Habbo's Marketplace, so its price is `known_empty` with this reason on every hotel. If you `match` over `AvailabilityReason` without a default arm, add this case.
+- Documented that `release_year` is the estimated year of the item's current art, not its launch year (`null`: older than 2014 or unknown), and that `sort=release` and `same_release` work on that estimate; `capabilities.nft` does not say an item is traded.
 - Added `known()` to every response-side enum (`Hotel::known()` already existed): the real cases without `Unrecognized`, for pickers and tables. The method reference's enum list leaves `Unrecognized` out and says so.
 - Added `ResultList::last()` beside `first()`.
 - `furni()->item($cn)->market()->history()` asks for `resolution=hourly` unless you call `resolution()`: the server's default (daily) is not served yet, so the old default threw `DataUnavailableException`.

@@ -18,7 +18,7 @@ final readonly class CatalogInfo
         /** Wire `list_price`. */
         public ?ListPrice $listPrice,
         public ?Acquisition $acquisition,
-        /** Wire `release_year`. */
+        /** Wire `release_year`: the estimated year of the item's current art, not its launch year; null when older than the estimate reaches (2014) or unknown. */
         public ?int $releaseYear,
         /** Wire `is_rare`. */
         public bool $isRare,

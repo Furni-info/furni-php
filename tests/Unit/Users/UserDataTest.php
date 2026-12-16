@@ -15,6 +15,8 @@ use Furni\Data\Users\UserBadge;
 use Furni\Data\Users\UserCard;
 use Furni\Data\Users\WardrobeItem;
 use Furni\Enums\ActivityClass;
+use Furni\Enums\BadgeImageFormat;
+use Furni\Enums\BadgeImageState;
 use Furni\Enums\Gender;
 use Furni\Enums\RarityTier;
 use Furni\Enums\TimingBasis;
@@ -66,6 +68,8 @@ final class UserDataTest extends TestCase
         self::assertSame(['ACH_Login100', 'ACH_Login', 100, RarityTier::Common, true], [$login->code(), $login->achievement?->base, $login->achievement?->level, $login->rarityTier, $login->selected]);
         self::assertSame(TimingBasis::FirstSighting, $login->timing->basis);
         self::assertNull($login->timing->earliest, 'among the first collected: no lower bound');
+        self::assertSame([BadgeImageState::Available, BadgeImageFormat::Gif], [$login->badge->image?->state, $login->badge->image?->format]);
+        self::assertSame([BadgeImageState::Missing, null], [$crew->badge->image?->state, $crew->badge->image?->format], 'a badge with no art');
         self::assertNull($crew->achievement);
         self::assertSame('2026-09-09T03:58:12+00:00', $crew->timing->earliest?->format(DATE_ATOM));
     }

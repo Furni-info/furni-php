@@ -33,6 +33,8 @@ enum AvailabilityReason: string
     // Live market.
     case NoPricedItemsMatch = 'no-priced-items-match';
     case ItemNeverPriced = 'item-never-priced';
+    /** An item whose classname begins `nft_`: Habbo's Marketplace does not trade it, so no price exists. @since 1.0.0-beta.3 */
+    case NotMarketplaceTraded = 'not-marketplace-traded';
     case PriceHeadStale = 'price-head-stale';
     case NoOpenOffers = 'no-open-offers';
     case NoOpenOffersMatch = 'no-open-offers-match';

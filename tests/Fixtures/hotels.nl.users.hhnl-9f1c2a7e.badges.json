@@ -11,7 +11,11 @@
                 "badge": {
                     "kind": "badge",
                     "id": "ACH_Login100",
-                    "name": "Vaste klant"
+                    "name": "Vaste klant",
+                    "image": {
+                        "state": "available",
+                        "format": "gif"
+                    }
                 },
                 "name": "Vaste klant",
                 "description": "100 dagen ingelogd",
@@ -34,7 +38,11 @@
                 "badge": {
                     "kind": "badge",
                     "id": "NL0FC",
-                    "name": "Fansite Crew"
+                    "name": "Fansite Crew",
+                    "image": {
+                        "state": "missing",
+                        "format": null
+                    }
                 },
                 "name": "Fansite Crew",
                 "description": "Lid van de fansite crew.",

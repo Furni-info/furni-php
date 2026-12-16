@@ -11,7 +11,7 @@ use Furni\Hydration\Reader;
  * An item that resembles another (`->item($cn)->similar()`), in the server's order.
  *
  * `reasons` says why, in this fixed order: `same_line`, `same_category`, `price_band`, `co_listed`,
- * `same_release`. `score` (0–1) is the sum of the weights of the reasons earned. `price` is the item's
+ * `same_release` (both items have the same `release_year` estimate, so it carries that field's caveat). `score` (0–1) is the sum of the weights of the reasons earned. `price` is the item's
  * price head on the requested hotel; null without a hotel context or when the item has no head there.
  *
  * @since 1.0.0-beta.2

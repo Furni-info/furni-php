@@ -223,7 +223,7 @@ The `catalog` group of a wearable; `acquisition` and `releaseYear` are derived e
 |---|---|---|
 | `listPrice` | `?ListPrice` | Wire `list_price`. |
 | `acquisition` | `?Acquisition` |  |
-| `releaseYear` | `?int` | Wire `release_year`. |
+| `releaseYear` | `?int` | Wire `release_year`: the estimated year of the item's current art, not its launch year; null when older than the estimate reaches (2014) or unknown. |
 
 ### ClothingDetail
 
@@ -314,7 +314,7 @@ A wearable as the clothing list returns it (schema 07: FurniSummary plus `parts`
 | `category` | `string` |  |
 | `line` | `?string` |  |
 | `capabilities` | `SummaryCapabilities` |  |
-| `releaseYear` | `?int` | Wire `release_year`: an estimate, null when unknown. |
+| `releaseYear` | `?int` | Wire `release_year`: an estimate of the year of the item's current art (a re-exported classic reads its re-export year), not its launch year; null means older than the estimate reaches (2014) or unknown. |
 | `parts` | `list<string>` |  |
 | `gender` | `Gender` |  |
 | `partSets` | `list<ClothingPart>\|null` |  |
@@ -727,7 +727,7 @@ The full capability set of an item, authoritative about the entity. Each flag sa
 | `tradeable` | `bool` |  |
 | `rare` | `bool` |  |
 | `ltd` | `bool` |  |
-| `nft` | `bool` |  |
+| `nft` | `bool` | The item is part of Habbo's NFT range (classname starts `nft_`, or Habbo's data marks it). It does not say the item is traded or priced anywhere. |
 | `wallItem` | `bool` | Wire `wall_item`. |
 | `crackable` | `bool` | `/loot` has a loot table. |
 | `droppedFromCrackable` | `bool` | Wire `dropped_from_crackable`: `/loot` lists containers. |
@@ -747,7 +747,7 @@ The `catalog` group of an item. `acquisition` and `releaseYear` are derived esti
 |---|---|---|
 | `listPrice` | `?ListPrice` | Wire `list_price`. |
 | `acquisition` | `?Acquisition` |  |
-| `releaseYear` | `?int` | Wire `release_year`. |
+| `releaseYear` | `?int` | Wire `release_year`: the estimated year of the item's current art, not its launch year; null when older than the estimate reaches (2014) or unknown. |
 | `isRare` | `bool` | Wire `is_rare`. |
 | `isTradeable` | `bool` | Wire `is_tradeable`. |
 | `isNft` | `bool` | Wire `is_nft`. |
@@ -856,7 +856,7 @@ The `observations` group (observed, not published). `firstSeenAt` is when the ca
 
 ### FurniSearchHit
 
-One furni search hit as a hotel-wide search carries it (the `/furni/search` item): the item's `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and `matchedName` (the localization, or classname, that matched). `$client->furni()->search()` returns the same hits as `FurniMatch`, which can carry relations; this one is plain data.
+One furni search hit as a hotel-wide search carries it (the `/furni/search` item): the item's `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and `matchedName` (the localization, or classname, that matched). `$client->furni()->search()` returns `matchedHotel` (the hotel whose name text matched; null when the classname matched). `$client->furni()->search()` returns the same hits as `FurniMatch`, which can carry relations; this one is plain data.
 
 Since 1.0.0-beta.2.
 
@@ -865,6 +865,7 @@ Since 1.0.0-beta.2.
 | `summary` | `FurniSummary` |  |
 | `score` | `float` |  |
 | `matchedName` | `string` |  |
+| `matchedHotel` | `?Hotel` | Wire `matched_hotel`: the hotel whose name text matched; null when the classname matched. @since 1.0.0-beta.3 |
 
 ### FurniSummary
 
@@ -879,7 +880,7 @@ A catalogue entry as lists and searches return it (schema 06 FurniSummary).
 | `category` | `string` |  |
 | `line` | `?string` | The furniline, or null. |
 | `capabilities` | `SummaryCapabilities` |  |
-| `releaseYear` | `?int` | Wire `release_year`: an estimate, null when unknown. |
+| `releaseYear` | `?int` | Wire `release_year`: an estimate of the year of the item's current art (a re-exported classic reads its re-export year), not its launch year; null means older than the estimate reaches (2014) or unknown. |
 
 ### Ingredient
 
@@ -899,7 +900,7 @@ A furniline with its item count (`/furni/lines`). On a hotel context the count c
 |---|---|---|
 | `line` | `string` |  |
 | `itemCount` | `int` | Wire `item_count`. |
-| `firstReleaseYear` | `?int` | Wire `first_release_year`. |
+| `firstReleaseYear` | `?int` | Wire `first_release_year`: the earliest estimated art year among the line's items (not a launch year); null when none has one. |
 
 ### ListPrice
 
@@ -2113,7 +2114,7 @@ A user's current figure decoded into catalogue items, with its market value on t
 
 ### OutfitValuation
 
-The `valuation` group of an outfit: `current_price` summed over the parts whose head is `priced`, once per classname. Base body parts, untradeable items and parts whose head is not priced are unpriced. `total` is null when nothing is priced (never 0).
+The `valuation` group of an outfit: `current_price` summed over the parts whose head is `priced`, once per classname. Base body parts, untradeable items and parts whose head is not priced are unpriced. `total` is null when nothing is priced (never 0); `totalReason` says why.
 
 | field | type | |
 |---|---|---|
@@ -2122,6 +2123,7 @@ The `valuation` group of an outfit: `current_price` summed over the parts whose 
 | `pricedParts` | `int` |  |
 | `unpricedParts` | `int` |  |
 | `asOf` | `DateTimeImmutable` |  |
+| `totalReason` | `?OutfitTotalReason` | Why `total` is null: `no-tradeable-parts` or `no-current-prices`; null while `total` is a number. @since 1.0.0-beta.3 |
 
 ### ResolvedUser
 
@@ -2463,7 +2465,7 @@ Where values come from: a default kind plus per-field and per-group exceptions. 
 
 ### Ref
 
-A reference to another entity. `id` is the canonical identifier (a classname for furni and clothing, a code for bundles and badges). `name` is display text at response time; it is never an identifier.
+A reference to another entity. `id` is the canonical identifier (a classname for furni and clothing, a code for bundles and badges). `name` is display text at response time; it is never an identifier. A badge reference also carries `image`: whether the badge's art exists (null on every other kind).
 
 | field | type | |
 |---|---|---|
@@ -2471,6 +2473,7 @@ A reference to another entity. `id` is the canonical identifier (a classname for
 | `id` | `string` |  |
 | `hotel` | `?Hotel` |  |
 | `name` | `?string` |  |
+| `image` | `?BadgeImage` | A badge's art state and format; null on any other kind. @since 1.0.0-beta.3 |
 
 ### Timing
 
@@ -2759,13 +2762,14 @@ One item found by exact lookup (`get()`, `find()`, `getMany()`): its full `detai
 
 ### FurniMatch
 
-One ranked search match (`->search($q)`): the matched item's `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and `matchedName` (the localization, or classname, that matched). Relations come from `with()`.
+One ranked search match (`->search($q)`): the matched item's `summary`, its `score` (0–1 trigram similarity of the best-matching localization) and `matchedName` (the localization, or classname, that matched) and `matchedHotel` (the hotel whose name text matched, null when the classname matched). Relations come from `with()`.
 
 | field | type | |
 |---|---|---|
 | `summary` | `FurniSummary` |  |
 | `score` | `float` |  |
 | `matchedName` | `string` | Wire `matched_name`. |
+| `matchedHotel` | `?Hotel` | Wire `matched_hotel`: the hotel whose name text matched; null when the classname matched. @since 1.0.0-beta.3 |
 | `classname` | `string` |  |
 | `name` | `?string` | Localized to the context's hotel, or the catalogue's authoritative language. |
 | `nameHotel` | `?Hotel` | Wire `name_hotel`: the locale `name` actually uses (a fallback shows here). |

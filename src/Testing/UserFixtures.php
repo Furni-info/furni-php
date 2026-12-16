@@ -115,7 +115,7 @@ final class UserFixtures
     {
         return self::answer(self::card(self::PUBLIC, 'Example-Ana') + [
             'progression' => ['level' => 41, 'level_percent' => 62, 'experience' => 128400, 'star_gems' => 12, 'last_access_at' => '2026-09-17T09:55:02Z', 'as_of' => '2026-09-17T09:58:21Z'],
-            'selected_badges' => [['kind' => 'badge', 'id' => 'ACH_Login100', 'name' => 'Vaste klant']],
+            'selected_badges' => [['kind' => 'badge', 'id' => 'ACH_Login100', 'name' => 'Vaste klant', 'image' => ['state' => 'available', 'format' => 'gif']]],
             'counts' => ['friends' => 212, 'groups' => 9, 'badges' => 497, 'rooms' => 14, 'as_of' => '2026-09-17T09:58:21Z'],
             'collected' => ['profile_at' => '2026-09-17T09:58:21Z', 'badges_at' => '2026-09-16T04:10:00Z', 'rooms_at' => '2026-09-15T22:41:09Z', 'achievements_at' => '2026-09-16T04:11:30Z'],
         ], self::meta(self::fresh('2026-09-17T10:13:40Z', 'warm'), self::PROFILE_PROVENANCE, ['state' => 'available', 'groups' => ['progression' => ['state' => 'available'], 'counts' => ['state' => 'available']]]), self::WARM);
@@ -184,7 +184,7 @@ final class UserFixtures
         return self::answer(
             // Habbo's reduced card: name, figure, motto, member_since and the selected badges;
             // online and gender null, the online-derived observations null.
-            ['profile_visible' => false, 'gender' => null] + self::cardOnlineUnknown(self::PRIVATE, 'Example-Hollowquiet') + ['progression' => null, 'selected_badges' => [['kind' => 'badge', 'id' => 'ACH_Login100', 'name' => 'Vaste klant']], 'counts' => null, 'collected' => null],
+            ['profile_visible' => false, 'gender' => null] + self::cardOnlineUnknown(self::PRIVATE, 'Example-Hollowquiet') + ['progression' => null, 'selected_badges' => [['kind' => 'badge', 'id' => 'ACH_Login100', 'name' => 'Vaste klant', 'image' => ['state' => 'available', 'format' => 'gif']]], 'counts' => null, 'collected' => null],
             self::meta(self::fresh('2026-09-16T20:01:12Z', 'warm'), self::PROFILE_PROVENANCE, ['state' => 'available', 'groups' => array_fill_keys(['progression', 'counts', 'collected'], $private)]),
             self::PRIVATE_NO_STORE,
             validator: false,
@@ -251,7 +251,7 @@ final class UserFixtures
                 ['part' => 'hd', 'part_name' => 'Face', 'set_id' => 3091, 'colors' => ['FFCB98'], 'furni' => null, 'furni_candidates' => [], 'capabilities' => null, 'price' => null],
                 ['part' => 'ch', 'part_name' => 'Shirt', 'set_id' => 3942, 'colors' => ['1E1E1E', 'C0392B'], 'furni' => ['kind' => 'clothing', 'id' => 'clothing_r19_leatherjacket', 'name' => 'Leren Jack'], 'furni_candidates' => [['kind' => 'clothing', 'id' => 'clothing_r19_leatherjacket', 'name' => 'Leren Jack']], 'capabilities' => ['tradeable' => true, 'ltd' => false, 'nft' => false],
                     'price' => ['hotel' => 'nl', 'state' => 'priced', 'current_price' => 380, 'average_price' => 372, 'sold_count' => null, 'open_offers' => 12, 'freshness' => ['as_of' => '2026-09-17T10:11:00Z', 'as_of_kind' => 'observed', 'cadence_class' => 'near_realtime', 'cadence_s' => 300, 'next_expected_at' => null, 'age_s' => 242, 'verified_at' => null]]],
-            ], 'valuation' => ['hotel' => 'nl', 'total' => 380, 'priced_parts' => 1, 'unpriced_parts' => 2, 'as_of' => '2026-09-17T10:11:00Z'], 'timing' => self::timing('2026-09-10T18:02:44Z', 'confirmed', '2026-09-10T12:30:11Z')],
+            ], 'valuation' => ['hotel' => 'nl', 'total' => 380, 'total_reason' => null, 'priced_parts' => 1, 'unpriced_parts' => 2, 'as_of' => '2026-09-17T10:11:00Z'], 'timing' => self::timing('2026-09-10T18:02:44Z', 'confirmed', '2026-09-10T12:30:11Z')],
             self::meta(self::fresh('2026-09-17T10:11:00Z', 'near_realtime'), ['default' => 'fact', 'groups' => ['valuation' => 'derived'], 'fields' => ['parts[].capabilities' => 'derived']], extra: ['method' => ['name' => 'outfit-valuation', 'version' => '2026.09', 'url' => 'https://furni.info/docs/methods/outfit-valuation']]),
             self::NEAR,
         );
@@ -479,7 +479,7 @@ final class UserFixtures
     public static function achievement(): Response
     {
         return self::answer(self::achievementSummary() + [
-            'badges' => [['kind' => 'badge', 'id' => 'ACH_RoomEntry1', 'name' => 'Kamerbezoeker I']],
+            'badges' => [['kind' => 'badge', 'id' => 'ACH_RoomEntry1', 'name' => 'Kamerbezoeker I', 'image' => ['state' => 'available', 'format' => 'gif']]],
             'completion' => ['users_with_progress' => 16120, 'per_level' => [['level' => 1, 'users' => 210]], 'max_level_users' => 3980, 'as_of' => '2026-09-17T09:00:00Z'],
         ], self::meta(self::fresh('2026-09-17T03:00:00Z', 'batch'), ['default' => 'fact', 'fields' => ['badge_base' => 'derived', 'badges' => 'derived'], 'groups' => ['completion' => 'derived']], extra: [
             'method' => ['name' => 'achievement-completion', 'version' => '2026.09', 'url' => 'https://furni.info/docs/methods/achievement-completion'],
@@ -767,7 +767,9 @@ final class UserFixtures
      */
     private static function badge(string $code, string $name, string $firstSeen, ?string $earliest, ?array $achievement, ?string $rarity, bool $selected): array
     {
-        return ['badge' => ['kind' => 'badge', 'id' => $code, 'name' => $name], 'name' => $name, 'description' => null, 'achievement' => $achievement, 'rarity_tier' => $rarity, 'first_seen_at' => $firstSeen, 'timing' => self::timing($firstSeen, 'first_sighting', $earliest), 'selected' => $selected];
+        $image = $code === 'NL0FC' ? ['state' => 'missing', 'format' => null] : ['state' => 'available', 'format' => 'gif'];
+
+        return ['badge' => ['kind' => 'badge', 'id' => $code, 'name' => $name, 'image' => $image], 'name' => $name, 'description' => null, 'achievement' => $achievement, 'rarity_tier' => $rarity, 'first_seen_at' => $firstSeen, 'timing' => self::timing($firstSeen, 'first_sighting', $earliest), 'selected' => $selected];
     }
 
     /** @return array<string, mixed> */

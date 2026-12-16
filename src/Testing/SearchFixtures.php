@@ -145,6 +145,7 @@ final class SearchFixtures
                     'release_year' => 2001,
                     'score' => 0.97,
                     'matched_name' => 'Troon',
+                    'matched_hotel' => 'nl',
                 ],
                 [
                     'classname' => 'throne_gold',
@@ -157,6 +158,7 @@ final class SearchFixtures
                     'release_year' => 2014,
                     'score' => 0.82,
                     'matched_name' => 'Gouden Troon',
+                    'matched_hotel' => 'nl',
                 ],
             ],
             'badges' => [

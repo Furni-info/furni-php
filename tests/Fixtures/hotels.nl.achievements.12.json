@@ -32,17 +32,29 @@
                 {
                     "kind": "badge",
                     "id": "ACH_RoomEntry1",
-                    "name": "Kamerbezoeker I"
+                    "name": "Kamerbezoeker I",
+                    "image": {
+                        "state": "available",
+                        "format": "gif"
+                    }
                 },
                 {
                     "kind": "badge",
                     "id": "ACH_RoomEntry2",
-                    "name": "Kamerbezoeker II"
+                    "name": "Kamerbezoeker II",
+                    "image": {
+                        "state": "available",
+                        "format": "gif"
+                    }
                 },
                 {
                     "kind": "badge",
                     "id": "ACH_RoomEntry10",
-                    "name": "Kamerbezoeker X"
+                    "name": "Kamerbezoeker X",
+                    "image": {
+                        "state": "available",
+                        "format": "gif"
+                    }
                 }
             ],
             "completion": {

@@ -36,12 +36,20 @@
                 {
                     "kind": "badge",
                     "id": "ACH_Login100",
-                    "name": "Vaste klant"
+                    "name": "Vaste klant",
+                    "image": {
+                        "state": "available",
+                        "format": "gif"
+                    }
                 },
                 {
                     "kind": "badge",
                     "id": "NL0FC",
-                    "name": "Fansite Crew"
+                    "name": "Fansite Crew",
+                    "image": {
+                        "state": "missing",
+                        "format": null
+                    }
                 }
             ],
             "counts": {
