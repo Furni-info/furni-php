@@ -106,7 +106,7 @@ enum AvailabilityReason: string
     case NoMoversMatch = 'no-movers-match';
     case WindowNotCollected = 'window-not-collected';
 
-    // Market history (hourly; daily stays gated).
+    // Market history (hourly and daily; `DailyNotCollected` = no daily point served for the hotel yet).
     case BucketsNotClosed = 'buckets-not-closed';
     case DailyNotCollected = 'daily-not-collected';
     case HourlyNotCollected = 'hourly-not-collected';

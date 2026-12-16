@@ -28,7 +28,7 @@ final readonly class Meta
         public ?PageInfo $page,
         public ?Method $method,
         /**
-         * Credit texts of every archived day a figure derived from daily history read (`/market/stats`, `/insights/*`;); `[]` when none or not derived from history. Show them with the figure.
+         * Credit texts of every archived day a figure derived from daily history read (`/market/stats`, `/insights/*`;); `[]` when none or not derived from history. Available to show with the figure; not required.
          *
          * @var list<string>
          */

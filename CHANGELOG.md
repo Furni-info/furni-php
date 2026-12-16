@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Corrected the history docs: daily history is served, so asking for `resolution(HistoryResolution::Daily)` no longer throws except for a hotel with no daily point yet. The credit texts on relayed daily rows (`credit`, `meta()->credits`) are available to show with the figure, not required. The search guide explains home-hotel-first ranking and `matchedHotel`. Guide 18 and `RoomSpec::withDecor()` explain landscape ids (`{sky}.{scene}`, shown only through wall windows, `unknown-landscape` on a miss).
 - Added `matchedHotel` (`Hotel|null`) to furni search matches: the hotel whose name text matched, null when the classname matched. With `hotel`, a furni search lists that hotel's matches first, so `score` is no longer monotonic down the list.
 - Added `Ref::$image` (`BadgeImage|null`): a badge reference says whether its art exists and in which format. Null on every other kind of reference.
 - Added `OutfitValuation::$totalReason` (`OutfitTotalReason|null`: `NoTradeableParts`, `NoCurrentPrices`): why `total` is null.
@@ -9,7 +10,7 @@
 - Documented that `release_year` is the estimated year of the item's current art, not its launch year (`null`: older than 2014 or unknown), and that `sort=release` and `same_release` work on that estimate; `capabilities.nft` does not say an item is traded.
 - Added `known()` to every response-side enum (`Hotel::known()` already existed): the real cases without `Unrecognized`, for pickers and tables. The method reference's enum list leaves `Unrecognized` out and says so.
 - Added `ResultList::last()` beside `first()`.
-- `furni()->item($cn)->market()->history()` asks for `resolution=hourly` unless you call `resolution()`: the server's default (daily) is not served yet, so the old default threw `DataUnavailableException`.
+- `furni()->item($cn)->market()->history()` asks for `resolution=hourly` unless you call `resolution()`: the server's own default is daily, which is served now (closed days, from the hotel's first served day; `DailyNotCollected` only while a hotel has none yet), but the SDK keeps hourly as its default.
 - A render fetch that fails with `X-Error: not-found` on a badge says "Badge X2603 has no published art"; every other image-route error names the status and `X-Error` instead of "without a problem document" (image routes answer errors as a pixel by design).
 - Guides: guide 1 shows `cache:` from the first example and warns once about `use Furni\Furni;` against the root namespace; guide 2 documents `known()`, `last()` and readonly list properties; guide 9 explains `raw()`; guide 12 on wording a wide event window ("seen by"); guide 17 no longer says sorts ascend everywhere.
 - Added every public enum, with its cases and backing values, to `docs/reference/METHODS.md` (generated, with a staleness test).

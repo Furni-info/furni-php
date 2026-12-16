@@ -443,7 +443,7 @@ final class Operations
 
         return [
             new Operation('market.events', 'F8', '/hotels/{hotel}/market/events', keyed: true, hotel: HotelParam::None, params: [$log[0], Param::string('classname'), ...array_slice($log, 1), Param::sort(['-detected_at', 'detected_at'])], list: true, paginated: true),
-            // Hourly is served; daily answers not_collected (daily-not-collected) until its gate.
+            // Hourly and daily are served; daily answers not_collected (daily-not-collected) while the hotel has no daily point yet.
             new Operation('furni.market.history', 'F8', '/furni/{cn}/market/history', keyed: true, hotel: HotelParam::Required, params: [
                 Param::hotel(required: true), Param::enum('period', ['7d', '14d', '30d', '90d', '1y', 'all']), Param::enum('resolution', ['daily', 'hourly']),
                 Param::date('from'), Param::date('to'), Param::limit(2000, 400), Param::cursor(),

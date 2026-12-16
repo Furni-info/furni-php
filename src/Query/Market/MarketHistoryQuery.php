@@ -27,15 +27,15 @@ use Furni\Results\Page;
  * }
  * ```
  *
- * The resolution is `Hourly` unless you choose: the server's own default is `Daily`, which is not served
- * yet (`resolution(HistoryResolution::Daily)` makes `get()` throw `DataUnavailableException`, reason
- * `DailyNotCollected`). `Hourly` reaches back 90 days;
- * an older window is `InvalidParameterException`. Without `period()` or `between()` the window is
- * the last 30 days.
+ * The resolution is `Hourly` unless you choose (this SDK's default; the server's own is `Daily`).
+ * `Daily` is Habbo's published statistics per closed day, from the hotel's first served day on
+ * (`HistoryPeriod::All` starts there); `Hourly` reaches back 90 days, and an older hourly window
+ * is `InvalidParameterException`. Without `period()` or `between()` the window is the last 30 days.
  *
  * Availability, read from `meta()` or the exception's `availability()`:
  * - `NotCollected`: `HourlyNotCollected` (no hourly buckets are held), `HourlyNotObserved` (held,
- *   but the item was seen in no hour of the window), `DailyNotCollected`; these throw on `get()`.
+ *   but the item was seen in no hour of the window), `DailyNotCollected` (no daily
+ *   point is served for the hotel yet); these throw on `get()`.
  * - `Stale` (`BucketsNotClosed`): the hotel's newest bucket is late; the points are still served.
  * - `KnownEmpty` (`NoActivityInWindow`), daily only: no sales in the window, a fact about it. An
  *   hourly answer with no points is always `HourlyNotObserved` instead.
@@ -46,7 +46,7 @@ use Furni\Results\Page;
  */
 final class MarketHistoryQuery extends PaginatedQuery
 {
-    /** The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`, not served yet). `Unrecognized` is refused (`InvalidArgumentException`). */
+    /** The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`). `Unrecognized` is refused (`InvalidArgumentException`). */
     public function resolution(HistoryResolution $resolution): static
     {
         return $this->filtered(['resolution' => $resolution->value]);

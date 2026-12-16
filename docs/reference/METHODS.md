@@ -1076,7 +1076,7 @@ Also has the methods of `PaginatedQuery`.
 
 ### StatsQuery
 
-`$client->hotel(…)->market()->stats()`: the hotel's headline numbers. Cost 1. `meta()->availability` is `complete: false` (`history-acquisition-unverified`) while a closed day behind the sums lacks a verified acquisition record (the sums are then lower bounds); `stale` is `stats-not-refreshed`. `meta()->credits` lists the credit texts of the archived days the sums read: show them.
+`$client->hotel(…)->market()->stats()`: the hotel's headline numbers. Cost 1. `meta()->availability` is `complete: false` (`history-acquisition-unverified`) while a closed day behind the sums lacks a verified acquisition record (the sums are then lower bounds); `stale` is `stats-not-refreshed`. `meta()->credits` lists the credit texts of the archived days the sums read, available to show with them (not required).
 
 Also has the methods of `Query`.
 
@@ -1184,7 +1184,7 @@ One item's market (`->furni()->item('throne')->market()`). Getting the scope mak
 
 - `events(): ItemMarketEventsQuery` — The item's market log on the context's hotel, newest first: `page()`, `stream()`, `watch()`.
 - `get(): FurniMarket` — The item's price heads: every hotel from the client, the context's hotel from a hotel context. Throws: `NotFoundException`.
-- `history(): MarketHistoryQuery` — The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`. Hourly unless you say otherwise: the server's own default is daily, and daily points are not served yet (`resolution(HistoryResolution::Daily)` asks for them anyway and gets `DataUnavailableException`).
+- `history(): MarketHistoryQuery` — The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`. Hourly unless you say otherwise (the server's own default is daily): `resolution(HistoryResolution::Daily)` gives Habbo's published statistics per closed day, hourly the asking prices and stock of the last 90 days.
 - `offers(): ItemOffersQuery` — The item's open book on the context's hotel: `get()` for all of it, or `page()` / `stream()`.
 - `serials(): SerialsQuery` — Every serial seen listed on the context's hotel (LTDs): `get()`, `page()`, `stream()`.
 
@@ -1258,7 +1258,7 @@ Also has the methods of `PaginatedQuery`.
 - `get(): MarketHistory` — The whole window: every page at 2000 (usually one request). Throws: `DataUnavailableException`, `NotFoundException`.
 - `page(int|null $limit = null, string|null $cursor = null): Page<HistoryPoint>` — Exactly one page (one request).
 - `period(HistoryPeriod $period): MarketHistoryQuery` — The window back from now; replaces `between()`. The server's default is `Days30`.
-- `resolution(HistoryResolution $resolution): MarketHistoryQuery` — The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`, not served yet). `Unrecognized` is refused (`InvalidArgumentException`).
+- `resolution(HistoryResolution $resolution): MarketHistoryQuery` — The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`). `Unrecognized` is refused (`InvalidArgumentException`).
 - `stream(): Stream<HistoryPoint>` — Every point, lazily, 2000 per request as you iterate.
 - `take(int $n): BoundedMarketHistoryQuery` — At most `n` points: offers `list()`.
 

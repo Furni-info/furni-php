@@ -446,7 +446,7 @@ final class MarketFixtures
         });
     }
 
-    // --- market history (hourly; daily is not served yet) ----------------------------------
+    // --- market history (hourly; daily answers not_collected for a hotel with no daily point yet) ---
 
     /**
      * The newest closed hour of the hourly fixtures (an hour start); the week runs back from it.

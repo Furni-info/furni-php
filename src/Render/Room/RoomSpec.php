@@ -77,7 +77,14 @@ final readonly class RoomSpec
         return $this->copy(floorThickness: $thickness);
     }
 
-    /** Official ids as the wire sends them; `"0"`, `"0.0"` and empty are the defaults. */
+    /**
+     * Official ids as the wire sends them; `"0"`, `"0.0"` and empty are the defaults.
+     *
+     * A landscape id is `{sky}.{scene}`, taken from the decor catalogue (`$client->roomDecor()`);
+     * scenes start at 1 and `0.0` is the default. The landscape shows only through window items placed
+     * on a wall, so a room without one never shows it. A well-formed id the catalogue does not hold
+     * is refused with 422 `unknown-landscape` (`UnknownLandscapeException`).
+     */
     public function withDecor(?string $floor = null, ?string $wallpaper = null, ?string $landscape = null): self
     {
         return $this->copy(decor: array_filter(['floor' => $floor, 'wallpaper' => $wallpaper, 'landscape' => $landscape], static fn(mixed $v): bool => $v !== null));

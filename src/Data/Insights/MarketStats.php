@@ -20,7 +20,7 @@ use Furni\Results\ResultContext;
  * day", never zero, and never "there were no trades"; the answer is then also incomplete (`history-acquisition-unverified`).
  * `openOffers` is null until every group's count was observed at the latest
  * sweep: historical counts are never summed as current stock. `meta()->credits` carries the credit
- * texts of archived days the sums read: show them with the figures.
+ * texts of archived days the sums read, available to show with the figures (not required).
  */
 final readonly class MarketStats extends Result
 {

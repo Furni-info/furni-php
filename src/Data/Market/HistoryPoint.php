@@ -18,10 +18,10 @@ use Furni\Hydration\Reader;
  *   `averagePrice`, `soldCount` and `creditVolume` are always null: Habbo publishes sales per closed
  *   day only, so no hourly sales figure exists. `openOffers` is the stock at the hour's last
  *   observation; `samples` is how many observations fed the bucket.
- * - **Daily** (not served yet: `daily-not-collected`): Habbo's published statistics for a closed
- *   day with sales; `openOffers` is the offers listed that day, and `minPrice`, `maxPrice` and
- *   `samples` are null. `source` is on every point: `furni.info`, or `habboapi.site` for a day
- *   relayed from the third-party archive, which also carries a `credit` to keep with the row.
+ * - **Daily**: Habbo's published statistics for a closed day with sales; `openOffers` is the offers
+ *   listed that day, and `minPrice`, `maxPrice` and `samples` are null. `source` is on every point:
+ *   `furni.info`, or `habboapi.site` for a day relayed from the third-party archive, which also
+ *   carries its `credit` text: available to show with the point, not required.
  */
 final readonly class HistoryPoint
 {

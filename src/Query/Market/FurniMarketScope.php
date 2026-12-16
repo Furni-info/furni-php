@@ -62,8 +62,8 @@ final class FurniMarketScope
 
     /**
      * The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`.
-     * Hourly unless you say otherwise: the server's own default is daily, and daily points are not served yet
-     * (`resolution(HistoryResolution::Daily)` asks for them anyway and gets `DataUnavailableException`).
+     * Hourly unless you say otherwise (the server's own default is daily): `resolution(HistoryResolution::Daily)`
+     * gives Habbo's published statistics per closed day, hourly the asking prices and stock of the last 90 days.
      */
     public function history(): MarketHistoryQuery
     {

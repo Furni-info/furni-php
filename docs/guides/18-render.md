@@ -96,6 +96,11 @@ fragment, another route), and it only ever goes to the API's own origin.
 Store a `RoomSpec` once and render it by a stable id. Creating and deleting need a **secret** key (a
 publishable key gets `SecretKeyRequiredException`, which is *not* a `forbidden-origin`); reading works with either.
 
+A landscape id is `{sky}.{scene}`, read from the decor catalogue (`$client->roomDecor()`, the
+`/render/room/decor` route); scenes start at 1 and `0.0` is the default. The landscape shows only
+through window items placed on a wall. An unknown but well-formed id is refused with 422
+`unknown-landscape` (`UnknownLandscapeException`).
+
 ```php
 $spec = RoomSpec::plan(['xxxxx', 'x000x', 'x000x', 'xxxxx'])
     ->withDoor(1, 1)

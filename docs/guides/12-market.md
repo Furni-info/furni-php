@@ -271,8 +271,8 @@ All four are computed from Habbo's published daily sales, so read what the answe
   acquisition record: the sums are lower bounds, never "zero sales" for an unobserved item. Say so on the page.
 - `meta()->population` is the set the figures cover: scope `acquired_items` (an open string: show it as the server states it),
   `size`, and `of`/`share` only when stated (they may be null), with a `note`.
-- `meta()->credits` (stats) lists the credit texts of archived days the sums read: show them with the figures. The daily
-  history points carry their own `source` and `credit`.
+- `meta()->credits` (stats) lists the credit texts of archived days the sums read, available to show with the figures
+  (not required). The daily history points carry their own `source` and `credit`, likewise available to show.
 - `MarketStats::$openOffers` is null until every group's count was observed at the latest sweep.
 - The four sums (`trades24h`, `trades7d`, `creditVolume24h`, `creditVolume7d`) are null when there is no data for
   their day: the boundary day (24h), or every one of the seven days (7d), has no row for the hotel in Furni.info's data (a

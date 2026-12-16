@@ -305,6 +305,12 @@ A search returns the best matches, ranked by the hotel's names. It is **bounded*
 default is 15 results, at most 25 with `take(25)`. It has no pages. To browse everything, use the
 catalogue (guide 4) with `filter(nameContains: …)`.
 
+On a hotel (`$client->hotel(Hotel::COM)->furni()->search(…)`), that hotel's own matches come first,
+then items that match only on another hotel's name. So `score` is **not** monotonic down the list: a
+match on another hotel's name can outscore a home match above it. `matchedHotel` says whose wording
+matched (`Hotel::DE` for a German name), and is null when the classname matched. Ask for a larger
+`take()` to see more of the other-hotel matches.
+
 ## Exact lookups: get, find, many
 
 ```php
@@ -2102,8 +2108,8 @@ All four are computed from Habbo's published daily sales, so read what the answe
   acquisition record: the sums are lower bounds, never "zero sales" for an unobserved item. Say so on the page.
 - `meta()->population` is the set the figures cover: scope `acquired_items` (an open string: show it as the server states it),
   `size`, and `of`/`share` only when stated (they may be null), with a `note`.
-- `meta()->credits` (stats) lists the credit texts of archived days the sums read: show them with the figures. The daily
-  history points carry their own `source` and `credit`.
+- `meta()->credits` (stats) lists the credit texts of archived days the sums read, available to show with the figures
+  (not required). The daily history points carry their own `source` and `credit`, likewise available to show.
 - `MarketStats::$openOffers` is null until every group's count was observed at the latest sweep.
 - The four sums (`trades24h`, `trades7d`, `creditVolume24h`, `creditVolume7d`) are null when there is no data for
   their day: the boundary day (24h), or every one of the seven days (7d), has no row for the hotel in Furni.info's data (a
@@ -3022,6 +3028,11 @@ fragment, another route), and it only ever goes to the API's own origin.
 
 Store a `RoomSpec` once and render it by a stable id. Creating and deleting need a **secret** key (a
 publishable key gets `SecretKeyRequiredException`, which is *not* a `forbidden-origin`); reading works with either.
+
+A landscape id is `{sky}.{scene}`, read from the decor catalogue (`$client->roomDecor()`, the
+`/render/room/decor` route); scenes start at 1 and `0.0` is the default. The landscape shows only
+through window items placed on a wall. An unknown but well-formed id is refused with 422
+`unknown-landscape` (`UnknownLandscapeException`).
 
 ```php
 $spec = RoomSpec::plan(['xxxxx', 'x000x', 'x000x', 'xxxxx'])
@@ -4221,7 +4232,7 @@ Also has the methods of `PaginatedQuery`.
 
 ### StatsQuery
 
-`$client->hotel(…)->market()->stats()`: the hotel's headline numbers. Cost 1. `meta()->availability` is `complete: false` (`history-acquisition-unverified`) while a closed day behind the sums lacks a verified acquisition record (the sums are then lower bounds); `stale` is `stats-not-refreshed`. `meta()->credits` lists the credit texts of the archived days the sums read: show them.
+`$client->hotel(…)->market()->stats()`: the hotel's headline numbers. Cost 1. `meta()->availability` is `complete: false` (`history-acquisition-unverified`) while a closed day behind the sums lacks a verified acquisition record (the sums are then lower bounds); `stale` is `stats-not-refreshed`. `meta()->credits` lists the credit texts of the archived days the sums read, available to show with them (not required).
 
 Also has the methods of `Query`.
 
@@ -4329,7 +4340,7 @@ One item's market (`->furni()->item('throne')->market()`). Getting the scope mak
 
 - `events(): ItemMarketEventsQuery` — The item's market log on the context's hotel, newest first: `page()`, `stream()`, `watch()`.
 - `get(): FurniMarket` — The item's price heads: every hotel from the client, the context's hotel from a hotel context. Throws: `NotFoundException`.
-- `history(): MarketHistoryQuery` — The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`. Hourly unless you say otherwise: the server's own default is daily, and daily points are not served yet (`resolution(HistoryResolution::Daily)` asks for them anyway and gets `DataUnavailableException`).
+- `history(): MarketHistoryQuery` — The item's market history on the context's hotel, ascending: `get()`, `page()`, `stream()`. Hourly unless you say otherwise (the server's own default is daily): `resolution(HistoryResolution::Daily)` gives Habbo's published statistics per closed day, hourly the asking prices and stock of the last 90 days.
 - `offers(): ItemOffersQuery` — The item's open book on the context's hotel: `get()` for all of it, or `page()` / `stream()`.
 - `serials(): SerialsQuery` — Every serial seen listed on the context's hotel (LTDs): `get()`, `page()`, `stream()`.
 
@@ -4403,7 +4414,7 @@ Also has the methods of `PaginatedQuery`.
 - `get(): MarketHistory` — The whole window: every page at 2000 (usually one request). Throws: `DataUnavailableException`, `NotFoundException`.
 - `page(int|null $limit = null, string|null $cursor = null): Page<HistoryPoint>` — Exactly one page (one request).
 - `period(HistoryPeriod $period): MarketHistoryQuery` — The window back from now; replaces `between()`. The server's default is `Days30`.
-- `resolution(HistoryResolution $resolution): MarketHistoryQuery` — The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`, not served yet). `Unrecognized` is refused (`InvalidArgumentException`).
+- `resolution(HistoryResolution $resolution): MarketHistoryQuery` — The bucket size; this SDK sends `Hourly` when you do not choose (the server's default is `Daily`). `Unrecognized` is refused (`InvalidArgumentException`).
 - `stream(): Stream<HistoryPoint>` — Every point, lazily, 2000 per request as you iterate.
 - `take(int $n): BoundedMarketHistoryQuery` — At most `n` points: offers `list()`.
 
