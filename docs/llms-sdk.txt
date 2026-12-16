@@ -209,7 +209,7 @@ hotel's observations. The result's `meta()->coverage` says which hotels a datase
 
 To list the hotels (a picker, a table), loop over `Hotel::known()`: the nine real ones. `Hotel::cases()`
 also returns `Hotel::Unrecognized`, which stands for a hotel code a newer API reports and is never valid
-input, so a loop over it ends with a blank entry. Every response-side enum has the same `known()`.
+input, so a loop over it ends with a blank entry. Every response-side enum has the same `known()`. **Since 1.0.0-beta.3.**
 
 ```php
 foreach (Hotel::known() as $hotel) {
@@ -273,7 +273,7 @@ count($list);                // how many
 $list->toArray()[2];         // a position, when you really need one
 ```
 
-`last()` is the final item, or null, the same way. A model's list properties (`$item->parts`, `$page->items`
+`last()` is the final item, or null, the same way. **Since 1.0.0-beta.3.** A model's list properties (`$item->parts`, `$page->items`
 where a model has one) are plain PHP arrays on a `readonly` object: read them and `foreach` them, but
 assigning to a property, or to an element of it, is an error; copy the array first (`$parts = $item->parts;`)
 if you want to change one.
@@ -308,7 +308,7 @@ catalogue (guide 4) with `filter(nameContains: …)`.
 On a hotel (`$client->hotel(Hotel::COM)->furni()->search(…)`), that hotel's own matches come first,
 then items that match only on another hotel's name. So `score` is **not** monotonic down the list: a
 match on another hotel's name can outscore a home match above it. `matchedHotel` says whose wording
-matched (`Hotel::DE` for a German name), and is null when the classname matched. Ask for a larger
+matched (`Hotel::DE` for a German name), and is null when the classname matched. **Since 1.0.0-beta.3.** Ask for a larger
 `take()` to see more of the other-hotel matches.
 
 ## Exact lookups: get, find, many
@@ -2027,7 +2027,9 @@ $history = $client->hotel(Hotel::NL)->furni()->item('wf_ltdproto_act_toggle_stat
 
 Only serials seen listed while a sweep ran are known, so the counts are lower bounds and
 `firstSeenAt` is never a release date. A serial listed twice is two sightings. An item that
-carries no serials answers `known_empty` with `NotLimitedEdition`.
+carries no serials answers `known_empty` with `NotLimitedEdition`. An item whose classname begins `nft_` is not
+traded on Habbo's Marketplace: its price is `known_empty` with `NotMarketplaceTraded` on every hotel (**Since
+1.0.0-beta.3**; add the case to any `match` over `AvailabilityReason` without a default arm).
 
 ## The market log: what changed, and when
 
@@ -2838,7 +2840,8 @@ A code that does not exist on the hotel you ask about is still answered: `get()`
 
 While Furni.info holds no mirror of the badge art, every `image` is null and the group `image` is
 `not_collected` (`badge-art-not-mirrored`). An `image` with `state: Missing` is a code Habbo
-published without art.
+published without art. **Since 1.0.0-beta.3**: every badge reference (`Ref::$image`: user badges, selected badges,
+achievement levels, bundle releases) carries the same `state` and `format`, null on other kinds of reference.
 
 ## Owners are a sample
 

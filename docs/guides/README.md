@@ -45,7 +45,7 @@ Every model's fields, types and reading methods are in the generated
 - Snippets leave out most `use` lines. The [method reference](../reference/METHODS.md) ends with the
   namespace of every public class (`FurniSort` is `Furni\FurniSort`, `PriceState` is
   `Furni\Enums\PriceState`).
-- A feature added after `1.0.0-beta.1` says **Since 1.0.0-beta.2** (or the release that added it); a
+- A feature added after `1.0.0-beta.1` says **Since 1.0.0-beta.2** or **Since 1.0.0-beta.3** (or the release that added it); a
   guide section on one says so too. Installed code older than that does not have it.
 - `$client` is a `Furni\Client` created once, as in guide 1.
 - Results are always the SDK's typed objects. Unknown values are `null`, never `0` or `''`.

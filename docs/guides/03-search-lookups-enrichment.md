@@ -18,7 +18,7 @@ catalogue (guide 4) with `filter(nameContains: …)`.
 On a hotel (`$client->hotel(Hotel::COM)->furni()->search(…)`), that hotel's own matches come first,
 then items that match only on another hotel's name. So `score` is **not** monotonic down the list: a
 match on another hotel's name can outscore a home match above it. `matchedHotel` says whose wording
-matched (`Hotel::DE` for a German name), and is null when the classname matched. Ask for a larger
+matched (`Hotel::DE` for a German name), and is null when the classname matched. **Since 1.0.0-beta.3.** Ask for a larger
 `take()` to see more of the other-hotel matches.
 
 ## Exact lookups: get, find, many

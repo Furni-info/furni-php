@@ -26,6 +26,8 @@ trait WireEnum
      * The real cases, without `Unrecognized`: loop over this, not `cases()`, to build a picker or a table
      * (`cases()` ends with a blank `Unrecognized` entry).
      *
+     * @since 1.0.0-beta.3
+     *
      * @return list<self>
      */
     public static function known(): array

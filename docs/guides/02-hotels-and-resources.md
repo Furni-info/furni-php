@@ -42,7 +42,7 @@ hotel's observations. The result's `meta()->coverage` says which hotels a datase
 
 To list the hotels (a picker, a table), loop over `Hotel::known()`: the nine real ones. `Hotel::cases()`
 also returns `Hotel::Unrecognized`, which stands for a hotel code a newer API reports and is never valid
-input, so a loop over it ends with a blank entry. Every response-side enum has the same `known()`.
+input, so a loop over it ends with a blank entry. Every response-side enum has the same `known()`. **Since 1.0.0-beta.3.**
 
 ```php
 foreach (Hotel::known() as $hotel) {
@@ -106,7 +106,7 @@ count($list);                // how many
 $list->toArray()[2];         // a position, when you really need one
 ```
 
-`last()` is the final item, or null, the same way. A model's list properties (`$item->parts`, `$page->items`
+`last()` is the final item, or null, the same way. **Since 1.0.0-beta.3.** A model's list properties (`$item->parts`, `$page->items`
 where a model has one) are plain PHP arrays on a `readonly` object: read them and `foreach` them, but
 assigning to a property, or to an element of it, is an error; copy the array first (`$parts = $item->parts;`)
 if you want to change one.

@@ -190,7 +190,9 @@ $history = $client->hotel(Hotel::NL)->furni()->item('wf_ltdproto_act_toggle_stat
 
 Only serials seen listed while a sweep ran are known, so the counts are lower bounds and
 `firstSeenAt` is never a release date. A serial listed twice is two sightings. An item that
-carries no serials answers `known_empty` with `NotLimitedEdition`.
+carries no serials answers `known_empty` with `NotLimitedEdition`. An item whose classname begins `nft_` is not
+traded on Habbo's Marketplace: its price is `known_empty` with `NotMarketplaceTraded` on every hotel (**Since
+1.0.0-beta.3**; add the case to any `match` over `AvailabilityReason` without a default arm).
 
 ## The market log: what changed, and when
 

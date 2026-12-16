@@ -57,7 +57,8 @@ A code that does not exist on the hotel you ask about is still answered: `get()`
 
 While Furni.info holds no mirror of the badge art, every `image` is null and the group `image` is
 `not_collected` (`badge-art-not-mirrored`). An `image` with `state: Missing` is a code Habbo
-published without art.
+published without art. **Since 1.0.0-beta.3**: every badge reference (`Ref::$image`: user badges, selected badges,
+achievement levels, bundle releases) carries the same `state` and `format`, null on other kinds of reference.
 
 ## Owners are a sample
 
