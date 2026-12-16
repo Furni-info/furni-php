@@ -12,12 +12,14 @@ declare(strict_types=1);
 
 use Furni\Client;
 use Furni\Data\Badges\BadgeImage;
+use Furni\Data\Furni\VisualMeta;
 use Furni\Enums\BadgeImageFormat;
 use Furni\Enums\BadgeImageState;
 use Furni\Exceptions\FurniApiException;
 use Furni\Exceptions\FurniException;
 use Furni\Render\BadgeArtFormat;
 use Furni\Render\Render;
+use Furni\Render\RenderFormat;
 
 /**
  * A furni's picture URL for a source and base, or null when pictures are off. The still is always a
@@ -53,6 +55,64 @@ function furni_srcset(string $classname): ?string
     $two = furni_image_url('render', $config['render_base'], $classname, 2);
 
     return $one === null || $two === null ? null : $one.' 1x, '.$two.' 2x';
+}
+
+/**
+ * The detail page's stage: one furni shown large, animated where Furni.info says it animates, with the
+ * directions and states it declares. Every address is built here by the SDK from the item's own render
+ * metadata (`/furni/{cn}/visual`), so the page's script only picks one; nothing is guessed.
+ *
+ * - a state that animates is an APNG (`format(Apng)`); a state that doesn't, and the paused view of one,
+ *   is the still (webp). The animation is a separate, explicit format: a webp is always a still.
+ * - the directions are the declared ones, in turn order; an item that declares none (or whose metadata
+ *   isn't held) gets no rotation, never a guessed set.
+ * - states are named idle and active where the semantic ids say so, otherwise "State N".
+ *
+ * @return array{directions: list<int>, states: list<array{id: int, label: string, animated: bool}>, urls: array<string, array{still: string, animated: ?string}>, first: string, animates: bool}|null null when pictures are off or there is no render metadata
+ */
+function furni_stage(string $classname, ?VisualMeta $visual): ?array
+{
+    $config = site_config();
+    if ($config['image_source'] !== 'render' || $visual === null || $visual->states === []) {
+        return null;
+    }
+    $directions = $visual->directions !== null && $visual->directions !== [] ? $visual->directions : [null];
+    $many = count($visual->states) > 1;
+    $states = [];
+    foreach ($visual->states as $state) {
+        $label = match (true) {
+            ($visual->semanticStates['idle'] ?? null) === $state->id && ($visual->semanticStates['active'] ?? null) !== $state->id => 'Idle',
+            ($visual->semanticStates['active'] ?? null) === $state->id && ($visual->semanticStates['idle'] ?? null) !== $state->id => 'Active',
+            default => 'State '.$state->id,
+        };
+        $states[] = ['id' => $state->id, 'label' => $label, 'animated' => $state->animated];
+    }
+    $urls = [];
+    foreach ($directions as $direction) {
+        foreach ($states as $state) {
+            $build = static function (?RenderFormat $format) use ($config, $classname, $direction, $state, $many) {
+                $url = Render::at($config['render_base'])->furni($classname)->scale(2);
+                if ($direction !== null) {
+                    $url = $url->direction($direction);
+                }
+                if ($many) {
+                    $url = $url->state($state['id']);
+                }
+
+                return ($format === null ? $url : $url->format($format))->url();
+            };
+            $urls[($direction ?? 'x').':'.$state['id']] = ['still' => $build(null), 'animated' => $state['animated'] ? $build(RenderFormat::Apng) : null];
+        }
+    }
+    $first = array_key_first($urls);
+
+    return [
+        'directions' => array_values(array_filter($directions, static fn(?int $d): bool => $d !== null)),
+        'states' => $states,
+        'urls' => $urls,
+        'first' => (string) $first,
+        'animates' => array_filter($states, static fn(array $st): bool => $st['animated']) !== [],
+    ];
 }
 
 /**
@@ -153,6 +213,73 @@ function render_proxy_answer(Client $client, string $pathAndQuery, ?string $ifNo
     return ['status' => 200, 'headers' => $headers + ['Content-Type' => $image->contentType ?? 'application/octet-stream'], 'body' => $image->bytes];
 }
 
+/** How long a proxied picture is kept on disk, and the most the cache may hold. */
+const RENDER_PROXY_CACHE_TTL = 86400;
+const RENDER_PROXY_CACHE_BYTES = 200 * 1024 * 1024;
+
+/**
+ * render_proxy_answer() with a disk cache in front: a picture seen in the last day is answered from
+ * var/, with its ETag, and an If-None-Match that matches is a 304: a reload sends nothing to the API.
+ * Only a 200 is kept; the key is the allow-listed address, so what is stored is what could be asked.
+ *
+ * @return array{status: int, headers: array<string, string>, body: string}
+ */
+function render_proxy_cached(Client $client, string $pathAndQuery, ?string $ifNoneMatch, string $dir, int $ttl = RENDER_PROXY_CACHE_TTL, int $maxBytes = RENDER_PROXY_CACHE_BYTES): array
+{
+    $address = render_proxy_allowed_query($pathAndQuery);
+    $stem = $dir.'/'.hash('sha256', $address);
+    $meta = is_file($stem.'.json') ? json_decode((string) file_get_contents($stem.'.json'), true) : null;
+    if (is_array($meta) && is_int($meta['at'] ?? null) && time() - $meta['at'] < $ttl && is_file($stem.'.bin') && is_array($meta['headers'] ?? null)) {
+        /** @var array<string, string> $headers */
+        $headers = array_filter($meta['headers'], static fn(mixed $v): bool => is_string($v));
+        $etag = $headers['ETag'] ?? null;
+        if ($etag !== null && $ifNoneMatch === $etag) {
+            return ['status' => 304, 'headers' => array_diff_key($headers, ['Content-Type' => 1]), 'body' => ''];
+        }
+
+        return ['status' => 200, 'headers' => $headers, 'body' => (string) file_get_contents($stem.'.bin')];
+    }
+    $answer = render_proxy_answer($client, $address, null);
+    if ($answer['status'] === 200 && $answer['body'] !== '') {
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0o775, true);
+        }
+        file_put_contents($stem.'.bin', $answer['body']);
+        file_put_contents($stem.'.json', json_encode(['at' => time(), 'headers' => $answer['headers']]));
+        render_proxy_cache_trim($dir, $maxBytes);
+    }
+    if ($answer['status'] === 200 && $ifNoneMatch !== null && ($answer['headers']['ETag'] ?? null) === $ifNoneMatch) {
+        return ['status' => 304, 'headers' => array_diff_key($answer['headers'], ['Content-Type' => 1]), 'body' => ''];
+    }
+
+    return $answer;
+}
+
+/** Keeps the cache under its size: the oldest pictures go first. */
+function render_proxy_cache_trim(string $dir, int $maxBytes): void
+{
+    $files = glob($dir.'/*.bin') ?: [];
+    $total = 0;
+    $byAge = [];
+    foreach ($files as $file) {
+        $size = (int) filesize($file);
+        $total += $size;
+        $byAge[$file] = (int) filemtime($file);
+    }
+    if ($total <= $maxBytes) {
+        return;
+    }
+    asort($byAge);
+    foreach (array_keys($byAge) as $file) {
+        $total -= (int) filesize($file);
+        @unlink($file);
+        @unlink(substr($file, 0, -4).'.json');
+        if ($total <= $maxBytes) {
+            return;
+        }
+    }
+}
+
 /** The options a render address may carry: the ones the SDK's builders write, and nothing else. */
 const RENDER_PROXY_PARAMS = ['action', 'canvas', 'color', 'crop', 'dir', 'direction', 'effect', 'feet', 'floor', 'floorstate', 'format', 'frame', 'gender', 'gesture', 'gifalpha', 'head_direction', 'headonly', 'hotel', 'mannequin', 'overflow', 'pad', 'part', 'rev', 'shadow', 'size', 'skin', 'spec', 'state', 'ticks', 'wall', 'wallh', 'walls', 'wallstate', 'wallw', 'wallz', 'wear'];
 
@@ -173,4 +300,44 @@ function render_proxy_allowed_query(string $pathAndQuery): string
     }
 
     return $parts[0].($kept === [] ? '' : '?'.implode('&', $kept));
+}
+
+/**
+ * The stage's markup: the picture, and controls that exist only with the script: turn left and right, a state
+ * choice, play and pause. The picture starts as the still (small, instant); the script loads the animation
+ * behind it and swaps it in once it has arrived, unless the visitor asked for less motion. An animation
+ * that fails to load leaves the still. Without the script the page shows the still.
+ *
+ * @param array{directions: list<int>, states: list<array{id: int, label: string, animated: bool}>, urls: array<string, array{still: string, animated: ?string}>, first: string, animates: bool} $stage
+ */
+function furni_stage_html(array $stage, string $alt): void
+{
+    $first = $stage['urls'][$stage['first']];
+    $json = json_encode(['urls' => $stage['urls'], 'directions' => $stage['directions'], 'states' => $stage['states'], 'first' => $stage['first']], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    ?>
+<div class="stage stage--item stage--live" data-stage="<?= e((string) $json) ?>">
+  <span class="art art--hero" data-glyph="<?= e(mb_strtoupper(mb_substr($alt, 0, 1))) ?>">
+    <img id="stage-img" src="<?= e($first['still']) ?>" alt="<?= e($alt) ?>" decoding="async" data-fallback>
+  </span>
+  <div class="stage__controls" hidden>
+    <?php if (count($stage['directions']) > 1): ?>
+      <button type="button" class="button button--ghost" data-turn="-1" aria-controls="stage-img">↺ Turn left</button>
+      <button type="button" class="button button--ghost" data-turn="1" aria-controls="stage-img">Turn right ↻</button>
+    <?php endif ?>
+    <?php if (count($stage['states']) > 1): ?>
+      <label class="stage__state"><span>State</span>
+        <select data-state aria-controls="stage-img">
+          <?php foreach ($stage['states'] as $state): ?>
+            <option value="<?= e($state['id']) ?>"><?= e($state['label']) ?><?= $state['animated'] ? ' (animated)' : '' ?></option>
+          <?php endforeach ?>
+        </select>
+      </label>
+    <?php endif ?>
+    <?php if ($stage['animates']): ?>
+      <button type="button" class="button button--ghost" data-play aria-pressed="true" aria-controls="stage-img">Pause</button>
+    <?php endif ?>
+  </div>
+  <p class="stage__status" role="status" aria-live="polite" data-status></p>
+</div>
+<?php
 }

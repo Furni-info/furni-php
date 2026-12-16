@@ -111,9 +111,14 @@ final class MarketLogWordingTest extends TestCase
                 $row = html_entity_decode(strip_tags(mover_row($mover)));
                 self::assertMatchesRegularExpression('~[\d,]+c → [\d,]+c \([+−]\d+%\) over '.preg_quote(mover_window_label($window), '~').'~u', $row);
                 if ($window === MoverWindow::Hours24) {
+                    self::assertNull($mover->fromDay);
+                    self::assertStringNotContainsString('Average on', $row, 'a 24-hour row names no days');
                     self::assertNull($mover->soldCountWindow);
                     self::assertStringNotContainsString('sold', $row);
-                } elseif ($mover->soldCountWindow !== null) {
+                } else {
+                    self::assertStringContainsString('Average on '.$mover->fromDay?->format('j M Y').' → average on '.$mover->toDay?->format('j M Y'), $row);
+                }
+                if ($window !== MoverWindow::Hours24 && $mover->soldCountWindow !== null) {
                     self::assertStringContainsString('sold over '.mover_window_label($window).' (Habbo’s daily figures)', $row);
                 }
             }

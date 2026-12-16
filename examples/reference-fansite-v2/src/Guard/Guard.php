@@ -41,6 +41,17 @@ final class Guard
     }
 
     /**
+     * Admit one picture through the image proxy: its own, generous bucket, so a page of thumbnails never
+     * eats the API's budget, and still a ceiling per visitor.
+     *
+     * @phpstan-impure
+     */
+    public function admitProxy(): ?Refusal
+    {
+        return $this->take([['proxy', 1.0, $this->limits->proxyCapacity, $this->limits->proxyRefill, 'rate']], false);
+    }
+
+    /**
      * Admit one request that stores or deletes something.
      *
      * @phpstan-impure

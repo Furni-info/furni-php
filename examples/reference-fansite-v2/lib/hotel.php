@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The words for a hotel: its card's groups and who is online. The rules:
+ * The words for a hotel (S5): its card's groups and who is online. The rules:
  * - three presence layers, each said as what it counts; none is ever "the number of players online",
  *   and together they bound it;
  * - a value that wasn't published is said as such, never 0;
@@ -228,21 +228,25 @@ function presence_chart(array $points): string
     return $svg.'</svg>';
 }
 
-/** A clean tick step for an axis from 0 to $max, about four ticks. */
+/**
+ * A clean whole-number tick step for an axis from 0 to $max, about four ticks, never below 1. A small
+ * $max (a flat price, a span of a few credits, a handful online) has raw < 1, where 10 ** -1 is the float
+ * 0.1 and the step would round down to 0: callers divide by it.
+ */
 function presence_tick(int $max): int
 {
     if ($max <= 0) {
         return 1;
     }
     $raw = $max / 4;
-    $magnitude = 10 ** (int) floor(log10($raw));
+    $magnitude = 10 ** max(0, (int) floor(log10($raw)));
     foreach ([1, 2, 5, 10] as $m) {
         if ($m * $magnitude >= $raw) {
-            return (int) ($m * $magnitude);
+            return max(1, (int) ($m * $magnitude));
         }
     }
 
-    return (int) (10 * $magnitude);
+    return max(1, (int) (10 * $magnitude));
 }
 
 /** 950 → "950", 1,200 → "1.2K", 12,000 → "12K". */

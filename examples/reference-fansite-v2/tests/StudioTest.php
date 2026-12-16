@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FurniClubV2\Tests;
 
+use Furni\Furni;
+use FurniClubV2\Fixtures\FixtureApi;
 use PHPUnit\Framework\TestCase;
 
 /** The Render studio: options in, an SDK-built URL and its PHP out, and a sentence for anything refused. */
@@ -66,15 +68,16 @@ final class StudioTest extends TestCase
 
         self::assertNull($room['error']);
         self::assertNotNull($room['spec']);
-        self::assertStringStartsWith('$spec = RoomSpec::plan([\'xxxxxxx\'', $room['code']);
-        self::assertStringContainsString('->withDoor(1, 1)', $room['code']);
-        self::assertStringContainsString('->withDecor(floor: \'111\', wallpaper: \'201\')', $room['code']);
-        self::assertSame(2, substr_count($room['code'], '->withItem(new FloorItem(\'throne\''));
+        self::assertStringStartsWith('$spec = RoomSpec::plan([\'xxxxxxxxxx\'', $room['code']);
+        self::assertStringContainsString('->withDoor(0, 3)', $room['code']);
+        self::assertStringContainsString('->withDecor(floor: \'110\', wallpaper: \'110\', landscape: \'6.8\')', $room['code']);
+        self::assertSame(1, substr_count($room['code'], '->withItem(new FloorItem(\'mafia_c26_sofa_white\''));
+        self::assertSame(2, substr_count($room['code'], '->withWallItem(new WallItem(\'window_basic\', \':w='));
         $json = json_decode((string) $room['json'], true);
         self::assertIsArray($json);
         self::assertIsArray($json['items']);
-        self::assertCount(2, $json['items']);
-        self::assertSame(['x' => 1, 'y' => 1], $json['door']);
+        self::assertCount(3, $json['items']);
+        self::assertSame(['x' => 0, 'y' => 3], $json['door']);
 
         $custom = studio_room(['preset' => 'empty', 'plan' => "xxx\nx0x\nxxx", 'items' => "throne 1 1 2 active\nchair 1 1", 'hidewalls' => '1', 'wallh' => '2.5']);
         self::assertNull($custom['error']);
@@ -90,7 +93,10 @@ final class StudioTest extends TestCase
             [['plan' => str_repeat("x0\n", 25)], 'The plan is 1 to 24 rows'],
             [['plan' => "xx\nq!"], 'A plan row is x (no tile)'],
             [['door' => 'one,two'], 'The door is a tile, as x,y'],
-            [['floor' => '1 1'], 'A floor, wallpaper or landscape is an official id'],
+            [['floor' => '1 1'], 'A floor or wallpaper is an official id'],
+            [['land' => '3'], 'A landscape is a sky and a scene, as sky.scene'],
+            [['land' => '3.4.5'], 'A landscape is a sky and a scene'],
+            [['land' => 'a.b'], 'A landscape is a sky and a scene'],
             [['wallh' => 'tall'], 'The wall height is a number'],
             [['items' => 'throne 1'], 'An item line is: classname x y'],
             [['items' => implode("\n", array_fill(0, 21, 'throne 1 1'))], 'Up to 20 items here.'],
@@ -107,8 +113,8 @@ final class StudioTest extends TestCase
         $room = studio_room([]);
         $svg = studio_room_placeholder($room['rows'], $room['items']);
 
-        self::assertSame(20, substr_count($svg, 'fill="#3a4a6b"'), 'the lounge has 5 x 4 tiles');
-        self::assertSame(2, substr_count($svg, '<circle'));
+        self::assertSame(49, substr_count($svg, 'fill="#3a4a6b"'), 'the lounge: 8 x 6 tiles and the door tile');
+        self::assertSame(3, substr_count($svg, '<circle'), 'floor items only: a wall item has no tile');
         self::assertStringContainsString('sample: the real renderer draws the room', $svg);
     }
 
@@ -129,5 +135,61 @@ final class StudioTest extends TestCase
         self::assertSame($room['spec']->toJson(), $sent->body);
         self::assertNull($sent->headers->get('Authorization'), 'a render is keyless: the key is never offered');
         self::assertStringNotContainsString('sk_never_sent', $sent->url);
+    }
+
+    public function test_the_landscape_choices_come_from_the_catalogue_with_each_scenes_own_sky(): void
+    {
+        $transport = FixtureApi::transport(dirname(__DIR__).'/fixtures/dataset.json');
+        $choices = studio_landscape_choices(Furni::client('test-key', appName: 'decor-test', transport: $transport));
+
+        self::assertSame('None', $choices['']);
+        self::assertSame('Default sky', $choices['0.0']);
+        self::assertSame('Scene 4', $choices['3.4'], 'sky.scene, the scene with the sky the content pairs it with');
+        self::assertSame('Scene 8', $choices['6.8']);
+        self::assertCount(14, $choices);
+        foreach (STUDIO_ROOMS as $key => $preset) {
+            self::assertTrue($preset['land'] === '' || isset($choices[$preset['land']]), $key.': a preset’s landscape is one the catalogue lists');
+        }
+    }
+
+    public function test_every_preset_room_is_valid_has_its_door_on_the_edge_and_its_own_decor(): void
+    {
+        $decor = [];
+        foreach (STUDIO_ROOMS as $key => $preset) {
+            $room = studio_room(['preset' => $key]);
+            self::assertNull($room['error'], $key);
+            self::assertNotNull($room['spec'], $key);
+            [$x, $y] = array_map('intval', explode(',', $preset['door']));
+            $rows = explode("\n", $preset['plan']);
+            self::assertNotSame('x', strtolower($rows[$y][$x]), $key.': the door is a real tile');
+            self::assertTrue($x === 0 || $y === 0, $key.': the door is on the room’s edge, not inside it');
+            $decor[] = $preset['floor'].'/'.$preset['wall'];
+        }
+        self::assertCount(count(STUDIO_ROOMS), array_unique($decor), 'each room has its own floor and wallpaper');
+    }
+
+    public function test_a_wall_item_line_is_a_placement_and_a_bad_one_is_a_sentence(): void
+    {
+        $room = studio_room(['preset' => 'empty', 'items' => "window_basic :w=4,0 l=10,12 r active\nthrone 1 1"]);
+        self::assertNull($room['error']);
+        self::assertStringContainsString("->withWallItem(new WallItem('window_basic', ':w=4,0 l=10,12 r', state: 'active'))", $room['code']);
+        $json = json_decode((string) $room['json'], true);
+        self::assertIsArray($json);
+        self::assertIsArray($json['wallItems'] ?? null);
+        self::assertCount(1, $json['wallItems']);
+
+        foreach (['window_basic :w=4,0', 'window_basic :w=4,0 l=10 r', 'window_basic w=4,0 l=10,12 r', 'window_basic :w=400,0 l=10,12 r', 'window_basic :w=4,0 l=10,12 r active extra!'] as $bad) {
+            $refused = studio_room(['preset' => 'empty', 'items' => $bad]);
+            self::assertNull($refused['spec'], $bad);
+            self::assertStringContainsString('An item line is:', (string) $refused['error']);
+        }
+    }
+
+    public function test_floor_and_wall_items_share_one_cap(): void
+    {
+        $lines = implode("\n", array_merge(array_fill(0, STUDIO_ROOM_MAX_ITEMS, 'throne 1 1'), ['window_basic :w=4,0 l=10,12 r']));
+        $room = studio_room(['preset' => 'empty', 'items' => $lines]);
+        self::assertNull($room['spec']);
+        self::assertStringContainsString('Up to '.STUDIO_ROOM_MAX_ITEMS.' items', (string) $room['error']);
     }
 }

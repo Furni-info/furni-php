@@ -5,20 +5,20 @@ one PHP file in `public/` that does four things, top to bottom:
 
 **read the input → call the SDK → handle the result → render HTML.**
 
-It adds furni **autocomplete** to the search box on every page, and the **market**: an item's
+It adds furni **autocomplete** to the search box on every page, and the **market** (S2): an item's
 prices, offer book and serials, a hotel's price table with live updates, its open book and its LTD registry.
-And **Habbos, groups and rooms**: a Habbo's card, level, outfit and lists, a group with its
-members, a room with its weekly ratings. And **hotels**: who is online on each hotel, in three
-layers, with an hourly or daily chart. And **histories**: what changed on a Habbo, a group and a
-room, a Habbo's online sessions, and the hotel's activity feed. And **search**: Habbos, groups and
-rooms by name. And the **shop** (Habbo.nl only): its pages, offers, limited offers and an item's
-time in the catalogue, always as last observed. And **badges, wear and leaderboards**: a hotel's
+And **Habbos, groups and rooms** (S3): a Habbo's card, level, outfit and lists, a group with its
+members, a room with its weekly ratings. And **hotels** (S5): who is online on each hotel, in three
+layers, with an hourly or daily chart. And **histories** (S4): what changed on a Habbo, a group and a
+room, a Habbo's online sessions, and the hotel's activity feed. And **search** (S6): Habbos, groups and
+rooms by name. And the **shop** (S9, Habbo.nl only): its pages, offers, limited offers and an item's
+time in the catalogue, always as last observed. And **badges, wear and leaderboards** (S7): a hotel's
 badges with their counts kept apart, a badge's holders, how widely a clothing item is worn, the most
 worn clothing, and six leaderboards that each say whom they rank. And the
 **market log and movers** (S8a): what changed on a hotel's market, each change as a window, and
-the biggest price moves over a day, a week or a month. And an item's **price history**: hourly asking
+the biggest price moves over a day, a week or a month. And an item's **price history** (S8): hourly asking
 prices and stock, and Habbo's daily published prices with each relayed day's credit. And a **live market
-ticker** that follows Furni.info's feed. And a **publishable-key demo**: a price card the browser
+ticker** that follows Furni.info's feed (S8b). And a **publishable-key demo**: a price card the browser
 draws by asking the API itself.
 
 ## Start here
@@ -38,6 +38,10 @@ A path through this site, in the order that works for someone new to the SDK:
    guarded and why.
 6. **Go live** with your own key (see *Live mode* and *Configuration*): copy `config.example.php`,
    switch the mode, and watch the same pages answer from the real API.
+
+The *S1* to *S10* labels in this file and in [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md) are the SDK's
+slices, one per area of the API (S1 the catalogue, S2 the market, S3 Habbos, groups and rooms, and so on).
+Each section below says which one it uses.
 
 **You need:** PHP 8.2 or newer with the JSON extension, Composer, and Node 18 or newer for the JavaScript
 tests. Live mode also needs an API key from Furni.info; nothing else does.
@@ -160,6 +164,7 @@ src/Fixtures/      fixture mode (sample API and sample feeds; test tooling, page
 src/Dev/           development-only: the dispatch cap and the request log
 fixtures/          sample data
 tests/             PHPUnit tests and tests/js (Node)
+docs/              FEATURE-MAP.md, AUTOCOMPLETE-MEASUREMENT.md, REVIEW-NOTES.md, LIVE-READINESS.md
 var/               cache, logs, measurement counters (git-ignored, outside public/)
 ```
 
@@ -188,7 +193,8 @@ drift from what runs.
 - Without JavaScript, the box is an ordinary search form.
 - `'dev' => ['timing' => true]` shows a timing line under the box. It also adds `timing` to the
   JSON: SDK and handler milliseconds, dispatches, cache status, cost and Cache-Control. It contains
-  no credentials.
+  no credentials. See [docs/AUTOCOMPLETE-MEASUREMENT.md](docs/AUTOCOMPLETE-MEASUREMENT.md) for the
+  live measurements.
 
 Fixture scenarios for testing without quota:
 - a two-character search waits 600 ms and others 60 ms (so "dr" then "dra" can answer out of order);
@@ -293,7 +299,7 @@ asks for daily instead of hourly, never both).
   on its (hollow) marker and once in a list under the chart; a relayed day with no credit says only the
   site, and no name is ever invented. Hourly points never carry one.
 - Why a history can be missing is said from the answer: running late, not collected for this hotel, not
-  looked at in this window, daily not served yet.
+  looked at in this window, or no daily history for this hotel yet.
 
 **Fixture mode** answers from the SDK's `MarketFixtures`: a week of hourly points for `throne` with a gap and
 a quiet hour, stale FR, TR not collected, `hc_chr` never observed, and `MarketFixtures::DAILY_ITEM`
@@ -359,7 +365,7 @@ room is marked **noindex** (a robots meta and `X-Robots-Tag`), and a Habbo's ava
   private Habbo is refused (`PrivateProfileException`), so the page asks for none: one request.
 - Otherwise the outfit, badges, friends, groups and rooms are fetched together with
   `concurrentlySettled()` (six requests in all), each failing in its own place. The outfit shows
-  each worn item's market price on this hotel, with the wording.
+  each worn item's market price on this hotel, with the S2 wording.
 - **`habbo-friends.php`, `-badges`, `-groups`, `-rooms`**: the full lists, filtered and sorted by
   the API. Each fetches the profile first, for the name and to skip a private Habbo's list.
 - **`group.php`**: the group and its members together. A name or account sort above the API's
@@ -450,7 +456,7 @@ The pages:
   public changes pages already served, so the feed has no `watch()` and the page doesn't poll.
 
 **Fixture mode** answers these from the SDK's `Furni\Testing\EventFixtures` (which also answers
-UserFixtures' routes): every type, the first-look badge batch, unknown roles, an unknown type, not
+UserFixtures' routes): every S4 type, the first-look badge batch, unknown roles, an unknown type, not
 collected and partial histories, open and closed sessions, NL's feed and DE's stale one.
 
 ## Search
@@ -530,7 +536,7 @@ These pages count things that are easy to mix up, so `lib/stats.php` keeps them 
 The pages: `badges.php` (filters: name or code, rarity, kind; "Rarest first" by Habbo's count),
 `badge.php` (two requests), `clothing.php` (three requests, linked from `item.php` for clothing),
 `clothing-popular.php` and `leaderboards.php` (one request each, linked from `hotel.php`). Badge
-pictures are not mirrored: no badge art is shown. Badges and furni are different cases: this site hotlinks only Furni.info's own furni renders (see *Pictures and fonts*), never Habbo's or another host's pictures, and there is no render for badge art yet.
+pictures wait for S10: no badge art is shown. Badges and furni are different cases: this site hotlinks only Furni.info's own furni renders (see *Pictures and fonts*), never Habbo's or another host's pictures, and there is no render for badge art yet.
 
 **Fixture mode** answers from the SDK's `Furni\Testing\BadgeFixtures` (without art, the realistic case)
 and `Furni\Testing\StatsFixtures`, on every hotel.
@@ -571,7 +577,7 @@ route-by-route inventory are in [docs/SCRAPE-GUARD.md](docs/SCRAPE-GUARD.md). It
 ## Erasure
 
 A Habbo can have their data erased, and a site that **stores** Furni.info data must delete theirs too: promptly, and at
-the latest within 7 days (the terms;). This site stores little, and shows how to honour it:
+the latest within 7 days. This site stores little, and shows how to honour it:
 
 - **`bin/erasures-sync.php`**, run **daily** from cron (weekly is the bare minimum), calls `erasures()->sync()`. For each notice it
   records the Habbo as erased (an opaque id and the day) and deletes every cached answer and log line that names them. The
@@ -589,7 +595,3 @@ the position persists, a stopped run resumes, a gap clears people).
 The same as V1. Pictures come from Furni.info's renders (`render()` URLs built by the SDK), with a placeholder when one fails. The display font is Ubuntu Habbo if the
 visitor has it installed, otherwise Chakra Petch (SIL OFL, licence included). Habbo artwork is ©
 Sulake.
-
-## Development
-
-This site is a reference implementation: it shows what a real fansite built on the SDK looks like, and it uses the SDK and the API the way any third-party developer would. It was built by AI coding agents, working from the SDK's public documentation to requirements set by Furni.info. That also makes it a practical test of how usable those docs are. Use it, learn from it, adapt it.

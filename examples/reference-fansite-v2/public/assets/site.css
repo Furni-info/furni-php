@@ -387,7 +387,7 @@ select:hover, input:hover { border-color: #3d4b5f; }
   .search__status { grid-column: 1 / -1; }
 }
 
-/* Habbos: an initials disc stands in for the avatar until Furni.info renders its own. */
+/* Habbos (S3): an initials disc stands in for the avatar until Furni.info renders its own. */
 .avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; font: 700 15px var(--display); letter-spacing: .02em; color: hsl(var(--hue) 70% 88%); background: hsl(var(--hue) 45% 24%); border: 1px solid hsl(var(--hue) 45% 36%); width: 40px; height: 40px; }
 .avatar--sm { width: 28px; height: 28px; font-size: 11px; }
 .avatar--lg { width: 88px; height: 88px; font-size: 30px; }
@@ -408,11 +408,11 @@ select:hover, input:hover { border-color: #3d4b5f; }
 @media (max-width: 560px) { .profile { flex-direction: column; align-items: flex-start; } }
 .swatches { display: flex; gap: 6px; margin: 8px 0 0; }
 .swatches span { width: 22px; height: 22px; border-radius: 6px; background: var(--swatch); border: 1px solid var(--line); }
-/* Wear: a colour from the answer beside its hex, and a list position. */
+/* Wear (S7): a colour from the answer beside its hex, and a list position. */
 .swatch { display: inline-block; width: 14px; height: 14px; margin-right: 4px; border-radius: 4px; background: var(--swatch); border: 1px solid var(--line); vertical-align: -2px; }
 .rank { font: 600 13px var(--mono); color: var(--faint); }
 
-/* Hotels: presence in three layers, and the online series. Series colours are the dataviz
+/* Hotels (S5): presence in three layers, and the online series. Series colours are the dataviz
    reference palette's first three dark slots, validated against --panel. Text never wears them. */
 .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .layer { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 14px 16px; }
@@ -466,3 +466,81 @@ select:hover, input:hover { border-color: #3d4b5f; }
 .art--badge img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .art--room { display: inline-grid; width: 120px; height: 80px; vertical-align: middle; }
 .art--room img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---- home search ------------------------------------------------------------------------- */
+.hero { padding: 28px 0 20px; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); margin: 4px 0 8px; }
+.hero__form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 18px 0 12px; }
+.hero__field { flex: 1 1 320px; min-width: 0; }
+.hero__label { display: block; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
+.hero__field input { width: 100%; font-size: 20px; padding: 14px 16px; }
+.hero__hotel select { font-size: 16px; padding: 14px 12px; }
+.hero__go { font-size: 17px; padding: 14px 26px; }
+.hero__try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--dim); margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; color: var(--ink); text-decoration: none; background: var(--panel); }
+.chip:hover, .chip:focus-visible { border-color: var(--cyan); }
+.hit-section .who { display: flex; align-items: center; gap: 12px; }
+.section-title--lead { margin-top: 44px; }
+@media (max-width: 640px) {
+  .hero__hotel { flex: 1 1 120px; }
+  .hero__go { flex: 1 1 100%; }
+}
+
+/* ---- the furni stage: animated, with controls ------------------------------------------------ */
+.stage--live { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.stage__controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.stage__controls[hidden] { display: none; }
+.stage__state { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-size: 14px; }
+.stage__status { margin: 0; min-height: 1.2em; color: var(--faint); font-size: 13px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Studio: the furni grid */
+.tiles { list-style: none; margin: 1rem 0 2rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.tile { background: var(--panel, #161a24); border: 1px solid var(--line, #2a3042); border-radius: 12px; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.tile__art { margin: 0; height: 9rem; display: grid; place-items: center; background: repeating-conic-gradient(#1b2030 0 25%, #171b28 0 50%) 0 0 / 16px 16px; border-radius: 8px; overflow: hidden; }
+.tile__art img { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: auto; }
+.tile__label { margin: 0; font-size: .9rem; }
+.tile__code summary { cursor: pointer; font: 12px var(--mono); color: var(--cyan); }
+.tile__code pre { margin: .4rem 0 0; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.button--small { padding: .25rem .6rem; font-size: .8rem; align-self: flex-start; }
+.panel { margin: 1.5rem 0; }
+.panel > summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+
+/* Studio: the avatar controls */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.avatar-studio fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+.avatar-studio legend { font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted, #9aa4bd); padding: 0; margin-bottom: .4rem; }
+.avatar-studio__main { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 1rem; }
+@media (min-width: 52rem) { .avatar-studio__main { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+.preset { display: flex; flex-direction: column; align-items: center; gap: .2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .4rem .6rem; color: var(--ink); cursor: pointer; font: inherit; font-size: .8rem; }
+.preset img { width: 44px; height: 44px; object-fit: contain; }
+.preset:hover, .preset:focus-visible, .chip--btn:hover, .chip--btn:focus-visible, .wheel__btn:hover, .wheel__btn:focus-visible { border-color: var(--cyan); }
+.preset[aria-pressed="true"], .chip--btn[aria-pressed="true"], .wheel__btn[aria-pressed="true"] { border-color: var(--cyan); background: rgba(70, 190, 245, .16); }
+.chip--btn { font: inherit; cursor: pointer; }
+.wheels { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem; }
+.wheel__grid { display: grid; grid-template-columns: repeat(3, 2.6rem); grid-auto-rows: 2.6rem; gap: 4px; margin-bottom: .4rem; }
+.wheel__btn { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.wheel__hub { display: grid; place-items: center; font: 11px var(--mono); color: var(--muted, #9aa4bd); }
+.tiles--strip { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+.tile--current { border-color: var(--cyan); }
+.avatar-studio__stage { min-width: 0; }
+.avatar-studio__stage pre { overflow-x: auto; max-width: 100%; }
+.avatar-studio__stage .studio__url { overflow-wrap: anywhere; }
+.avatar-studio__stage .studio__img { min-height: 9rem; max-height: 14rem; width: auto; image-rendering: pixelated; }
+.tiles--strip .tile__art img { image-rendering: pixelated; }
+.studio__url { overflow-wrap: anywhere; word-break: break-all; }
+
+/* Studio: the room editor */
+.room-editor__bar { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.room-editor__palette { display: flex; flex-wrap: wrap; gap: .4rem; }
+.room-editor__acts { display: flex; gap: .4rem; }
+.room-editor__stage { position: relative; display: inline-block; max-width: 100%; background: repeating-conic-gradient(#1b2030 0 25%, #171b28 0 50%) 0 0 / 16px 16px; border-radius: 10px; overflow: hidden; line-height: 0; }
+.room-editor__img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+.room-editor__overlay { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline-offset: 3px; }
+.room-editor__overlay:focus-visible { outline: 2px solid var(--cyan); }
+.room-editor kbd { font: 12px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; }
+
+/* the studio's code and spec boxes scroll sideways inside themselves instead of widening the page */
+.block > pre, .table-view > pre { overflow-x: auto; max-width: 100%; }

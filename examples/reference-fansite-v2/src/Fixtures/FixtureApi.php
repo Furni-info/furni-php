@@ -14,6 +14,7 @@ use Furni\Testing\InsightFixtures;
 use Furni\Testing\MarketFixtures;
 use Furni\Testing\MockResponse;
 use Furni\Testing\MockTransport;
+use Furni\Testing\SearchFixtures;
 use Furni\Testing\ShopFixtures;
 use Furni\Testing\StatsFixtures;
 use Furni\Testing\UserFixtures;
@@ -49,16 +50,16 @@ use LogicException;
  * On Habbo.com.tr the market log's routes answer 404, as on a deployment where that family is off.
  * With FURNI_CLUB_FIXTURE_LOG set, every request that reaches this stand-in is logged there.
  *
- * The market is not answered from the sample dataset: those requests go to the SDK's own
+ * The market (S2) is not answered from the sample dataset: those requests go to the SDK's own
  * Furni\Testing\MarketFixtures, which the SDK validates against the contract. See market().
  * Its samples cover only some hotels and items, so everything else is answered "unavailable"
  * (a 503 without Retry-After), never with another hotel's or item's data.
  * `sample_partial_chair`'s book answers 503 too, for a market page that half-loads.
  *
- * Habbos, groups, rooms and achievements, their histories and the activity feed go to the
+ * Habbos, groups, rooms and achievements (S3), their histories and the activity feed (S4) go to the
  * SDK's Furni\Testing\EventFixtures (which answers UserFixtures' routes too) in the same way: its
  * samples are NL's (DE's activity feed apart), so the other hotels answer "unavailable". See social().
- * A hotel's card, presence and presence history go to Furni\Testing\HotelFixtures, which
+ * A hotel's card, presence and presence history (S5) go to Furni\Testing\HotelFixtures, which
  * samples NL, DE, FI and TR; see hotels(). (The hotel switcher lists Hotel::known(), not /hotels.)
  *
  * Copied from the first fansite (examples/reference-fansite, src/Fixtures) with these search
@@ -92,7 +93,7 @@ final class FixtureApi
     /** a room served with its owner not shown (owner and owner_card null): UserFixtures::ROOM, renamed. */
     public const OWNER_NOT_SHOWN_ROOM = 'r-hhnl-0a0b0c0d';
 
-    /** an ACH_ code with no level number, so its achievement level is null. */
+    /** A29: an ACH_ code with no level number, so its achievement level is null. */
     private const LEVEL_LESS_BADGE = 'ACH_BuildersClub';
 
     private readonly MockTransport $market;
@@ -111,13 +112,15 @@ final class FixtureApi
 
     private readonly MockTransport $insights;
 
+    private readonly MockTransport $searches;
+
     private ?ComposedRoomsSample $composedRooms = null;
 
     public function __construct(private readonly Dataset $data)
     {
         $this->market = MarketFixtures::transport();
         $this->marketDelta = MarketFixtures::deltaTransport();
-        // EventFixtures answers every UserFixtures route too, plus the histories and the activity feed.
+        // EventFixtures answers every UserFixtures route too, plus the S4 histories and the activity feed.
         $this->social = EventFixtures::transport();
         $this->hotels = HotelFixtures::transport();
         // The realistic case: no catalogue index has ever been archived, so the tree is flat and unnamed.
@@ -127,6 +130,7 @@ final class FixtureApi
         $this->badges = BadgeFixtures::transport(art: true);
         $this->stats = StatsFixtures::transport();
         $this->insights = new MockTransport(InsightFixtures::answer(...));
+        $this->searches = SearchFixtures::transport();
     }
 
     /** @param string|null $composedRoomsFile where the sample's stored composed rooms are kept between requests */
@@ -141,6 +145,72 @@ final class FixtureApi
         }
 
         return new MockTransport($api);
+    }
+
+    /** Items drawn with an animated state in sample mode: an ambient one, and a toggle with an idle still and an active animation. */
+    private const ANIMATED_SAMPLES = ['tiki_bflies' => 'ambient', 'easter_c18_dragonflies' => 'ambient', 'paris15_pigeon' => 'ambient', 'rare_fountain' => 'toggle', 'rare_dragonlamp' => 'toggle'];
+
+    /**
+     * An item's render metadata (`/furni/{cn}/visual`): its own declared directions, one still state, or the
+     * animated samples above. Items whose facts are unknown have no assets (`not_collected`).
+     */
+    private function visual(string $cn): Response
+    {
+        $item = $this->data->items[$cn] ?? null;
+        if ($item === null) {
+            return MockResponse::problem(404, 'not-found', "No furni with classname $cn.");
+        }
+        $behaviour = self::ANIMATED_SAMPLES[$cn] ?? 'static';
+        $states = match ($behaviour) {
+            'ambient' => [['id' => 0, 'animated' => true, 'frames' => 24, 'loop_ticks' => 48, 'delays_ms' => array_fill(0, 24, 80)]],
+            'toggle' => [['id' => 0, 'animated' => false, 'frames' => 1, 'loop_ticks' => 1, 'delays_ms' => [80]], ['id' => 1, 'animated' => true, 'frames' => 12, 'loop_ticks' => 24, 'delays_ms' => array_fill(0, 12, 80)]],
+            default => [['id' => 0, 'animated' => false, 'frames' => 1, 'loop_ticks' => 1, 'delays_ms' => [80]]],
+        };
+
+        return MockResponse::envelope([
+            'classname' => $cn, 'revision' => $item['rev'], 'behaviour' => $behaviour,
+            'directions' => $item['dirs'], 'has_animation' => $behaviour !== 'static', 'states' => $states,
+            'semantic_states' => ['idle' => 0, 'active' => $behaviour === 'toggle' ? 1 : 0],
+            'transitions' => [], 'color_variants' => [], 'sizes' => [32, 64], 'icon' => true, 'tick_ms' => 40,
+        ]);
+    }
+
+    private function decor(): Response
+    {
+        $colours = static fn(string ...$ids): array => array_map(static fn(string $id): array => ['id' => $id, 'hex' => '#CCCCCC'], $ids);
+        $scenes = [];
+        foreach (range(1, 12) as $n) {
+            $scenes[] = ['id' => (string) $n, 'label' => 'Scene '.$n, 'layers' => ['landscape_64_'.$n.'_foreground_1'], 'tex_w' => 64, 'tex_h' => 64, 'has_items' => false, 'default_sky' => $n === 8 || $n === 12 ? '6' : '3'];
+        }
+
+        return MockResponse::envelope([
+            'floor' => [['label' => 'Basic', 'variants' => [['tex' => 'floor_texture_64_0_floor_basic', 'tex_w' => 64, 'tex_h' => 64, 'colors' => $colours('106', '107', '109', '110')]]]],
+            'wall' => [['label' => 'Plain', 'variants' => [['tex' => 'wall_texture_64_0_wall_plain', 'tex_w' => 64, 'tex_h' => 64, 'colors' => $colours('105', '108', '109', '110')]]]],
+            'landscape' => ['skies' => [['id' => '3', 'label' => 'Sky 3', 'tex' => 'landscape_64_background_3', 'hex' => '#6FA8DC'], ['id' => '6', 'label' => 'Sky 6', 'tex' => 'landscape_64_background_6', 'hex' => '#1B1B3A']], 'scenes' => $scenes, 'sprites' => []],
+        ]);
+    }
+
+    /** An item whose asking price never moved: the price history's range is zero. */
+    public const FLAT_PRICE_ITEM = 'sample_flat_price';
+
+    /** The same history with every asking price at 5 credits. */
+    private static function flatten(Response $response): Response
+    {
+        $json = json_decode($response->body, true);
+        if (! is_array($json) || ! is_array($json['data'] ?? null) || ! is_array($json['data']['points'] ?? null)) {
+            return $response;
+        }
+        $points = [];
+        foreach ($json['data']['points'] as $point) {
+            if (is_array($point) && ($point['min_price'] ?? null) !== null) {
+                $point['min_price'] = 5;
+                $point['max_price'] = 5;
+            }
+            $points[] = $point;
+        }
+        $json['data']['points'] = $points;
+
+        return new Response($response->status, $response->headers, (string) json_encode($json), $response->request);
     }
 
     /** What a hostile name looks like: it closes an attribute and a tag, opens a script, and has a quote and an ampersand. */
@@ -196,7 +266,7 @@ final class FixtureApi
             throw new TransportException('Fixture scenario: no response.', $request, ['type' => 'fixture']);
         }
 
-        // An answer the SDK can't use: a furni detail with its required fields missing, as a badge
+        // An answer the SDK can't use: a furni detail with its required fields missing, as a live badge
         // list had once (a required field null). The SDK throws UnexpectedResponseException.
         if ($path === '/furni/sample_garbled') {
             return MockResponse::envelope(['classname' => 'sample_garbled'], MockResponse::meta());
@@ -217,10 +287,21 @@ final class FixtureApi
             }
         }
 
+        // The room decor catalogue: keyless and global; a small sample of it.
+        if ($path === '/render/room/decor') {
+            return $this->decor();
+        }
+
+        // Hotel-wide search, badge search and similar items: the SDK's own SearchFixtures (its scenarios by text:
+        // SearchFixtures::NO_MATCH, ONE_KIND_TIMES_OUT, ALL_KINDS_FAIL).
+        if (preg_match('~^/hotels/[^/]+/search$|^/badges/search$|^/furni/[^/]+/similar$~', $path)) {
+            return $this->searches->send($request);
+        }
+
         // Historical insights: InsightFixtures answers by hotel: nl complete, fr incomplete with credits,
         // de stale or empty, es stale boards.
         if (preg_match('~^/hotels/([^/]+)/(?:market/stats|insights/(?:deals|trending|volume))$~', $path, $m)) {
-            // FI: a deployment that doesn't serve these routes at all (as one did before they shipped): a 404 about the route.
+            // FI: a deployment that doesn't serve these routes at all (as a deployment did before they shipped): a 404 about the route.
             if ($m[1] === 'fi') {
                 return MockResponse::problem(404, 'not-found', 'Fixture scenario: this deployment does not serve the insights.');
             }
@@ -233,9 +314,9 @@ final class FixtureApi
         if (preg_match('~^/hotels/([^/]+)/(?:users|groups|rooms|achievements|activity)(?:/|$)~', $path, $m)) {
             return $this->social($request, $m[1], $path);
         }
-        // The shop: ShopFixtures answers NL, and every other hotel with its own not_covered answer.
+        // The shop (S9): ShopFixtures answers NL, and every other hotel with its own not_covered answer.
         // Its 404 for a page id outside the publication is the sample of a renumbered page.
-        // Badges: BadgeFixtures answers every hotel; its 404 is "no such badge".
+        // Badges (S7): BadgeFixtures answers every hotel; its 404 is "no such badge".
         if (preg_match('~^/badges(?:/|$)~', $path)) {
             if (str_starts_with($path, '/badges/'.self::LEVEL_LESS_BADGE)) {
                 return $this->levelLessAchievementBadge($request);
@@ -243,7 +324,7 @@ final class FixtureApi
 
             return $this->badges->send($request);
         }
-        // Wear statistics and insights (leaderboards; movers): StatsFixtures answers every hotel; its 404 is "no
+        // Wear statistics and insights (S7 leaderboards; S8 movers): StatsFixtures answers every hotel; its 404 is "no
         // such item" or "no such board". The catalogue's own /clothing stays on the dataset.
         if (preg_match('~^/clothing/(?:popular|[^/]+/(?:popularity|colors|wearers))$|^/hotels/[^/]+/insights/~', $path)) {
             return $this->stats->send($request);
@@ -261,6 +342,7 @@ final class FixtureApi
             $path === '/furni/upcoming' => $this->upcoming($q, $hotel),
             $path === '/furni/categories' => $this->categories($hotel),
             (bool) preg_match('~^/furni/([^/]+)$~', $path, $m) => $this->furni(rawurldecode($m[1]), $hotel),
+            (bool) preg_match('~^/furni/([^/]+)/visual$~', $path, $m) => $this->visual(rawurldecode($m[1])),
             (bool) preg_match('~^/furni/([^/]+)/names$~', $path, $m) => $this->names(rawurldecode($m[1])),
             (bool) preg_match('~^/furni/([^/]+)/recipes$~', $path, $m) => $this->furniRecipes(rawurldecode($m[1]), $hotel),
             (bool) preg_match('~^/furni/([^/]+)/bundles$~', $path, $m) => $this->furniBundles(rawurldecode($m[1]), $q, $hotel),
@@ -276,7 +358,7 @@ final class FixtureApi
 
     /**
      * BadgeFixtures has no level-less achievement badge, so ACH_BuildersClub is ACH_Login1's answer
-     * (detail or owners) with the code renamed and the achievement's level null, as the API serves it.
+     * (detail or owners) with the code renamed and the achievement's level null, as A29 serves it.
      */
     private function levelLessAchievementBadge(Request $request): Response
     {
@@ -300,7 +382,7 @@ final class FixtureApi
         return new Response($answer->status, $answer->headers, (string) json_encode($rewrite($body), JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION));
     }
 
-    // ---- market: the SDK's MarketFixtures --------------------------------------------
+    // ---- market (S2): the SDK's MarketFixtures --------------------------------------------
 
     /**
      * A market request, answered by Furni\Testing\MarketFixtures:
@@ -322,7 +404,7 @@ final class FixtureApi
         // The market log (S8a): MarketFixtures answers it on every hotel, with each hotel's state
         // (lagging, incomplete, not collected); its 404 is "no such item". Except on Habbo.com.tr,
         // whose log routes answer 404 as a deployment does while the market_events family is off
-        //.
+        // (seen on a live deployment).
         if (preg_match('~^/(?:hotels/([^/]+)|furni/[^/]+)/market/events$~', $path, $m)) {
             if (($m[1] ?? '') === 'tr' || ($q['hotel'] ?? '') === 'tr') {
                 return MockResponse::problem(404, 'not-found', 'Fixture scenario: the market log family is switched off here.');
@@ -342,9 +424,16 @@ final class FixtureApi
             return $this->noMarketSample($path);
         }
         $cn = rawurldecode($m[1]);
-        // The price history: MarketFixtures answers every item and hotel with its own state
+        // The price history (S8): MarketFixtures answers every item and hotel with its own state
         // (stale FR, not collected TR, hc_chr and chair_norja not observed; chair_norja daily: no
         // activity) and its 404.
+        if ($cn === self::FLAT_PRICE_ITEM) {
+            $response = $this->market->send(new Request($request->method, str_replace('/furni/'.self::FLAT_PRICE_ITEM.'/', '/furni/throne/', $request->url), $request->headers, $request->operation, $request->requiresKey, $request->profile, $request->deadline, $request->connectTimeout, $request->timeout, $request->cacheMode, $request->callId, $request->body));
+
+            // An item whose asking price never moved (a limited item sells at one price): throne's answers, with
+            // every hourly price held at 5 credits, so the history's range is zero.
+            return ($m[2] ?? '') === '/history' ? self::flatten($response) : $response;
+        }
         if (($m[2] ?? '') === '/history') {
             return $this->market->send($request);
         }
@@ -371,7 +460,7 @@ final class FixtureApi
         return $this->market->send($request);
     }
 
-    // ---- Habbos, groups, rooms and achievements: the SDK's UserFixtures ----------------
+    // ---- Habbos, groups, rooms and achievements (S3): the SDK's UserFixtures ----------------
 
     /**
      * A Habbo, group, room or achievement request, answered by Furni\Testing\UserFixtures. Every
@@ -420,7 +509,7 @@ final class FixtureApi
         };
     }
 
-    // ---- hotels and presence: the SDK's HotelFixtures ------------------------------------
+    // ---- hotels and presence (S5): the SDK's HotelFixtures ------------------------------------
 
     /**
      * A hotel's card, presence or presence history, answered by Furni\Testing\HotelFixtures. What it

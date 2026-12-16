@@ -77,7 +77,7 @@ final class SiteTest extends TestCase
 
     public function test_the_main_pages_answer(): void
     {
-        foreach (['/' => 'There’s more to every furni.', '/furni.php' => 'Find that furni', '/item.php?cn=throne' => 'Troon', '/bundles.php' => 'Rooms in a box',
+        foreach (['/' => 'Find anything in the hotel.', '/furni.php' => 'Find that furni', '/item.php?cn=throne' => 'Troon', '/bundles.php' => 'Rooms in a box',
             '/bundle.php?code=sample_picnic_room' => 'Picknick bij de Put', '/crafting.php' => 'The recipe notebook', '/recipes.php' => 'Every recipe',
             '/recipe.php?output=bazaar_c17_curtainblue' => 'How to craft', '/table.php?cn=bazaar_c17_colourbucket' => 'Verfemmer', '/about.php' => 'curious intentions'] as $path => $text) {
             [$status, , $body] = $this->get($path);
@@ -96,6 +96,161 @@ final class SiteTest extends TestCase
         self::assertStringContainsString('no published name for this item yet', $text);
         self::assertStringNotContainsString('No name in', $text);
         self::assertStringNotContainsString('name: ', $text);
+    }
+
+    public function test_the_home_page_leads_with_one_labelled_search_and_keeps_the_discover_content(): void
+    {
+        [$status, , $body] = $this->get('/');
+        self::assertSame(200, $status);
+        self::assertMatchesRegularExpression('~<label[^>]*for="home-q"[^>]*>Search the hotel</label>~', $body);
+        self::assertMatchesRegularExpression('~<input id="home-q"[^>]* autofocus~', $body);
+        self::assertStringContainsString('<label class="hero__label" for="home-hotel">Hotel</label>', $body);
+        self::assertSame(1, substr_count($body, 'role="search"'), 'one search on the home page, not two');
+        // Chips: only the owner’s own Habbos or things, never a real player.
+        preg_match_all('~<a class="chip" href="[^"]*q=([^"&]+)~', $body, $chips);
+        self::assertContains('Sprite', $chips[1]);
+        self::assertContains('Airathias', $chips[1]);
+        // Nothing is lost: the old home content is still below.
+        self::assertStringContainsString('There’s more to every furni', $body);
+        self::assertStringContainsString('Newest room bundles', $body);
+        [, , $other] = $this->get('/furni.php');
+        self::assertStringContainsString('id="site-search"', $other, 'the other pages keep the header search');
+    }
+
+    public function test_a_search_shows_every_kind_as_a_section_linking_to_the_detail_pages(): void
+    {
+        file_put_contents(self::dispatchLog(), '');
+        [$status, , $body] = $this->get('/?hotel=nl&q=ana');
+        self::assertSame(200, $status);
+        $text = self::words($body);
+        foreach (['Habbos', 'Groups', 'Rooms', 'Furni', 'Badges'] as $kind) {
+            self::assertMatchesRegularExpression('~<h2 class="section-title" id="hits-[a-z]+"><span>'.$kind.'</span>~', $body);
+        }
+        self::assertStringContainsString('Example-Ana', $text);
+        self::assertMatchesRegularExpression('~href="/habbo\.php\?[^"]*id=hhnl-~', $body);
+        self::assertMatchesRegularExpression('~href="/group\.php\?~', $body);
+        self::assertMatchesRegularExpression('~href="/room\.php\?~', $body);
+        self::assertStringContainsString('/item.php?hotel=nl&amp;cn=throne', $body);
+        self::assertMatchesRegularExpression('~href="/badge\.php\?[^"]*code=~', $body);
+        self::assertStringNotContainsString('Newest room bundles', $body, 'the discover sections are not fetched for a search');
+        self::assertSame(1, self::dispatches('/hotels/nl/search'), 'one request answers all five kinds');
+        self::assertSame(1, count(file(self::dispatchLog(), FILE_SKIP_EMPTY_LINES) ?: []), 'and nothing else is asked');
+        self::assertStringContainsString('value="ana"', $body);
+    }
+
+    public function test_a_kind_that_timed_out_says_so_and_the_others_still_show(): void
+    {
+        [$status, , $body] = $this->get('/?q=fixture-timeout');
+        self::assertSame(200, $status);
+        $text = self::words($body);
+        self::assertStringContainsString('Rooms ran out of time, so none are shown. That says nothing about whether any match.', $text);
+        self::assertStringContainsString('Search rooms on their own →', $text);
+        self::assertStringNotContainsString('No room matched', $text, 'a timeout is never "no match"');
+        self::assertStringContainsString('Example-Ana', $text);
+        self::assertStringContainsString('Gouden Troon', $text);
+    }
+
+    public function test_no_match_is_said_per_kind_and_nothing_is_made_up(): void
+    {
+        [$status, , $body] = $this->get('/?q=zzzzqq');
+        self::assertSame(200, $status);
+        $text = self::words($body);
+        foreach (['No Habbo matched.', 'No group matched.', 'No room matched.', 'No furni matched.', 'No badge matched.'] as $none) {
+            self::assertStringContainsString($none, $text);
+        }
+        self::assertStringNotContainsString('class="rows"', $body);
+        self::assertStringContainsString('never means it doesn’t exist', $text);
+    }
+
+    public function test_every_kind_failing_is_a_problem_box_not_an_empty_result(): void
+    {
+        [, , $body] = $this->get('/?q=fixture-down');
+        self::assertStringNotContainsString('No Habbo matched.', self::words($body));
+        self::assertStringContainsString('class="state state--', $body);
+    }
+
+    public function test_a_text_that_is_too_short_or_too_long_is_refused_before_any_request(): void
+    {
+        file_put_contents(self::dispatchLog(), '');
+        foreach (['a' => 'Type at least two characters.', str_repeat('x', 81) => 'at most 80 characters'] as $q => $message) {
+            [$status, , $body] = $this->get('/?q='.rawurlencode((string) $q));
+            self::assertSame(200, $status);
+            self::assertStringContainsString($message, self::words($body));
+        }
+        self::assertSame('', trim((string) file_get_contents(self::dispatchLog())), 'nothing reached the API');
+    }
+
+    public function test_the_search_text_is_escaped_where_it_is_echoed(): void
+    {
+        [, , $body] = $this->get('/?q='.rawurlencode(FixtureApi::HOSTILE));
+        self::assertStringNotContainsString('<script>alert(1)</script>', $body);
+    }
+
+    public function test_the_badge_page_ranks_best_matches_for_a_text_and_the_item_page_offers_similar_items(): void
+    {
+        [$status, , $body] = $this->get('/badges.php?q=login');
+        self::assertSame(200, $status);
+        self::assertStringContainsString('Best matches', $body);
+        self::assertStringContainsString('Daily visitor', $body);
+        [, , $plain] = $this->get('/badges.php');
+        self::assertStringNotContainsString('Best matches', $plain, 'no text, no extra request');
+
+        [$status, , $item] = $this->get('/item.php?cn=throne');
+        self::assertSame(200, $status);
+        self::assertStringContainsString('You may also look at', $item);
+        self::assertStringContainsString('Silo Bank', $item);
+    }
+
+    public function test_an_ambient_item_starts_as_the_light_still_and_hands_its_apng_to_the_script(): void
+    {
+        [$status, , $body] = $this->get('/item.php?cn=tiki_bflies');
+        self::assertSame(200, $status);
+        self::assertMatchesRegularExpression('~<img id="stage-img" src="/render-sample\.php/render/furni/tiki_bflies@2x\.webp\?dir=\d"~', $body, 'the page starts as the still: an animation weighs far more');
+        self::assertSame(1, preg_match('~data-stage="([^"]+)"~', $body, $m));
+        self::assertMatchesRegularExpression('~tiki_bflies@2x\.apng\?dir=\d~', html_entity_decode($m[1]), 'the animation is an explicit apng, offered to the script');
+        self::assertStringNotContainsString('<source', $body);
+        self::assertStringContainsString('data-play aria-pressed="true"', $body);
+        self::assertStringNotContainsString('data-state', $body, 'one state, nothing to choose');
+        self::assertStringContainsString('<div class="stage__controls" hidden>', $body, 'controls exist only once the script shows them');
+    }
+
+    public function test_a_toggle_item_offers_its_states_and_only_the_active_one_animates(): void
+    {
+        [, , $body] = $this->get('/item.php?cn=rare_dragonlamp');
+        self::assertMatchesRegularExpression('~<option value="0">Idle</option>~', $body);
+        self::assertMatchesRegularExpression('~<option value="1">Active \(animated\)</option>~', $body);
+        self::assertSame(1, preg_match('~data-stage="([^"]+)"~', $body, $m));
+        $stage = json_decode(html_entity_decode($m[1]), true);
+        self::assertIsArray($stage);
+        self::assertIsArray($stage['urls']);
+        foreach ($stage['urls'] as $key => $urls) {
+            self::assertIsArray($urls);
+            self::assertIsString($urls['still']);
+            self::assertStringContainsString('.webp', $urls['still']);
+            if (str_ends_with((string) $key, ':0')) {
+                self::assertNull($urls['animated'], 'idle is a still: '.$key);
+            } else {
+                self::assertIsString($urls['animated']);
+                self::assertStringContainsString('.apng', $urls['animated'], 'active animates: '.$key);
+            }
+        }
+    }
+
+    public function test_a_still_item_can_turn_but_has_nothing_to_play(): void
+    {
+        [, , $body] = $this->get('/item.php?cn=throne');
+        self::assertStringContainsString('data-turn="-1"', $body);
+        self::assertStringContainsString('data-turn="1"', $body);
+        self::assertStringNotContainsString('data-play', $body);
+        self::assertStringNotContainsString('.apng', $body);
+    }
+
+    public function test_an_item_without_render_metadata_keeps_its_plain_picture(): void
+    {
+        [$status, , $body] = $this->get('/item.php?cn=sample_unreleased');
+        self::assertSame(200, $status);
+        self::assertStringNotContainsString('data-stage', $body);
+        self::assertStringContainsString('class="stage stage--item"', $body);
     }
 
     public function test_missing_unavailable_and_not_read_yet_are_different_answers(): void
@@ -246,6 +401,14 @@ final class SiteTest extends TestCase
         self::assertSame(2, self::dispatches('/furni/throne/market') + self::dispatches('/furni/throne/market/offers'), 'heads and book, fetched together; no serials for an ordinary item');
     }
 
+    public function test_an_item_whose_asking_price_never_moved_still_gets_its_chart(): void
+    {
+        [$status, , $body] = $this->get('/item-market.php?hotel=nl&cn=sample_flat_price');
+
+        self::assertSame(200, $status, 'a flat price is a chart, not an error');
+        self::assertStringContainsString('<svg class="pchart"', self::section($body, 'history', 'book'));
+    }
+
     public function test_an_items_price_history_is_hourly_asking_prices_with_its_gap_said_as_a_gap(): void
     {
         file_put_contents(self::dispatchLog(), '');
@@ -297,7 +460,7 @@ final class SiteTest extends TestCase
 
         file_put_contents(self::dispatchLog(), '');
         $daily = $history('hotel=tr&cn=throne&history=daily');
-        self::assertStringContainsString('Daily history isn’t served yet.', $daily);
+        self::assertStringContainsString('Not collected here yet: Furni.info has no daily history for this hotel so far.', $daily);
         self::assertStringNotContainsString('Latest hour', $daily, 'no chart for a window that isn’t served');
         self::assertSame(1, self::dispatches('/furni/throne/market/history'), 'the daily tab asks for daily instead of hourly, never both');
         self::assertStringContainsString('resolution=daily', self::dispatchLine('/furni/throne/market/history'));
@@ -520,7 +683,7 @@ final class SiteTest extends TestCase
     public function test_pictures_come_from_the_render_routes_and_avatars_from_the_cards_own_figure(): void
     {
         [, , $item] = $this->get('/item.php?cn=throne');
-        self::assertStringContainsString('src="/render-sample.php/render/furni/throne@2x.webp"', $item, 'the SDK-built URL: a still webp');
+        self::assertMatchesRegularExpression('~src="/render-sample\.php/render/furni/throne@2x\.webp\?dir=\d"~', $item, 'the SDK-built URL: a still webp, facing a declared direction');
         self::assertStringNotContainsString('/v0/', $item);
 
         [, , $index] = $this->get('/furni.php');
@@ -585,13 +748,54 @@ final class SiteTest extends TestCase
         self::assertStringContainsString('$client-&gt;render()-&gt;furni(&#039;throne&#039;)', $furni);
     }
 
+    public function test_the_furni_studio_is_a_grid_of_variants_with_their_code(): void
+    {
+        [$status, , $page] = $this->get('/studio-furni.php?cn=rare_fountain');
+        self::assertSame(200, $status);
+        self::assertMatchesRegularExpression('~Showing (\d+) of \1 variants~', $page);
+        self::assertStringContainsString('Direction 0 · Active', $page);
+        self::assertStringContainsString('-&gt;format(RenderFormat::Gif)', $page);
+        self::assertStringContainsString('-&gt;state(1)', $page);
+        self::assertStringContainsString('<summary>Custom render</summary>', $page);
+
+        [$status, , $unknown] = $this->get('/studio-furni.php?cn=no_such_item_here');
+        self::assertSame(200, $status);
+        self::assertStringContainsString('Showing 2 of 2 variants', $unknown, 'no metadata: the default picture and no guessed directions');
+
+        [, , $hostile] = $this->get('/studio-furni.php?cn='.rawurlencode('"><script>x</script>'));
+        self::assertStringNotContainsString('<script>x', $hostile);
+        self::assertStringNotContainsString('class="tile"', $hostile);
+    }
+
+    public function test_the_avatar_studio_controls_work_without_a_script(): void
+    {
+        [$status, $headers] = $this->get('/studio-avatar.php?dir=2&pick=gesture:sml&figure=hr-100-61.hd-180-1');
+        self::assertSame(303, $status);
+        self::assertSame('/studio-avatar.php?dir=2&figure=hr-100-61.hd-180-1&gesture=sml', $headers['location'] ?? '', 'the pick is applied and gone from the address');
+
+        [$status, , $page] = $this->get('/studio-avatar.php?dir=2&gesture=sml');
+        self::assertSame(200, $status);
+        self::assertSame(8, preg_match_all('~name="pick" value="dir:[0-7]"~', $page), 'the body wheel');
+        self::assertStringContainsString('value="gesture:" aria-pressed="true">smile', $page);
+        self::assertSame(8, preg_match_all('~class="tile( tile--current)?"~', $page), 'the strip of eight');
+        self::assertStringContainsString('<input type="hidden" name="dir" value="2">', $page, 'a chip press keeps the turn');
+        self::assertStringNotContainsString('An effect moves', $page);
+        [, , $effect] = $this->get('/studio-avatar.php?effect=dance.1');
+        self::assertStringContainsString('An effect moves, so a still shows only its first frame.', $effect);
+        [, , $moving] = $this->get('/studio-avatar.php?effect=dance.1&anim=apng');
+        self::assertStringNotContainsString('An effect moves', $moving, 'an animation needs no apology');
+        self::assertStringContainsString('class="sr-only" type="submit"', $page, 'Enter in the figure field draws, it does not press a chip');
+        self::assertLessThan((int) strpos($page, 'name="pick"'), (int) strpos($page, 'class="sr-only" type="submit"'));
+    }
+
     public function test_the_room_studio_shows_the_spec_its_code_and_a_picture_from_the_post_route(): void
     {
         [$status, , $page] = $this->get('/studio-room.php');
         self::assertSame(200, $status);
         self::assertStringContainsString('<img class="studio__img" src="/studio-room-image.php?', $page);
-        self::assertStringContainsString('RoomSpec::plan([&#039;xxxxxxx&#039;', $page);
-        self::assertStringContainsString('-&gt;withItem(new FloorItem(&#039;throne&#039;, 3, 2, dir: 2))', $page);
+        self::assertStringContainsString('RoomSpec::plan([&#039;xxxxxxxxxx&#039;', $page);
+        self::assertMatchesRegularExpression('~<select id="r-land" name="land">.*<option value="6.8" selected>Scene 8</option>~s', $page, 'the landscape is a choice from the catalogue, the preset’s one selected');
+        self::assertStringContainsString('-&gt;withItem(new FloorItem(&#039;mafia_c26_sofa_white&#039;, 2, 1, dir: 4))', $page);
         self::assertStringContainsString('<strong>nothing is stored</strong>', $page);
         self::assertStringContainsString('/render-sample.php/render/room.webp?spec=', $page, 'a small room also fits in an address');
 
@@ -603,7 +807,7 @@ final class SiteTest extends TestCase
         [$status, $headers, $svg] = $this->get('/studio-room-image.php?preset=lounge');
         self::assertSame(200, $status);
         self::assertStringContainsString('image/svg+xml', $headers['content-type'] ?? '');
-        self::assertSame(2, substr_count($svg, '<circle'));
+        self::assertSame(3, substr_count($svg, '<circle'));
         [$status, $headers] = $this->get('/studio-room-image.php?plan=q!');
         self::assertSame(400, $status, 'a refused spec is an error pixel, never a drawn room');
         self::assertSame('invalid-spec', $headers['x-error'] ?? null);
@@ -823,7 +1027,7 @@ final class SiteTest extends TestCase
         self::assertSame(503, $status);
     }
 
-    // ---- Habbos ------------------------------------------------------------------------
+    // ---- Habbos (S3) ------------------------------------------------------------------------
 
     public function test_the_habbo_lookup_is_exact_and_kept_out_of_search_engines(): void
     {
@@ -887,9 +1091,9 @@ final class SiteTest extends TestCase
 
     public function test_an_online_status_that_couldnt_be_determined_reads_unknown_never_offline(): void
     {
-        // online is null when it couldn't be determined (a private profile, or a
+        // The rule: online is null when it couldn't be determined (a private profile, or a
         // public status not confirmed for 24 hours). Unknown, never offline, never "never seen online".
-        foreach ([UserFixtures::ONLINE_UNKNOWN => 'Example-Quietlantern', UserFixtures::PRIVATE => null] as $id => $name) {
+        foreach ([UserFixtures::ONLINE_UNKNOWN => 'Quietlantern', UserFixtures::PRIVATE => null] as $id => $name) {
             [$status, , $body] = $this->get('/habbo.php?hotel=nl&id='.$id);
 
             self::assertSame(200, $status, $id);
@@ -924,7 +1128,7 @@ final class SiteTest extends TestCase
         self::assertStringNotContainsString('id="friends"', $body);
         $log = (string) file_get_contents(self::dispatchLog());
         self::assertSame(1, substr_count($log, 'GET /hotels/nl/users/'), 'the profile only: every part would be refused');
-        // a private profile is Habbo's reduced card. Its selected badges come with it (no
+        // 02 a private profile is Habbo's reduced card. Its selected badges come with it (no
         // extra request); level, experience, gems, last access and gender are null, so none is shown.
         self::assertMatchesRegularExpression('~<dt>Badges shown</dt><dd><a href="/badge\.php\?(?:hotel=nl&amp;)?code=ACH_Login100[^"]*">Vaste klant</a></dd>~', $body);
         self::assertStringNotContainsString('id="progress"', $body);
@@ -1022,7 +1226,7 @@ final class SiteTest extends TestCase
         self::assertSame(404, $status);
     }
 
-    // ---- groups and rooms --------------------------------------------------------------
+    // ---- groups and rooms (S3) --------------------------------------------------------------
 
     public function test_a_group_shows_its_walk_counts_and_never_an_owner_or_join_date_as_fact(): void
     {
@@ -1047,7 +1251,7 @@ final class SiteTest extends TestCase
 
         self::assertSame(200, $status);
         self::assertStringContainsString('too big to sort by name or account age', $body);
-        self::assertMatchesRegularExpression('~id="members".*?Example-Grumbleforth~s', $body);
+        self::assertMatchesRegularExpression('~id="members".*?Grumbleforth~s', $body);
         $log = (string) file_get_contents(self::dispatchLog());
         self::assertStringContainsString('sort=name', $log);
         self::assertStringContainsString('sort=-since', $log, 'then the newest first');
@@ -1090,7 +1294,7 @@ final class SiteTest extends TestCase
 
     public function test_a_room_whose_owner_is_not_shown_says_only_that(): void
     {
-        // a room can be served with its owner not shown (owner and owner card
+        // A room can be served with its owner not shown (owner and owner card
         // null). That means only "not shown": never "no owner", "deleted" or someone unnamed.
         [$status, , $body] = $this->get('/room.php?hotel=nl&id='.FixtureApi::OWNER_NOT_SHOWN_ROOM);
 
@@ -1121,7 +1325,7 @@ final class SiteTest extends TestCase
         self::assertSame(503, $status);
     }
 
-    // ---- hotels and presence -------------------------------------------------------------
+    // ---- hotels and presence (S5) -------------------------------------------------------------
 
     public function test_the_hotel_list_is_one_request_and_each_row_says_what_it_lacks(): void
     {
@@ -1195,7 +1399,7 @@ final class SiteTest extends TestCase
         self::assertSame(2, substr_count($body, 'This isn’t available for a moment'));
     }
 
-    // ---- histories ----------------------------------------------------------------------
+    // ---- histories (S4) ----------------------------------------------------------------------
 
     public function test_a_habbos_history_words_every_change_honestly(): void
     {
@@ -1267,7 +1471,7 @@ final class SiteTest extends TestCase
         [$status, , $body] = $this->get('/group.php?hotel=nl&id='.UserFixtures::GROUP);
 
         self::assertSame(200, $status);
-        self::assertMatchesRegularExpression('~id="changes".*?Example-Mosswick</a> no longer in the group.*?gone by~s', $body);
+        self::assertMatchesRegularExpression('~id="changes".*?Mosswick</a> no longer in the group.*?gone by~s', $body);
         self::assertMatchesRegularExpression('~id="changes".*?became an admin.*?changed between~s', $body);
         self::assertMatchesRegularExpression('~id="changes".*?in the group <span class="muted">\(role then not recorded\)~s', $body);
         self::assertDoesNotMatchRegularExpression('~\b(kicked|joined|banned|removed by)\b~i', strip_tags($body));
@@ -1329,7 +1533,7 @@ final class SiteTest extends TestCase
         self::assertSame(503, $status, 'no sample: an outage page, never another hotel’s feed');
     }
 
-    // ---- search -------------------------------------------------------------------------
+    // ---- search (S6) -------------------------------------------------------------------------
 
     public function test_search_shows_the_servers_order_and_never_a_score(): void
     {
@@ -1392,7 +1596,7 @@ final class SiteTest extends TestCase
         self::assertStringContainsString('action="/search.php"', $body, 'the Habbos page has a search box');
     }
 
-    // ---- the shop ----------------------------------------------------------------------
+    // ---- the shop (S9) ----------------------------------------------------------------------
 
     public function test_the_shop_offers_are_as_last_observed_and_never_now(): void
     {
@@ -1542,7 +1746,7 @@ final class SiteTest extends TestCase
         self::assertStringContainsString('listed on <a href="/shop-page.php?hotel=nl&amp;id=', $body, 'offers link to their pages now');
     }
 
-    // ---- badges ------------------------------------------------------------------------
+    // ---- badges (S7) ------------------------------------------------------------------------
 
     public function test_the_badge_list_keeps_its_two_counts_apart(): void
     {
@@ -1569,7 +1773,7 @@ final class SiteTest extends TestCase
         self::assertStringNotContainsString('shiny', $sent('/badges.php?hotel=nl&rarity=shiny&sort=shiny'));
 
         [, , $body] = $this->get('/badges.php?hotel=nl&sort=official_owners');
-        self::assertStringContainsString('Rarest first', $body, 'unprefixed counts go fewest first');
+        self::assertStringContainsString('Rarest first', $body, 'Z17: unprefixed counts go fewest first');
         [, , $body] = $this->get('/badges.php?hotel=nl&q=zzzz');
         self::assertStringContainsString('No badge matches.', $body);
     }
@@ -1598,7 +1802,7 @@ final class SiteTest extends TestCase
 
     public function test_an_achievement_badge_without_a_level_number_is_shown_without_one(): void
     {
-        // a level-less ACH_ code (ACH_BuildersClub) has achievement.level null: unknown, never 0.
+        // A29: a level-less ACH_ code (ACH_BuildersClub) has achievement.level null: unknown, never 0.
         [$status, , $body] = $this->get('/badge.php?hotel=nl&code=ACH_BuildersClub');
 
         self::assertSame(200, $status);
@@ -1626,7 +1830,7 @@ final class SiteTest extends TestCase
         self::assertSame(404, $status);
     }
 
-    // ---- wear ----------------------------------------------------------------------------
+    // ---- wear (S7) ----------------------------------------------------------------------------
 
     public function test_a_clothing_page_keeps_its_counts_apart_and_says_what_its_label_means(): void
     {
@@ -1690,7 +1894,7 @@ final class SiteTest extends TestCase
         self::assertStringNotContainsString('part=', (string) file_get_contents(self::dispatchLog()), 'an unknown part is dropped');
     }
 
-    // ---- leaderboards ----------------------------------------------------------------------
+    // ---- leaderboards (S7) ----------------------------------------------------------------------
 
     public function test_a_leaderboard_ranks_among_those_collected_and_dates_each_entry(): void
     {
@@ -1804,7 +2008,7 @@ final class SiteTest extends TestCase
 
     public function test_a_market_log_route_that_isnt_served_reads_as_not_available_here_never_as_missing(): void
     {
-        // As on a deployment while the market_events family is off: its routes answer 404 (fixture: Habbo.com.tr).
+        // As while the market_events family is off: its routes answer 404 (fixture: Habbo.com.tr).
         [$status, , $body] = $this->get('/market-log.php?hotel=tr');
         self::assertSame(503, $status, 'the log exists, it just isn’t served here: not a 404 page');
         self::assertStringContainsString('The market log isn’t available on this deployment yet', $body);
@@ -1824,10 +2028,11 @@ final class SiteTest extends TestCase
 
         self::assertSame(200, $status);
         self::assertSame(1, self::dispatches('/hotels/nl/insights/movers'));
-        self::assertStringContainsString('window=7d', (string) file_get_contents(self::dispatchLog()), '7 days by default');
+        self::assertStringContainsString('window=7d', (string) file_get_contents(self::dispatchLog()), 'Planning Q3: 7 days by default');
         $list = preg_match('~id="movers".*?</section>~s', $body, $m) ? html_entity_decode(strip_tags($m[0])) : '';
         self::assertStringContainsString('100c → 185c (+85%) over 7 days · 14 sold over 7 days (Habbo’s daily figures)', $list);
         self::assertStringContainsString('900c → 690c (−23%)', $list);
+        self::assertStringContainsString('Average on 10 Sep 2026 → average on 16 Sep 2026', $list, 'the two prices are daily averages, and the page names the days');
         self::assertStringContainsString('href="/movers.php?hotel=nl" aria-current="page">Movers</a>', $body);
 
         file_put_contents(self::dispatchLog(), '');
@@ -1974,7 +2179,7 @@ final class SiteTest extends TestCase
 
     public function test_an_answer_the_site_cannot_read_is_said_as_such_not_as_an_outage(): void
     {
-        // As a badge list once did (a required field null): the SDK refuses the response.
+        // As a live badge list did (a required field null): the SDK refuses the response.
         [$status, , $body] = $this->get('/item.php?cn=sample_garbled');
 
         self::assertSame(502, $status);
@@ -2064,6 +2269,34 @@ final class SiteTest extends TestCase
         self::assertIsArray($json);
 
         return $json;
+    }
+
+    public function test_the_editor_asks_for_just_the_code_and_a_bad_size_or_name_is_refused_before_any_call(): void
+    {
+        [$status, $headers, $body] = $this->get('/studio-room.php?parts=code&preset=lounge');
+        self::assertSame(200, $status);
+        self::assertStringContainsString('application/json', $headers['content-type']);
+        self::assertSame('no-store', $headers['cache-control']);
+        $json = $this->json($body);
+        self::assertNull($json['error']);
+        self::assertIsString($json['code']);
+        self::assertStringContainsString('RoomSpec::plan', $json['code']);
+        self::assertStringContainsString('postedRoom', $json['code']);
+        self::assertIsString($json['json']);
+
+        [$status, , $refused] = $this->get('/studio-room.php?parts=code&plan=xx%0Aq!');
+        self::assertSame(200, $status);
+        self::assertNotNull($this->json($refused)['error']);
+        self::assertNull($this->json($refused)['code']);
+
+        foreach (['3', '0', '99999', 'x'] as $scale) {
+            [$status] = $this->get('/studio-room-image.php?preset=lounge&scale='.$scale);
+            self::assertSame(400, $status, 'scale '.$scale);
+        }
+        foreach (['..%2Fetc', 'a%20b', 'x%22%3E', '-x'] as $cn) {
+            [$status] = $this->get('/studio-room-furni.php?cn='.$cn);
+            self::assertSame(400, $status, $cn);
+        }
     }
 
     /**

@@ -105,7 +105,7 @@ final class StatsWordingTest extends TestCase
         $labels = array_values(array_filter(PopularityLabel::cases(), static fn(PopularityLabel $l): bool => $l !== PopularityLabel::Unrecognized));
         self::assertSame(array_map(static fn(PopularityLabel $l): string => $l->value, $labels), array_keys(array_intersect_key(array_flip(array_map(static fn(PopularityLabel $l): string => $l->value, $labels)), $seen)), 'the fixtures show every label');
 
-        // very_niche ≤ p15 < niche ≤ p40 < common ≤ p65 < popular ≤ p85 < wildly_popular.
+        // The clothing-popularity method (2026.11): very_niche ≤ p15 < niche ≤ p40 < common ≤ p65 < popular ≤ p85 < wildly_popular.
         $expected = [
             'very_niche' => 'at or below the 15% mark',
             'niche' => 'above the 15% mark, up to the 40% mark',

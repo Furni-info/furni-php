@@ -16,8 +16,8 @@ use Furni\Testing\UserFixtures;
 use PHPUnit\Framework\TestCase;
 
 /**
- * A figure Habbo didn't publish, a part type the figure data lacks, and a set several items
- * share each read as what they are: never 0, never an empty cell, never "a base part", and
+ * A figure Habbo didn't publish, a part type the figure data lacks (A30), and a set several items
+ * share (A25) each read as what they are: never 0, never an empty cell, never "a base part", and
  * never one item guessed. The SDK's fixtures, with those fields changed, go through the SDK itself.
  */
 final class NullableProfileWordingTest extends TestCase
@@ -101,8 +101,8 @@ final class NullableProfileWordingTest extends TestCase
     public function test_a_part_type_the_figure_data_lacks_and_a_shared_set_are_said_as_such(): void
     {
         $parts = self::parts([
-            'hd' => ['part_name' => null],   // the figure data lacks the part type
-            // two items share the set, so there is no single item
+            'hd' => ['part_name' => null],   // A30: the figure data lacks the part type
+            // A25: two items share the set, so there is no single item
             'ch' => ['furni' => null, 'furni_candidates' => [
                 ['kind' => 'clothing', 'id' => 'clothing_r19_leatherjacket', 'name' => 'Leren Jack'],
                 ['kind' => 'clothing', 'id' => 'clothing_r19_leatherjacket_b', 'name' => 'Leren Jack B'],
@@ -115,7 +115,7 @@ final class NullableProfileWordingTest extends TestCase
         $shared = strip_tags(outfit_part_item($parts['ch']));
         self::assertStringContainsString('one of Leren Jack, Leren Jack B', $shared);
         self::assertStringNotContainsString('base part', $shared);
-        self::assertNotNull($parts['ch']->price, 'a shared set can still carry a price');
+        self::assertNotNull($parts['ch']->price, 'A26: a shared set can still carry a price');
         self::assertStringContainsString('not a claim of which is worn', outfit_shared_price_note($parts['ch']));
         self::assertSame('', outfit_shared_price_note($parts['hr']), 'a single item needs no note');
 

@@ -116,4 +116,24 @@ final class GuardTest extends TestCase
         self::assertTrue(guard_watermark_stale(new \DateTimeImmutable('@'.($now - 7200)), $now));
         self::assertTrue(guard_watermark_stale(new \DateTimeImmutable('@'.($now + 3600)), $now));
     }
+
+    public function test_the_image_proxy_has_its_own_bucket_and_never_spends_the_apis(): void
+    {
+        $guard = $this->guard(new Limits(spendCapacity: 2.0, pageCapacity: 2.0));
+
+        for ($i = 0; $i < 300; $i++) {
+            self::assertNull($guard->admitProxy(), 'picture '.$i);
+        }
+        $refused = $guard->admitProxy();
+        self::assertNotNull($refused, 'a ceiling per visitor stays');
+        self::assertSame(429, $refused->status());
+        self::assertNull($guard->reserveDispatches(2), 'the API bucket is untouched');
+        self::assertNull($guard->admitRequest(false), 'so is the page bucket');
+
+        $this->clock += 1.0;
+        self::assertNull($guard->admitProxy(), 'it refills, 20 a second');
+        $other = $this->guard(new Limits(proxyCapacity: 1.0), 'other');
+        self::assertNull($other->admitProxy(), 'another visitor has their own bucket');
+        self::assertNotNull($other->admitProxy());
+    }
 }

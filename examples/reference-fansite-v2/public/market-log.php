@@ -52,7 +52,7 @@ try {
     http_response_code(503);
 }
 // The refresh starts from the newest change shown, held back by the log's settling window, exactly
-// as watch() would: the overlap repeats the last two minutes, and the page skips what it has.
+// as watch() would (Z10): the overlap repeats the last two minutes, and the page skips what it has.
 $first = $log instanceof Page ? $log->first() : null;
 $watermark = $first instanceof MarketEvent && $cursor === null && $to === null
     ? Watermark::after($first->timing->detectedAt, EventWatch::SETTLING_SECONDS)

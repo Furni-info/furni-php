@@ -231,6 +231,29 @@ function furni_client(): Client
 }
 
 /**
+ * The client the image proxy fetches pictures with: the same host and headers, but no key spent (the
+ * fetch is keyless) and no scrape-guard reservation, so a page of thumbnails never uses the API's
+ * budget. The proxy has its own per-visitor bucket instead (Guard::admitProxy). Fixture mode has no proxy.
+ */
+function furni_render_client(): Client
+{
+    /** @var Client|null $client */
+    static $client = null;
+    $override = furni_client_override();
+    $config = site_config();
+    if ($override !== null || $config['mode'] === 'fixture' || $config['problems'] !== [] || $config['key'] === null) {
+        return furni_client();
+    }
+    if ($client !== null) {
+        return $client;
+    }
+    $transport = $config['dispatch_cap'] === null ? null : new DispatchBudget(new GuzzleTransport(5.0, 20.0), $config['dispatch_cap'], SITE_ROOT.'/var/measure/dispatches.log');
+    $client = Furni::client($config['key'], baseUrl: $config['base_url'], appName: APP_NAME, headers: $config['headers'], transport: $transport);
+
+    return $client;
+}
+
+/**
  * The client the live market page follows feeds with. Live: the site's client, which carries the
  * feed token. Fixture: a client over the SDK's scripted feed server and a fixed clock, so no
  * request leaves the process and no sleep happens; every other page keeps the real clock.

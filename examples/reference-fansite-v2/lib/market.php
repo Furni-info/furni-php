@@ -113,8 +113,8 @@ function availability_notes(Availability $availability): array
                 AvailabilityReason::HourlyNotCollected => 'Not collected here: Furni.info doesn’t keep hourly price history for this hotel. That doesn’t mean the item wasn’t on the market.',
                 // an hour Furni.info looked at is always a point, so none means it didn't look.
                 AvailabilityReason::HourlyNotObserved => 'Not observed: Furni.info didn’t look at this item in any hour of this window, so it has no hourly history. That says nothing about whether it was on the market.',
-                // Daily points are sales statistics; until they are served, never "no sales".
-                AvailabilityReason::DailyNotCollected => 'Daily history isn’t served yet. It will show each day’s published average price and sales; this says nothing about whether anything sold.',
+                // Daily points are sales statistics: while a hotel has none yet, say so and never "no sales".
+                AvailabilityReason::DailyNotCollected => 'Not collected here yet: Furni.info has no daily history for this hotel so far. Once it does, each day’s published average price and sales show here; this says nothing about whether anything sold.',
                 default => 'Not collected yet: Furni.info doesn’t have this data. That doesn’t mean there is none.',
             }];
             break;
@@ -195,7 +195,7 @@ function availability_boxes(Availability $availability): void
     }
 }
 
-// ---- price history: hourly, sparse, never a sales figure ---------------------------------
+// ---- price history (S8): hourly, sparse, never a sales figure ---------------------------------
 
 /** An hourly point's hour as the chart and table say it, in UTC. */
 function price_history_hour(DateTimeImmutable $bucket): string

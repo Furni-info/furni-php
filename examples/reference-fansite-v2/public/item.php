@@ -10,7 +10,9 @@ declare(strict_types=1);
  */
 
 use Furni\Enums\FurniType;
+use Furni\Exceptions\FurniException;
 use Furni\FurniData;
+use Furni\Results\ResultList;
 
 require __DIR__.'/../bootstrap.php';
 
@@ -35,6 +37,20 @@ $names = $item->relation(FurniData::Names);
 $recipes = $item->relation(FurniData::Recipes);
 $bundles = $item->relation(FurniData::Bundles);
 $market = $item->relation(FurniData::Market);
+// Similar items: one more request, made only once the item is known to exist. Its failure never costs the page.
+try {
+    $similar = furni_client()->hotel(current_hotel())->furni()->item($classname)->similar()->take(6)->list();
+} catch (FurniException $e) {
+    $similar = $e;
+}
+// The stage's render metadata: directions and states, hotel-independent. One request; without it the page
+// shows the still it always had.
+try {
+    $visual = furni_client()->furni()->item($classname)->visual()->get()->visual;
+} catch (FurniException) {
+    $visual = null;
+}
+$stage = furni_stage($classname, $visual);
 // [/how-this-page-works]
 
 $d = $item->detail;
@@ -52,7 +68,11 @@ page_start($name, 'furni');
 
 <article class="detail">
   <div class="detail__art">
-    <div class="stage stage--item"><?= art(furni_image($d->classname, 2), $name, 'hero') ?></div>
+    <?php if ($stage !== null): ?>
+      <?php furni_stage_html($stage, $name) ?>
+    <?php else: ?>
+      <div class="stage stage--item"><?= art(furni_image($d->classname, 2), $name, 'hero') ?></div>
+    <?php endif ?>
   </div>
 
   <div class="detail__copy">
@@ -158,11 +178,29 @@ page_start($name, 'furni');
   <?php endif ?>
 </section>
 
+<?php if ($similar instanceof ResultList && ! $similar->isEmpty()): ?>
+<section class="block" aria-labelledby="similar">
+  <h2 class="section-title" id="similar"><span>Similar</span> You may also look at</h2>
+  <ul class="grid grid--cards">
+    <?php foreach ($similar as $other): ?>
+      <?php if ($other instanceof Furni\Data\Furni\SimilarItem) {
+          similar_card($other);
+      } ?>
+    <?php endforeach ?>
+  </ul>
+  <p class="note">By line, category, price band and what is listed alongside it, best first. Prices are this hotel’s, where Furni.info has seen one.</p>
+</section>
+<?php elseif ($similar instanceof FurniException): ?>
+<p class="avail avail--unavailable" role="status">Similar items couldn’t be loaded just now; the rest of this page is unaffected.</p>
+<?php endif ?>
+
 <?php
 how_this_page_works(__FILE__, [
     'with() names the extra data the page shows. The SDK fetches the item first and, only once it exists, the four relations together. A misspelt classname costs one request.',
+    'The picture is animated where the item animates: furni()->item($cn)->visual() says which directions and states exist, and render()->furni($cn)->direction()->state()->format(RenderFormat::Apng) builds each address. A still is the paused view.',
+    'One more request after the item: furni()->item($cn)->similar()->take(6)->list(). An item with nothing similar is an empty list and the section is left out.',
     'FurniData::Market is this hotel’s price head: each hotel is its own economy, so it needs a hotel context. ->head() is null when the item was never priced here.',
     'find() returns null only when the item doesn’t exist. An outage or a bad key still throws, and becomes an error page, never “not found”.',
     'Bundle contents and recipes are observed on NL, whatever the hotel. The hotel localizes names.',
-], ['Item and its relations' => $item->execution()]);
+], ['Item and its relations' => $item->execution()] + ($similar instanceof ResultList ? ['Similar items' => $similar->execution()] : []));
 page_end();

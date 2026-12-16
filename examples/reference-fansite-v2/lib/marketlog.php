@@ -145,7 +145,7 @@ function market_log_note(): string
 
 /**
  * The box for a market log whose route this deployment doesn't serve. While the market_events
- * family is switched off (as on a deployment that has not enabled it), its routes answer 404. That 404 is about
+ * family is switched off (as on a deployment that hasn’t enabled it), its routes answer 404. That 404 is about
  * the log, not about an item, so it must never read "nothing by that name".
  *
  * @return array{kind: string, title: string, message: string} for problem_box()
@@ -189,8 +189,22 @@ function mover_row(Mover $mover): string
         : ' · '.e(number_format($mover->soldCountWindow)).' sold over '.e(mover_window_label($mover->window)).' (Habbo’s daily figures)';
 
     return '<li><span><a href="'.e(url('/item-market.php', ['cn' => $mover->furni->id])).'"><b>'.e(ref_name($mover->furni)).'</b></a>'
-        .'<br><span class="muted">'.e(credits($mover->priceFrom)).' → '.e(credits($mover->priceTo)).' ('.e(mover_change($mover->change)).') over '.e(mover_window_label($mover->window)).$sold.'</span></span>'
+        .'<br><span class="muted">'.e(credits($mover->priceFrom)).' → '.e(credits($mover->priceTo)).' ('.e(mover_change($mover->change)).') over '.e(mover_window_label($mover->window)).$sold.'</span>'
+        .mover_days_line($mover).'</span>'
         .'<span class="muted">prices as of '.market_time($mover->freshness->asOf).'</span></li>';
+}
+
+/**
+ * For 7 days and 30 days the two prices are daily averages of closed days, so the row names those days:
+ * they are not today's prices. A 24-hour row has no days (its prices are the start of the window and now).
+ */
+function mover_days_line(Mover $mover): string
+{
+    if ($mover->fromDay === null || $mover->toDay === null) {
+        return '';
+    }
+
+    return '<br><span class="muted">Average on '.day($mover->fromDay).' → average on '.day($mover->toDay).'</span>';
 }
 
 /** Why a 24-hour list has no sales figure (guide 12, Movers; the answer's population note says the same). */

@@ -67,6 +67,64 @@ final class LiveKeyLeakTest extends TestCase
         self::assertSame([], $seen['leaks'], "The key or the feed token reached a visitor:\n".implode("\n", $seen['leaks']));
     }
 
+    public function test_a_page_of_thumbnails_through_the_proxy_never_meets_the_guard_and_a_repeat_costs_nothing(): void
+    {
+        $log = $this->tempFile('stub');
+        $stub = $this->start(['STUB_KEY' => self::KEY, 'STUB_LOG' => $log, 'STUB_OTHER_KEY' => self::OTHER_KEY], dirname(__DIR__).'/tests/support', 'stub-api.php');
+        $cache = $this->tempFile('render-cache');
+        // The API buckets are nearly empty: the proxy must not draw on them.
+        $site = $this->site($stub, ['FURNI_CLUB_RENDER_CACHE_DIR' => $cache, 'FURNI_CLUB_GUARD_LIMITS' => (string) json_encode(['page_capacity' => 3, 'page_refill' => 0, 'spend_capacity' => 3, 'spend_refill' => 0])]);
+
+        for ($d = 0; $d < 60; $d++) {
+            [$status, , $body] = $this->get($site, '/render-proxy.php/render/furni/throne.webp?dir='.($d % 8).'&frame='.$d);
+            self::assertSame(200, $status, 'picture '.$d.' of a page of thumbnails');
+            self::assertNotSame('', $body);
+        }
+        $sent = substr_count((string) file_get_contents($log), '/render/furni/throne');
+        self::assertSame(60, $sent, 'each distinct picture was fetched once');
+
+        for ($d = 0; $d < 60; $d++) {
+            [$status] = $this->get($site, '/render-proxy.php/render/furni/throne.webp?dir='.($d % 8).'&frame='.$d);
+            self::assertSame(200, $status);
+        }
+        self::assertSame($sent, substr_count((string) file_get_contents($log), '/render/furni/throne'), 'a reload is answered from the disk cache: nothing goes to the API');
+
+        $pages = [];
+        for ($i = 0; $i < 6; $i++) {
+            $pages[] = $this->get($site, '/about.php')[0];
+        }
+        self::assertContains(429, $pages, 'the pages are still guarded: the proxy is the only thing that has its own bucket');
+        [$status] = $this->get($site, '/render-proxy.php/furni/throne/visual');
+        self::assertSame(400, $status, 'still only /render/… and badge images');
+    }
+
+    public function test_the_editors_keyed_furni_route_is_held_by_the_scrape_guard(): void
+    {
+        $log = $this->tempFile('stub');
+        $stub = $this->start(['STUB_KEY' => self::KEY, 'STUB_LOG' => $log, 'STUB_OTHER_KEY' => self::OTHER_KEY], dirname(__DIR__).'/tests/support', 'stub-api.php');
+        // Pages are free here; the spend bucket holds 3 calls and never refills.
+        $site = $this->site($stub, ['FURNI_CLUB_GUARD_LIMITS' => (string) json_encode(['page_capacity' => 500, 'page_refill' => 0, 'spend_capacity' => 3, 'spend_refill' => 0])]);
+
+        $statuses = [];
+        for ($i = 0; $i < 12; $i++) {
+            $statuses[] = $this->get($site, '/studio-room-furni.php?cn=sample_probe_'.$i)[0];
+        }
+        $outbound = substr_count((string) file_get_contents($log), '/v1/furni/');
+        self::assertContains(429, $statuses, 'after the budget the route answers 429');
+        self::assertLessThanOrEqual(3, $outbound, 'and nothing leaves the process past it: only the budgeted calls reached the API');
+
+        $before = substr_count((string) file_get_contents($log), '/v1/');
+        for ($i = 0; $i < 5; $i++) {
+            $this->get($site, '/studio-room-furni.php?cn=sample_probe_9'.$i);
+        }
+        self::assertSame($before, substr_count((string) file_get_contents($log), '/v1/'), 'an exhausted budget sends nothing at all');
+
+        // The room picture is also drawn through the guarded client: it is held by the same budget.
+        [$status] = $this->get($site, '/studio-room-image.php?preset=lounge');
+        self::assertSame(429, $status);
+        self::assertSame($before, substr_count((string) file_get_contents($log), '/v1/'));
+    }
+
     public function test_every_script_and_style_sheet_is_free_of_it(): void
     {
         $stub = $this->start(['STUB_KEY' => self::KEY, 'STUB_OTHER_KEY' => self::OTHER_KEY], dirname(__DIR__).'/tests/support', 'stub-api.php');

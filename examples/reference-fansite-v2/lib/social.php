@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The words for Habbos, groups and rooms: what an answer's availability and a profile's field
+ * The words for Habbos, groups and rooms (S3): what an answer's availability and a profile's field
  * groups mean, said the same way on every page. The rules:
  * - "not collected" is never "none": Furni.info hasn't looked, which says nothing about what exists;
  * - a hidden friend list and an empty one look the same to Habbo, so neither is called "no friends";
@@ -169,7 +169,7 @@ function social_count(?int $n, string $one, string $many, bool $lowerBound, stri
 
 /**
  * The avatar placeholder: the name's initials in a coloured disc. Habbo's imager is not hotlinked;
- * Furni.info's own renders will replace this.
+ * Furni.info's own renders (S10) will replace this.
  */
 function avatar(string $name, string $size = 'md', ?string $figure = null): string
 {
@@ -330,7 +330,7 @@ function habbo_subpage_head(UserProfile $profile, string $list, Hotel $hotel): v
 <?php
 }
 
-// ---- search --------------------------------------------------------------------------------
+// ---- search (S6) --------------------------------------------------------------------------------
 
 /**
  * The search families and their q bounds: 2–30 characters for Habbos (02 /users/search), 2–60 for

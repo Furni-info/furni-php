@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The words for badges, clothing statistics and leaderboards. The rules:
+ * The words for badges, clothing statistics and leaderboards (S7). The rules:
  * - counts are what they count, each with its own date: Habbo's official count, the count among
  *   Habbos Furni.info has fully collected, and "ever seen owning it" are never merged;
  * - a sample says it is a sample, and of how many;
@@ -173,8 +173,8 @@ function popularity_label(PopularityLabel $label): string
 }
 
 /**
- * Where a label sits, in the method's terms. The clothing-popularity method (2026.11):
- * the item's wearer_count against the hotel's breaks p15/p40/p65/p85 over all items with at
+ * Where a label sits, in the method’s terms (the clothing-popularity method, 2026.11):
+ * the item’s wearer_count against the hotel's breaks p15/p40/p65/p85 over all items with at
  * least one current wearer, pooled across part types; a break is a discrete rank (the value at
  * ⌊p/100·(n−1)⌋ of the ascending counts); a count equal to a break takes the lower label; zero
  * current wearers is very_niche.
@@ -191,7 +191,7 @@ function popularity_label_break(PopularityLabel $label): string
     };
 }
 
-/** What the marks are, as the method defines them (clothing-popularity.md, cited above). */
+/** What the marks are, as the method defines them (the clothing-popularity method, cited above). */
 function popularity_marks_text(string $hotelName): string
 {
     return 'The labels compare how many Habbos were wearing an item when last seen with every item at least one tracked Habbo on '
@@ -199,7 +199,7 @@ function popularity_marks_text(string $hotelName): string
 }
 
 /**
- * One item's popularity on one hotel, each figure said as what it counts (clothing-popularity.md
+ * One item's popularity on one hotel, each figure said as what it counts (the clothing-popularity method,
  * 2026.11): ever seen owning (each Habbo once, whatever set or colour); seen wearing (the last
  * observed figure); the share of tracked Habbos; rank within its part type; the 30-day trend.
  *
@@ -254,7 +254,7 @@ function swatch(string $hex): string
         : '<code>'.e($hex).'</code>';
 }
 
-/** One colourway: identified by its first colour only. */
+/** One colourway: identified by its first colour only (the clothing-popularity method). */
 function colorway_row(ColorStat $c): string
 {
     return '<li><span>'.implode(' ', array_map(swatch(...), $c->colors)).'</span><span class="muted">'
@@ -278,7 +278,7 @@ function popular_row(PopularEntry $entry, string $hotelName): string
 }
 
 /**
- * The six boards, each said as what it ranks and among whom. The leaderboards method
+ * The six boards, each said as what it ranks and among whom. furni-app docs/methods/leaderboards.md
  * (2026.11), the board table: badge-collectors and levels rank `enriched_users` (players whose full
  * badge set or profile was collected); rarest-badges ranks badges with an official count, fewest
  * first; rooms and groups are the discovered ones; clothing counts tracked wearers.

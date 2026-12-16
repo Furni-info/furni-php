@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 use Furni\Data\Badges\BadgeSummary;
 use Furni\Enums\RarityTier;
+use Furni\Exceptions\FurniException;
 use Furni\Exceptions\InvalidCursorException;
 use Furni\HotelBadgeSort;
 
@@ -39,6 +40,17 @@ try {
 } catch (InvalidCursorException) {
     header('Location: '.url('/badges.php', $filters));
     exit;
+}
+// With a text of two characters or more, the ranked best matches come first: a fuzzy search over every
+// hotel's badge names and the code (one request, cost 1), which the filter below can't do. It is a sample,
+// not the list: the filtered list stays underneath. Only on the first page: a later page is the list's.
+$best = null;
+if ($q !== null && mb_strlen($q) >= 2 && $cursor === null) {
+    try {
+        $best = furni_client()->hotel($hotel)->badges()->search($q)->take(6)->list();
+    } catch (FurniException $e) {
+        $best = $e;
+    }
 }
 // [/how-this-page-works]
 
@@ -84,6 +96,20 @@ page_start('Badges on '.hotel_name($hotel), 'badges');
   <div class="filters__actions"><button class="button button--primary" type="submit">Show</button></div>
 </form>
 
+<?php if ($best instanceof Furni\Results\ResultList && ! $best->isEmpty()): ?>
+  <section class="block" aria-labelledby="best">
+    <h2 class="section-title" id="best"><span>Best matches</span> for “<?= e($q) ?>”</h2>
+    <ol class="rows">
+      <?php foreach ($best as $hit): ?>
+        <?php if ($hit instanceof Furni\Data\Badges\BadgeSearchHit): ?><?= badge_search_row($hit) ?><?php endif ?>
+      <?php endforeach ?>
+    </ol>
+    <p class="note">Ranked by how closely the code or a badge name on any hotel matches, in the order Furni.info gives. The filtered list follows.</p>
+  </section>
+<?php elseif ($best instanceof FurniException): ?>
+  <p class="avail avail--unavailable" role="status">The best-match search didn’t answer; the filtered list below still works.</p>
+<?php endif ?>
+
 <section class="block" aria-labelledby="badges">
   <h2 class="section-title" id="badges"><span>Badges</span><?= $badges->total !== null ? ' '.e(plural($badges->total, 'badge', 'badges')) : '' ?></h2>
   <?php stats_boxes($badges->meta()->availability, hotel_name($hotel)) ?>
@@ -104,6 +130,7 @@ page_start('Badges on '.hotel_name($hotel), 'badges');
 how_this_page_works(__FILE__, [
     'One request (cost 2): hotel($hotel)->badges()->filter(…)->sortBy(…)->page(). On a hotel the list carries each badge’s facet: Habbo’s count with its own freshness, rarity, and the observed counts.',
     'The rarity filter and the count sorts exist only on a hotel’s badges(), never on the global list: the SDK types them that way.',
+    'A text of two characters or more also asks badges()->search($q)->take(6)->list(): ranked best matches across every hotel’s names and the code, one request. It never replaces the list.',
     'The two counts are different things and are never added or compared as one: Habbo’s count can be weeks old; the observed count covers only fully collected Habbos.',
-], ['Badges page' => $badges->execution()]);
+], ['Badges page' => $badges->execution()] + ($best instanceof Furni\Results\ResultList ? ['Best matches' => $best->execution()] : []));
 page_end();

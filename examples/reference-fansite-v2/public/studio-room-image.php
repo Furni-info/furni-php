@@ -32,6 +32,11 @@ $pixel = static function (int $status, string $slug): never {
 if ($room['spec'] === null) {
     $pixel(400, 'invalid-spec');
 }
+try {
+    $scale = studio_room_scale($in);
+} catch (InvalidArgumentException) {
+    $pixel(400, 'invalid-size');
+}
 if (is_fixture_mode()) {
     header('Content-Type: image/svg+xml');
     header('Cache-Control: no-store');
@@ -44,7 +49,7 @@ if (site_config()['image_source'] !== 'render') {
 
 // [how-this-page-works]
 try {
-    $image = studio_room_fetch(furni_client(), $room['spec']);
+    $image = studio_room_fetch(furni_client(), $room['spec'], $scale);
 } catch (FurniException $e) {
     log_failure($e);
     $pixel(502, 'upstream-error');
@@ -53,4 +58,10 @@ try {
 
 header('Content-Type: '.($image->contentType ?? 'application/octet-stream'));
 header('Cache-Control: private, max-age=300');
+// Where tile (0,0) landed in the picture and at what size, so the editor's overlay lands on the tiles.
+$origin = $image->tileOrigin();
+if ($origin !== null) {
+    header('X-Studio-Origin: '.$origin[0].','.$origin[1]);
+    header('X-Studio-Scale: '.($image->scale() ?? $scale));
+}
 echo $image->bytes;

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The words for the in-game shop, NL only. The rules:
+ * The words for the in-game shop (S9), NL only. The rules:
  * - never "now in the shop": the shop is observed every few hours, so everything is "as last observed";
  * - a price says only what the catalogue publishes: no points is never "0 diamonds", and a points
  *   currency the API doesn't name is never given a name;

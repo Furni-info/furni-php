@@ -9,7 +9,9 @@ declare(strict_types=1);
  * there directly. With `'render_proxy' => true` (live mode), picture addresses point here instead, and this
  * route fetches the image server-side through the SDK (render()->fetchPath(), keyless) and sends it on.
  * It is not an open proxy: the SDK accepts only /render/*, /badges/{code}/image, on the API's own host. In
- * production the pictures point straight at the API, and this route is off.
+ * production the pictures point straight at the API, and this route is off. It has its own, generous
+ * per-visitor bucket (a page of thumbnails is dozens of pictures), spends no key or API budget, and
+ * keeps what it fetched on disk for a day.
  */
 
 require __DIR__.'/../bootstrap.php';
@@ -33,7 +35,7 @@ if (! in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
 $path = is_string($_SERVER['PATH_INFO'] ?? null) ? $_SERVER['PATH_INFO'] : '';
 $query = is_string($_SERVER['QUERY_STRING'] ?? null) && $_SERVER['QUERY_STRING'] !== '' ? '?'.$_SERVER['QUERY_STRING'] : '';
 $match = is_string($_SERVER['HTTP_IF_NONE_MATCH'] ?? null) ? $_SERVER['HTTP_IF_NONE_MATCH'] : null;
-$answer = render_proxy_answer(furni_client(), $path.$query, $match);
+$answer = render_proxy_cached(furni_render_client(), $path.$query, $match, (getenv('FURNI_CLUB_RENDER_CACHE_DIR') ?: SITE_ROOT.'/var/render-cache'));
 // [/how-this-page-works]
 
 http_response_code($answer['status']);

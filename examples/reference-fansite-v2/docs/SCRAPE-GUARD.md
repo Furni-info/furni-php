@@ -66,7 +66,7 @@ is bounded by the buckets above whatever the route.
 |---|---|---|---|---|---|
 | `index.php`, `hotels.php`, `hotel.php`, `activity.php` | yes | `hotel`, `range`, `window`, `show`, `cursor` | none | hotel counts, a feed page | 1–3 |
 | `furni.php`, `search.php` | yes | `q`, `category`, `type`, `rare`, `expired`, `sort`, `former`, `in`, `cursor` | `q` (80) | the catalogue by paging (deep bucket) | 2 |
-| `item.php`, `item-market.php`, `table.php`, `recipe.php`, `recipes.php`, `crafting.php`, `bundle.php`, `bundles.php` | yes | `cn`, `code`, `output`, `ingredient`, `history`, `cursor`, `sort`, `shop`, `expired` | `cn`, `code` (100) | items by classname | 1–5 |
+| `item.php`, `item-market.php`, `table.php`, `recipe.php`, `recipes.php`, `crafting.php`, `bundle.php`, `bundles.php` | yes | `cn`, `code`, `output`, `ingredient`, `history`, `cursor`, `sort`, `shop`, `expired` | `cn`, `code` (100) | items by classname | 1–7 |
 | `market.php`, `market-log.php`, `movers.php`, `deals.php`, `trending.php`, `volume.php`, `market-stats.php`, `ltd.php`, `book.php`, `live-market.php` | yes | `sort`, `kind`, `from`, `to`, `window`, `direction`, `min_*`, `category`, `by`, `live`, `cursor` | `cn` | market lists by paging | 1 |
 | `shop*.php` (`shop`, `shop-page`, `shop-offers`, `shop-history`, `shop-limited`) | yes | `id`, `cn`, `club`, `currency`, `limited`, `order`, `page`, `cursor`, `sort` | `cn` | offers by paging | 1 |
 | `clothing.php`, `clothing-popular.php`, `leaderboards.php` | yes | `cn`, `wearers`, `part`, `metric`, `board`, `cursor` | `cn` | popularity lists by paging | 1–3 |
@@ -77,9 +77,10 @@ is bounded by the buckets above whatever the route.
 | `market-delta.php`, `market-log-delta.php` (JSON) | yes | `since`, `cn`, `kind`, `hotel` | `since` (a timestamp), `cn` (50 names) | rows the page shows, since a watermark ≤ 1 h old | 1–3 |
 | `studio.php`, `studio-avatar.php`, `studio-furni.php` | none | build addresses only | `figure`, `cn` | nothing: pages make no call | 0 |
 | `studio-room.php` | none (saved rooms: yes, if enabled) | the room form; saved rooms list | spec fields (clamped) | saved rooms (≤ 8) | 0–1 |
-| `studio-room-image.php` | posts a spec to the render route (stores nothing, costs nothing) | the room form | spec fields | an image | 1 |
+| `studio-room-image.php` | posts a spec to the render route (stores nothing, costs nothing) | the room form | spec fields, `scale` (1 or 2, else 400) | an image | 1 |
+| `studio-room-furni.php` | 2 calls for one classname (its facts, its visual), both cached | the room editor | `cn` (the studio's classname check, a refusal costs no call) | a fixed JSON of named fields (footprint, directions, states, a still per direction): not a pass-through | 2 |
 | `studio-room-save.php`, `studio-room-delete.php` | **yes, writes** | POST: spec, id, CSRF token | spec, id | stores at most 8 rooms | 1–3 |
-| `render-proxy.php` | no key | path under `/render/…` or `/badges/…/image`; options from a fixed list | none | images | 1 |
+| `render-proxy.php` | no key | path under `/render/…` or `/badges/…/image`; options from a fixed list | none | images; kept on disk for a day (`var/render-cache`, 200 MB) | 0 (its own bucket: a burst of 300, then 20 a second per visitor; the API bucket is never drawn on) |
 | `embed.php`, `embed-api.php` | publishable key only, fixture only | `cn`, `key` | `cn` | nothing live | 0 |
 | `render-sample.php` | none (preview mode only) | image options | none | sample images | 0 |
 | `about.php`, `erasure.php` | none | none | none | none | 0 |

@@ -72,7 +72,7 @@ final class BadgeFixtureRoutingTest extends TestCase
         self::assertNull($fi->get(BadgeFixtures::REGIONAL)->summary->facet);
         try {
             $fi->item(BadgeFixtures::REGIONAL)->owners()->take(20)->list();
-            self::fail('owners of a badge the hotel lacks are data null: DataUnavailableException');
+            self::fail('owners of a badge the hotel lacks are data null (Z18): DataUnavailableException');
         } catch (DataUnavailableException $e) {
             $availability = $e->availability();
             self::assertNotNull($availability);

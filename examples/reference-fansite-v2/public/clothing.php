@@ -114,7 +114,7 @@ $unavailable = static function (FurniException $e) use ($hotelName): void {
           <?php if ($wearer instanceof Wearer): ?><?= wearer_row($wearer) ?><?php endif ?>
         <?php endforeach ?>
       </ul>
-      <?php /* "a fixed shuffle per freshness window". */ ?>
+      <?php /* the method: "a fixed shuffle per freshness window". */ ?>
       <p class="note"><?= e(sample_line($wearers->meta(), count($wearers), 'public Habbos seen wearing it')) ?> <?= $recent ? 'Most recently seen first, which favours the Habbos Furni.info looks at most often.' : 'In a random order that stays the same until the counts are next refreshed.' ?> Habbos with a private profile are counted above but never listed.</p>
     <?php endif ?>
   <?php elseif ($wearers instanceof FurniException): ?>

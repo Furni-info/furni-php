@@ -18,7 +18,7 @@ use Furni\Exceptions\InvalidCursorException;
 
 require __DIR__.'/../bootstrap.php';
 
-// 7 days by default (it has a sales figure); 24 hours one tab away, with its warning.
+// Planning Q3: 7 days by default (it has a sales figure); 24 hours one tab away, with its warning.
 $window = MoverWindow::tryFrom(input('window') ?? '') ?? MoverWindow::Days7;
 $window = $window === MoverWindow::Unrecognized ? MoverWindow::Days7 : $window;
 $direction = MoveDirection::tryFrom(input('direction') ?? '');

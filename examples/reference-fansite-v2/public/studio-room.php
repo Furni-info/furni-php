@@ -25,6 +25,19 @@ $pick = static fn(string $name, string $default): string => is_string($in[$name]
 $room = studio_room($in);
 $getUrl = $room['spec'] === null ? null : Render::at(site_config()['render_base'])->room($room['spec']);
 // [/how-this-page-works]
+
+// The editor asks for just the code and the spec after each edit, so they stay beside the picture.
+if (($in['parts'] ?? '') === 'code') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode([
+        'error' => $room['error'],
+        'code' => $room['code'] === '' ? null : $room['code'].";\n\n".STUDIO_ROOM_CODE_TAIL,
+        'json' => $room['json'] === null ? null : json_encode(json_decode($room['json'], true), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
+    ], JSON_UNESCAPED_SLASHES);
+    exit;
+}
+$editor = $room['spec'] !== null && studio_room_editor_enabled();
 $addressLength = $getUrl === null ? 0 : $getUrl->urlLength();
 
 // Saving is the operator's switch: off, the page makes no keyed call and sets no cookie.
@@ -60,13 +73,19 @@ $needs = studio_needs_render();
   <?php endforeach ?>
 </nav>
 
+<?php if ($editor): ?>
+<?= studio_room_editor_html($in) ?>
+<?php endif ?>
+
 <form class="filters" method="get" action="/studio-room.php">
   <div class="field field--grow"><label for="r-plan">Plan</label><textarea id="r-plan" name="plan" rows="7" cols="26" spellcheck="false"><?= e($pick('plan', $preset['plan'])) ?></textarea><small>One row per line: x is no tile, 0 to 9 and a to v are tile heights. Up to <?= e(STUDIO_ROOM_MAX_ROWS) ?> rows.</small></div>
-  <div class="field field--grow"><label for="r-items">Items</label><textarea id="r-items" name="items" rows="7" cols="26" spellcheck="false"><?= e($pick('items', $preset['items'])) ?></textarea><small>One per line: classname x y [direction] [state]. Up to <?= e(STUDIO_ROOM_MAX_ITEMS) ?>.</small></div>
+  <div class="field field--grow"><label for="r-items">Items</label><textarea id="r-items" name="items" rows="7" cols="26" spellcheck="false"><?= e($pick('items', $preset['items'])) ?></textarea><small>One per line: classname x y [direction] [state]; a wall item is classname :w=x,y l=a,b side (right wall <code>:w=4,0 … r</code>, left wall <code>:w=0,4 … l</code>). Up to <?= e(STUDIO_ROOM_MAX_ITEMS) ?>.</small></div>
   <?= form_input('r-door', 'door', 'Door', $pick('door', $preset['door']), '1,1', 'x,y of a tile') ?>
   <?= form_input('r-floor', 'floor', 'Floor', $pick('floor', $preset['floor']), '111', 'An official id') ?>
   <?= form_input('r-wall', 'wall', 'Wallpaper', $pick('wall', $preset['wall']), '201', 'An official id') ?>
-  <?= form_input('r-land', 'land', 'Landscape', $pick('land', ''), '', 'An official id') ?>
+  <?php $landscapes = studio_landscape_choices();
+$land = $pick('land', $preset['land']); ?>
+  <?= $landscapes !== [] && isset($landscapes[$land]) ? form_select('r-land', 'land', 'Landscape', $land, $landscapes, 'Seen through a window') : form_input('r-land', 'land', 'Landscape', $land, '3.4', 'sky.scene, seen through a window') ?>
   <?= form_input('r-wallh', 'wallh', 'Wall height', $pick('wallh', ''), '2.5', 'Optional') ?>
   <div class="field"><label for="r-hide">Walls</label><label class="check"><input id="r-hide" type="checkbox" name="hidewalls" value="1"<?= ($in['hidewalls'] ?? '') === '1' ? ' checked' : '' ?>> Hide walls</label></div>
   <div class="filters__actions"><button class="button button--primary" type="submit">Draw</button></div>
@@ -77,7 +96,7 @@ $needs = studio_needs_render();
   <?php if ($room['spec'] === null): ?>
     <p class="avail avail--not-covered" role="status"><?= e($room['error'] ?? 'No room.') ?></p>
   <?php else: ?>
-    <div class="studio__stage"><img class="studio__img" src="<?= e(url('/studio-room-image.php', studio_room_query($in))) ?>" alt="The room as drawn" data-fallback></div>
+    <?php if (! $editor): ?><div class="studio__stage"><img class="studio__img" src="<?= e(url('/studio-room-image.php', studio_room_query($in))) ?>" alt="The room as drawn" data-fallback></div><?php endif ?>
     <p class="note">Your browser loads this picture from this site, which sends the spec to the render route in a POST body: <strong>nothing is stored</strong>, and it costs nothing. A small room also fits in an address:</p>
     <?php if ($getUrl !== null && $addressLength <= 2000): ?>
       <p><code class="studio__url"><?= e($getUrl->url()) ?></code></p>
@@ -85,8 +104,8 @@ $needs = studio_needs_render();
       <p class="note">This room is too big for an address (<?= e(number_format($addressLength)) ?> characters), so it can only be sent in a body.</p>
     <?php endif ?>
     <p class="note">The PHP that builds it:</p>
-    <pre><code><?= e($room['code'].";\n\n\$url = \$client->render()->room(\$spec)->url();      // small rooms: GET ?spec=\n\$image = \$client->render()->fetch(\$client->render()->postedRoom(\$spec));   // any size: POST, nothing stored") ?></code></pre>
-    <details class="table-view"><summary>The spec as JSON</summary><pre><code><?= e((string) json_encode(json_decode((string) $room['json'], true), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) ?></code></pre></details>
+    <pre><code data-room-code><?= e($room['code'].";\n\n".STUDIO_ROOM_CODE_TAIL) ?></code></pre>
+    <details class="table-view"><summary>The spec as JSON</summary><pre><code data-room-json><?= e((string) json_encode(json_decode((string) $room['json'], true), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) ?></code></pre></details>
   <?php endif ?>
 </section>
 

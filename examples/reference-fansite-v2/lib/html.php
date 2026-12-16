@@ -73,6 +73,9 @@ function page_start(string $title, string $nav = '', bool $noindex = false): voi
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<script src="/assets/furni-stage.js" defer></script>
+<script src="/assets/studio-copy.js" defer></script>
+<script src="/assets/room-editor.js" defer></script>
 <script src="/assets/autocomplete.js" defer></script>
 <script src="/assets/market-live.js" defer></script>
 <script src="/assets/presence-chart.js" defer></script>
@@ -107,6 +110,7 @@ function page_start(string $title, string $nav = '', bool $noindex = false): voi
       <button type="submit" class="hotel__go">Switch</button>
     </form>
   </div>
+  <?php if ($nav !== 'discover'): ?>
   <form class="search" method="get" action="/furni.php" role="search" data-autocomplete data-endpoint="/suggest.php"<?= $devTiming ? ' data-dev-timing' : '' ?>>
     <input type="hidden" name="hotel" value="<?= e($hotel->value) ?>" data-hotel>
     <label class="search__label" for="site-search">Find furni</label>
@@ -119,6 +123,7 @@ function page_start(string $title, string $nav = '', bool $noindex = false): voi
     <button type="submit" class="button button--primary">Search</button>
     <p id="site-search-status" class="search__status" aria-live="polite"></p>
   </form>
+  <?php endif ?>
 </header>
 <main id="main" class="main" tabindex="-1">
 <?php

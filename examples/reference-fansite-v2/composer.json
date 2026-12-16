@@ -28,6 +28,7 @@
             "lib/market.php",
             "lib/social.php",
             "lib/hotel.php",
+            "lib/home.php",
             "lib/events.php",
             "lib/shop.php",
             "lib/stats.php",
@@ -59,7 +60,7 @@
         ],
         "test": [
             "phpunit",
-            "node --test tests/js/autocomplete.test.cjs tests/js/market-live.test.cjs tests/js/market-log.test.cjs tests/js/presence-chart.test.cjs tests/js/embed.test.cjs"
+            "node --test tests/js/autocomplete.test.cjs tests/js/market-live.test.cjs tests/js/market-log.test.cjs tests/js/presence-chart.test.cjs tests/js/embed.test.cjs tests/js/furni-stage.test.cjs tests/js/studio-copy.test.cjs tests/js/room-editor.test.cjs"
         ]
     },
     "minimum-stability": "stable",

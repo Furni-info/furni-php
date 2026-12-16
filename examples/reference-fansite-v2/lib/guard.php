@@ -74,6 +74,15 @@ function guard_admit_request(): void
     if ($guard === null || PHP_SAPI === 'cli') {
         return;
     }
+    // A picture through the image proxy has its own bucket: a page of thumbnails is dozens of them.
+    if (basename(page_path()) === 'render-proxy.php') {
+        $proxy = $guard->admitProxy();
+        if ($proxy !== null) {
+            guard_refuse($proxy);
+        }
+
+        return;
+    }
     $deep = (is_string($_GET['cursor'] ?? null) && $_GET['cursor'] !== '') || (is_string($_GET['page'] ?? null) && $_GET['page'] !== '' && $_GET['page'] !== '1');
     $refusal = $guard->admitRequest($deep);
     if ($refusal !== null) {

@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * lib/market.php's price-history chart on the shapes the live API sends that the fixture week
- * doesn't: an item looked at every six hours (Troon on Habbo.nl, 2026-11-27), a window with no
+ * doesn't: an item looked at every six hours (Troon on Habbo.nl), a window with no
  * asking price at all, and a price range far from 0.
  */
 final class PriceHistoryChartTest extends TestCase
@@ -103,5 +103,22 @@ final class PriceHistoryChartTest extends TestCase
         // A range already near 0 keeps 0, with no floor label.
         self::assertSame(0, price_history_axis(3, 40)['floor']);
         self::assertStringNotContainsString('axis starts at', price_history_chart(self::points([[3, 9, 1], [5, 40, 2]], 1), 'Habbo.nl'));
+    }
+
+    public function test_a_flat_or_tiny_price_range_has_a_whole_step_and_never_divides_by_zero(): void
+    {
+        foreach ([[5, 5], [1, 1], [0, 0], [5, 6], [5, 7], [5, 8], [100, 100], [100, 101]] as [$low, $high]) {
+            $axis = price_history_axis($low, $high);
+            self::assertGreaterThanOrEqual(1, $axis['tick'], "range {$low}-{$high}");
+            self::assertGreaterThanOrEqual($high, $axis['ceiling'], "range {$low}-{$high}");
+            self::assertGreaterThan($axis['floor'], $axis['ceiling'], "range {$low}-{$high}");
+        }
+        // The same step serves the hotel's presence chart, whose axis starts at 0 with a handful online.
+        foreach ([1, 2, 3, 4, 5, 8, 40] as $max) {
+            self::assertGreaterThanOrEqual(1, presence_tick($max), "max $max");
+        }
+        self::assertSame(1, presence_tick(3));
+        self::assertSame(10, presence_tick(40));
+        self::assertNotSame('', price_history_chart(self::points([[5, 5, 2], [5, 5, 2]], 1), 'Habbo.nl'));
     }
 }

@@ -41,7 +41,7 @@ if ($badge instanceof FurniException) {
 
 $summary = $badge instanceof BadgeDetail ? $badge->summary : null;
 
-// An ACH_ code's level is parsed from the code; a code with no level number has none, so the
+// An ACH_ code's level is parsed from the code; a code with no level number has none (A29), so the
 // line names the achievement without a level: never "level  of", never "level 0".
 $achievement = $summary?->achievement;
 $achievementLine = match (true) {

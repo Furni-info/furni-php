@@ -27,6 +27,9 @@ final class Limits
         public readonly int $dailyBudget = 4000,
         /** Real API calls one visitor request may make. */
         public readonly int $requestCap = 20,
+        /** Pictures through the image proxy (a testing shim behind Access; off in production): a burst of 300, then 20 a second. They never spend the API bucket. */
+        public readonly float $proxyCapacity = 300.0,
+        public readonly float $proxyRefill = 20.0,
     ) {}
 
     /** @param array<array-key, mixed> $config the "guard" part of config.local.php */
@@ -47,6 +50,8 @@ final class Limits
             $number('write_refill', $default->writeRefill),
             $whole('daily_budget', $default->dailyBudget),
             $whole('request_cap', $default->requestCap),
+            $number('proxy_capacity', $default->proxyCapacity),
+            $number('proxy_refill', $default->proxyRefill),
         );
     }
 }

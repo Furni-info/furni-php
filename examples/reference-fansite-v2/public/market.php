@@ -21,7 +21,7 @@ const LIVE_POLL_SECONDS = 60;
 const FULL_REFRESH_SECONDS = 600;
 
 // The API's sorts. Heads without a price come last in both price orders: the API does that, and
-// the site never re-sorts. There is no "change" sort: has no price history.
+// the site never re-sorts. There is no "change" sort: S2 has no price history.
 $sorts = ['classname' => 'Classname, A–Z', 'current_price' => 'Cheapest first', '-current_price' => 'Dearest first', '-as_of' => 'Recently observed', 'as_of' => 'Least recently observed'];
 $sort = input('sort') ?? 'classname';
 if (! isset($sorts[$sort])) {

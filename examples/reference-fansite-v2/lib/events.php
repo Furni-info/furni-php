@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The words for histories and events, said the same way on every page. The rules:
+ * The words for histories and events (S4), said the same way on every page. The rules:
  * - a removal (no longer friends, no longer in a group, no longer owns a room) never states a
  *   cause: Furni.info only saw that it was gone;
  * - a first sighting is never the date something happened: it is when Furni.info first saw it, or
@@ -225,7 +225,7 @@ function event_row(Event|array $row, bool $withSubject = false): string
 }
 
 /**
- * A history's availability in words (reasons, guide 15), for the notes above it; the Habbo, group and room reasons
+ * A history's availability in words (S4 reasons, guide 15), for the notes above it; S3's reasons
  * these streams share are worded by social_notes().
  *
  * @return list<array{kind: string, text: string}>
@@ -319,7 +319,7 @@ function event_list(Page|FurniException $result, bool $withSubject = false): voi
 
 /**
  * A worn part's name: the figure data's display name ("Hair"), or the part type's own code when
- * the figure data doesn't hold it. Never an empty cell.
+ * the figure data doesn't hold it (A30). Never an empty cell.
  */
 function outfit_part_name(OutfitPart $p): string
 {
@@ -327,7 +327,7 @@ function outfit_part_name(OutfitPart $p): string
 }
 
 /**
- * The catalogue item a worn part comes from, as HTML: a link when exactly one item holds the
+ * The catalogue item a worn part comes from, as HTML (A25): a link when exactly one item holds the
  * set; every candidate when several share it (never one guessed); otherwise none, which is a base
  * part or a set not in the catalogue.
  */
@@ -343,7 +343,7 @@ function outfit_part_item(OutfitPart $p): string
 }
 
 /**
- * On a shared set with a price, the price is the valuation's pick, the standalone tradeable
+ * On a shared set with a price (A26), the price is the valuation's pick, the standalone tradeable
  * candidate, and never a claim of which item is worn. Said so, beside the candidates. Otherwise
  * nothing.
  */

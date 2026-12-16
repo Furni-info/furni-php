@@ -59,7 +59,7 @@ final class ErasureTest extends TestCase
         $this->notices[] = ['id' => $id, 'hotel' => 'nl', 'habbo' => $habbo, 'issued_at' => $issuedAt];
     }
 
-    /** The erasures route as has it, and the profile and name lookup of one sample Habbo. */
+    /** The erasures route as the API has it, and the profile and name lookup of one sample Habbo. */
     private function api(Request $request): Response
     {
         $path = (string) parse_url($request->url, PHP_URL_PATH);

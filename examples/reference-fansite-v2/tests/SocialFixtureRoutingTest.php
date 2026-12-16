@@ -51,7 +51,7 @@ final class SocialFixtureRoutingTest extends TestCase
         self::assertTrue($nl->users()->resolve(self::liveName())->answeredLive(), 'a name not held is looked up live');
         self::assertSame(UserFixtures::GROUP, $nl->groups()->get(UserFixtures::GROUP)->groupId());
         self::assertSame(UserFixtures::ROOM, $nl->rooms()->get(UserFixtures::ROOM)->roomId());
-        self::assertCount(4, $nl->users()->search('tallow')->list(), 'searches too');
+        self::assertCount(4, $nl->users()->search('tallow')->list(), 'searches too (S6)');
         self::assertCount(2, $nl->groups()->search('guild')->list());
     }
 
