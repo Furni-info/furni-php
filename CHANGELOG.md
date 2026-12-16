@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.0-beta.4 — TBD (set on tag day)
+
+The guides and the method reference mark each feature added since 1.0.0-beta.3 **Since 1.0.0-beta.4**. The contract is pinned to the live release.
+
 - Added `$client->render()->handItem($id)` (`HandItemRender`): `GET /v1/render/hand-item/{id}[@Nx].{png|webp}`, one hand item's own art without an avatar. `mode(HandMode)`, `direction(0–7)` (exact, never snapped), `scale()`, `format()` (`webp` or `png`; `apng` and `gif` throw before any request) and `cacheBuster()`, keyless and browser-safe. `fetch()` exposes `RenderImage::mode()`, `availableDirections()` and `availableModes()`, and `fetchPath()` accepts the route.
 - Added `NoSuchHandItemException` (`no-such-hand-item`) and `NoHandItemArtException` (`no-hand-item-art`, with `availableDirections()` and `availableModes()` read from the problem body or from the `X-Available-*` headers of an error pixel). Both extend `NotFoundException`, which is no longer `final`. `invalid-hand-item-id` and `unsupported-format` are `BadRequestException`s with those slugs.
 - Added `FurniSort::FirstSeen` and `FirstSeenDesc` for the catalogue list. Each row of `/furni` has `FurniEntry::$observations` (`FurniListObservations`: `firstSeenAt`, `earliestKnownAt` and `earliestKnownPrecision`, all null together when neither is held), and `FurniSummary::$observations` is null on every other list. An item's detail `FurniObservations` gains `earliestKnownAt` and `earliestKnownPrecision` (`EarliestKnownPrecision`: `Observed`, `ArchiveCapture`). `earliestKnownAt` says the item existed by then; it is not a release date.
@@ -12,6 +16,7 @@
 - Added `FurniFacts::$behaviours->declared` (`DeclaredBehaviours`, null only against a server older than 2026-12-17: `sit`, `lay`, `stand`, `stack`): whether the item's furnidata declares each behaviour. An undeclared behaviour is still served `false` until 2027-01-17, which means not declared, not that the item cannot do it; from that date it is `null`, so `Behaviours::$sit`, `$lay`, `$stand` and `$stack` are `?bool` already and read as `=== true`.
 - Documented hourly market history's freshness: `nextExpectedAt` is when the hourly feed's next closed hour should land (an estimate for the dataset, not the item), and `asOf` is the end of the item's newest hour in the window.
 - Changed the test fixtures: `/furni` and furni detail fixtures carry the observation fields, and `RenderFixtures` serves hand items (`1` has carry and drink art, `76` carry only, anything else is unknown) and a canvas origin on furni renders.
+- Added optional cookie-free Umami analytics to the reference fansite, off unless a website id is set.
 
 ## 1.0.0-beta.3 — 2026-12-16
 
