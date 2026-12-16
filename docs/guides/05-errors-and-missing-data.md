@@ -178,7 +178,7 @@ per behaviour, whether furnidata declares it:
 $b = $item->facts->behaviours;
 $label = match (true) {
     $b->stack           => 'Things can be stacked on it',
-    $b->declared->stack => 'Cannot be stacked on',      // declared, and declared false
+    $b->declared?->stack => 'Cannot be stacked on',      // declared, and declared false
     default             => 'Unknown',                   // furnidata says nothing: do not claim "no"
 };
 ```

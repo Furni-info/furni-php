@@ -680,7 +680,7 @@ What an avatar or another item can do with this one, as its declarations say.
 | `lay` | `bool` |  |
 | `stand` | `bool` |  |
 | `stack` | `bool` |  |
-| `declared` | `DeclaredBehaviours` | Per behaviour, whether furnidata declares it; `false` makes the value above "not declared", not "cannot". @since 1.0.0-beta.4 |
+| `declared` | `?DeclaredBehaviours` | Per behaviour, whether furnidata declares it; `false` makes the value above "not declared", not "cannot". Null only when talking to a server older than 2026-12-17 (or an item row not yet rebuilt after it), which does not send it. |
 
 ### BundleMembership
 

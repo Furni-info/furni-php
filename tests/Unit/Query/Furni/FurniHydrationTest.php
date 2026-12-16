@@ -72,7 +72,7 @@ final class FurniHydrationTest extends TestCase
         self::assertNotNull($d->facts);
         self::assertSame([1, 1, 1.0], [$d->facts->dimensions->x, $d->facts->dimensions->y, $d->facts->dimensions->z]);
         self::assertTrue($d->facts->behaviours->sit);
-        self::assertTrue($d->facts->behaviours->declared->stack, 'furnidata declares all four on the throne');
+        self::assertTrue($d->facts->behaviours->declared?->stack, 'furnidata declares all four on the throne');
         self::assertSame([2, 4], $d->facts->directions);
         self::assertNull($d->facts->specialType);
         self::assertSame('furniture_basic', $d->facts->logicType);
@@ -85,6 +85,17 @@ final class FurniHydrationTest extends TestCase
         self::assertSame(RefKind::Furni, $item->ref()->kind);
         self::assertSame('throne', $item->ref()->id);
         self::assertSame('rare', $d->raw()['line']);
+    }
+
+    public function test_a_server_that_does_not_send_declared_still_decodes_with_declared_null(): void
+    {
+        $b = \Furni\Data\Furni\Behaviours::fromReader(\Furni\Hydration\Reader::of(['sit' => true, 'lay' => false, 'stand' => false, 'stack' => false]));
+        self::assertTrue($b->sit);
+        self::assertNull($b->declared);
+
+        $b = \Furni\Data\Furni\Behaviours::fromReader(\Furni\Hydration\Reader::of(['sit' => true, 'lay' => false, 'stand' => false, 'stack' => false, 'declared' => ['sit' => true, 'lay' => false, 'stand' => false, 'stack' => false]]));
+        self::assertTrue($b->declared?->sit);
+        self::assertFalse($b->declared->lay);
     }
 
     public function test_localization_fallback_null_description_and_a_facts_group_that_is_not_collected(): void
