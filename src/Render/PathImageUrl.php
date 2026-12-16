@@ -16,7 +16,7 @@ use InvalidArgumentException;
  */
 final readonly class PathImageUrl implements ImageUrl
 {
-    private const ROUTE = '#^/(?:render/(?:furni|avatar|user|clothing|outfit|part|room)(?:/[A-Za-z0-9._~%*@!$\'(),;:=+-]+)*|badges/[A-Za-z0-9._~%*@!$\'(),;:=+-]+/image)$#';
+    private const ROUTE = '#^/(?:render/(?:furni|avatar|user|clothing|outfit|part|room|hand-item)(?:/[A-Za-z0-9._~%*@!$\'(),;:=+-]+)*|badges/[A-Za-z0-9._~%*@!$\'(),;:=+-]+/image)$#';
     private const QUERY = '#^[A-Za-z0-9._~%!$\'()*+,;:=@/?&-]*$#';
 
     private string $url;

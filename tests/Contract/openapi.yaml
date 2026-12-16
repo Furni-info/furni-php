@@ -5976,6 +5976,8 @@ paths:
               - '-release'
               - revision
               - '-revision'
+              - first_seen
+              - '-first_seen'
             default: classname
       responses:
         200:
@@ -6024,7 +6026,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/FurniSummary'
+                      $ref: '#/components/schemas/FurniListRow'
                   meta:
                     type: object
                     required:
@@ -6184,11 +6186,14 @@ paths:
         fields:
           capabilities: derived
           release_year: derived
+          observations.earliest_known_at: derived
+        groups:
+          observations: observed
       x-furni-reasons:
         - no-match
       x-furni-datasets: []
       x-furni-data:
-        shape: FurniSummary
+        shape: FurniListRow
         cardinality: list
         paginated: true
       security:
@@ -8023,6 +8028,7 @@ paths:
           capabilities: derived
           catalog.acquisition: derived
           catalog.release_year: derived
+          observations.earliest_known_at: derived
         groups:
           observations: observed
       x-furni-reasons:
@@ -9132,7 +9138,7 @@ paths:
         -
           name: period
           in: query
-          description: 'The window ending now; hourly only within the last 90 days.'
+          description: 'The window ending now. Hourly: only within the last 90 days (`1y` is 400); `all` is everything the resolution holds (hourly: the last 90 days).'
           schema:
             type: string
             enum:
@@ -30937,6 +30943,12 @@ paths:
               required: false
               schema:
                 type: integer
+            X-Render-Canvas-Origin:
+              description: "Conditional: 64-px art only (not size 32 or icon), and not on a 304 (a cache hit carries it): `x=<x>,y=<y>`, where in this image, in output pixels, the room point lies that the item stands on as a floor item — the same reference as the room render's X-Render-Tile-Origin. Place the image at Tile-Origin + project(point) × scale − Canvas-Origin; a wall item's wall point lies one scaled pixel further right (x + scale). Either value may be negative (the point outside the art). The canvas is the served one: the still's own bounds; for apng, gif and frame=N the animation's shared canvas; with `canvas`, after centring."
+              required: false
+              schema:
+                type: string
+              example: 'x=33,y=101'
             X-Render-Gif-Alpha:
               description: 'Conditional: Present on gif: always `threshold` (furni gif has 1-bit alpha).'
               required: false
@@ -31220,6 +31232,360 @@ paths:
               schema:
                 type: string
               example: '32,64'
+        429:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - rate-limit-exceeded
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - rate-limit-exceeded
+            Retry-After:
+              $ref: '#/components/headers/Retry-After'
+        500:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - render-failed
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - render-failed
+        503:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - temporarily-unavailable
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - temporarily-unavailable
+      x-furni-cost: 0
+      x-furni-cadence: static
+      x-furni-validator: c
+      x-furni-provenance:
+        default: fact
+      x-furni-reasons: []
+      x-furni-datasets: []
+      x-furni-data:
+        shape: RenderImage
+        cardinality: object
+        paginated: false
+      x-furni-binary: true
+      security: []
+  '/render/hand-item/{spec}':
+    get:
+      operationId: render.hand_item
+      summary: "One hand item's own art (carry or drink, one direction) as a plain image, without an avatar."
+      tags:
+        - render
+      parameters:
+        -
+          name: spec
+          in: path
+          required: true
+          schema:
+            type: string
+        -
+          name: mode
+          in: query
+          description: '`crr` (carry, default) or `drk` (drink) art.'
+          schema:
+            type: string
+            enum:
+              - crr
+              - drk
+        -
+          name: direction
+          in: query
+          description: 'The facing the art is drawn for, default 2. Exact: it never snaps to a nearby direction.'
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 7
+        -
+          name: cb
+          in: query
+          description: 'A cache-buster: accepted, never part of the render.'
+          schema:
+            type: string
+            maxLength: 64
+      responses:
+        200:
+          description: 'The bytes'
+          headers:
+            X-Request-Id:
+              description: '26-char ULID minted per request; equals `request_id` in a problem body.'
+              schema:
+                type: string
+                pattern: '^[0-9A-Z]{26}$'
+            Cache-Control:
+              schema:
+                type: string
+            Vary:
+              schema:
+                type: string
+                const: Accept
+            X-RateLimit-Cost:
+              $ref: '#/components/headers/X-RateLimit-Cost'
+            ETag:
+              description: 'Weak validator over the semantic representation; the sole V1 conditional validator. Never accompanied by Last-Modified.'
+              schema:
+                type: string
+                pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Attribution:
+              description: 'The credit, in ASCII: `Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info`. The image carries it in its own metadata too (PNG `Copyright` and `Software`, a GIF comment, WebP XMP); the image data is unchanged.'
+              schema:
+                type: string
+                const: 'Habbo artwork (c) Sulake Oy. Rendered by Furni.info, https://furni.info'
+            X-Render-Kind:
+              description: '`hand-item`.'
+              required: true
+              schema:
+                type: string
+            X-Render-Format:
+              description: 'The output format: `webp` (lossless) or `png`.'
+              required: true
+              schema:
+                type: string
+            X-Render-Scale:
+              description: 'The effective nearest-neighbour scale, 1–4 (above 4 clamps).'
+              required: true
+              schema:
+                type: integer
+            X-Render-Direction:
+              description: 'The direction drawn: the one asked, never snapped.'
+              required: true
+              schema:
+                type: integer
+            X-Render-Mode:
+              description: '`crr` (carry) or `drk` (drink).'
+              required: true
+              schema:
+                type: string
+            X-Available-Directions:
+              description: 'The directions the item has art for in the requested mode, comma-separated, ascending. Also on 404 no-hand-item-art.'
+              required: true
+              schema:
+                type: string
+              example: '0,1,2,3,4,5'
+            X-Available-Modes:
+              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`). Also on 404 no-hand-item-art.'
+              required: true
+              schema:
+                type: string
+              example: 'crr,drk'
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+        304:
+          description: 'Not modified (If-None-Match matched the strong ETag over the bytes).'
+          headers:
+            X-Request-Id:
+              description: '26-char ULID minted per request; equals `request_id` in a problem body.'
+              schema:
+                type: string
+                pattern: '^[0-9A-Z]{26}$'
+            Cache-Control:
+              schema:
+                type: string
+            Vary:
+              schema:
+                type: string
+                const: Accept
+            X-RateLimit-Cost:
+              $ref: '#/components/headers/X-RateLimit-Cost'
+            ETag:
+              description: 'Weak validator over the semantic representation; the sole V1 conditional validator. Never accompanied by Last-Modified.'
+              schema:
+                type: string
+                pattern: '^W/"[cm]-[0-9a-f]{32}"$'
+            X-Render-Kind:
+              description: '`hand-item`.'
+              required: true
+              schema:
+                type: string
+            X-Render-Format:
+              description: 'The output format: `webp` (lossless) or `png`.'
+              required: true
+              schema:
+                type: string
+            X-Render-Scale:
+              description: 'The effective nearest-neighbour scale, 1–4 (above 4 clamps).'
+              required: true
+              schema:
+                type: integer
+            X-Render-Direction:
+              description: 'The direction drawn: the one asked, never snapped.'
+              required: true
+              schema:
+                type: integer
+            X-Render-Mode:
+              description: '`crr` (carry) or `drk` (drink).'
+              required: true
+              schema:
+                type: string
+            X-Available-Directions:
+              description: 'The directions the item has art for in the requested mode, comma-separated, ascending. Also on 404 no-hand-item-art.'
+              required: true
+              schema:
+                type: string
+              example: '0,1,2,3,4,5'
+            X-Available-Modes:
+              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`). Also on 404 no-hand-item-art.'
+              required: true
+              schema:
+                type: string
+              example: 'crr,drk'
+        400:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - invalid-hand-item-id
+            - unsupported-format
+            - invalid-parameter
+            - unknown-parameter
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - invalid-hand-item-id
+                  - unsupported-format
+                  - invalid-parameter
+                  - unknown-parameter
+        404:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - no-such-hand-item
+            - no-hand-item-art
+            - not-found
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-such-hand-item
+                  - no-hand-item-art
+                  - not-found
+            X-Available-Directions:
+              description: 'The directions the item has art for in the requested mode, comma-separated, ascending. Also on 404 no-hand-item-art. On no-hand-item-art.'
+              required: false
+              schema:
+                type: string
+              example: '0,1,2,3,4,5'
+            X-Available-Modes:
+              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`). Also on 404 no-hand-item-art. On no-hand-item-art.'
+              required: false
+              schema:
+                type: string
+              example: 'crr,drk'
+        405:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - method-not-allowed
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - method-not-allowed
+        406:
+          description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            image/gif:
+              schema:
+                type: string
+                format: binary
+              x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
+          x-furni-slugs:
+            - not-acceptable
+          headers:
+            X-Error:
+              description: 'The error slug, bare (e.g. `not-found`), never the type URI; on the pixel and the problem document alike.'
+              required: true
+              schema:
+                type: string
+                enum:
+                  - not-acceptable
         429:
           description: 'Problem: application/problem+json, or the 1×1 image/gif pixel when Accept names an image type'
           content:
@@ -39480,6 +39846,8 @@ components:
           type: object
           required:
             - first_seen_at
+            - earliest_known_at
+            - earliest_known_precision
             - revision_count
             - latest_revision_at
           properties:
@@ -39487,6 +39855,20 @@ components:
               type: string
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+            earliest_known_at:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+            earliest_known_precision:
+              type:
+                - string
+                - 'null'
+              enum:
+                - observed
+                - archive_capture
+                - null
             revision_count:
               type: integer
             latest_revision_at:
@@ -39496,7 +39878,7 @@ components:
               format: date-time
               pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
           additionalProperties: false
-          description: '`first_seen_at` is when the catalogue entry was first observed, up to four hours after publication.'
+          description: '`first_seen_at` is when the catalogue entry was first observed by Furni.info, up to four hours after publication. `earliest_known_at` is the earliest moment we know the item existed, and `earliest_known_precision` says how it is known: `observed` when it is our own first observation (then `earliest_known_at` = `first_seen_at`), `archive_capture` when an archive saw the item earlier (then `earliest_known_at` < `first_seen_at`). An archive capture means "existed by", never a release date; `earliest_known_at` can move earlier as earlier captures are found, never later. Both are null together when neither is held.'
           x-furni-provenance: observed
           x-furni-group: observations
         hotels:
@@ -39547,6 +39929,127 @@ components:
           description: 'Ascending by bucket (hour start); the page.'
           x-furni-provenance: fact
       additionalProperties: false
+    FurniListRow:
+      type: object
+      required:
+        - classname
+        - name
+        - name_hotel
+        - type
+        - category
+        - line
+        - capabilities
+        - release_year
+        - observations
+      properties:
+        classname:
+          type: string
+          description: 'Canonical id.'
+          x-furni-provenance: fact
+        name:
+          type:
+            - string
+            - 'null'
+          description: "Localized to ?hotel= when given, else the catalogue's authoritative language."
+          x-furni-provenance: fact
+        name_hotel:
+          type:
+            - string
+            - 'null'
+          enum:
+            - nl
+            - com
+            - de
+            - es
+            - fr
+            - fi
+            - it
+            - br
+            - tr
+            - null
+          description: 'The hotel whose localization `name` uses.'
+        type:
+          type: string
+          enum:
+            - floor
+            - wall
+            - clothing
+            - effect
+            - badge
+            - pet
+            - other
+          x-furni-provenance: fact
+        category:
+          type: string
+          x-furni-provenance: fact
+        line:
+          type:
+            - string
+            - 'null'
+          description: Furniline.
+          x-furni-provenance: fact
+        capabilities:
+          type: object
+          required:
+            - tradeable
+            - rare
+            - ltd
+            - nft
+            - is_clothing
+          properties:
+            tradeable:
+              type: boolean
+            rare:
+              type: boolean
+            ltd:
+              type: boolean
+            nft:
+              type: boolean
+            is_clothing:
+              type: boolean
+          additionalProperties: false
+          description: 'The short capability set.'
+          x-furni-provenance: derived
+        release_year:
+          type:
+            - integer
+            - 'null'
+          description: 'Estimate from revision and catalogue history.'
+          x-furni-provenance: derived
+        observations:
+          type: object
+          required:
+            - first_seen_at
+            - earliest_known_at
+            - earliest_known_precision
+          properties:
+            first_seen_at:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+            earliest_known_at:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+            earliest_known_precision:
+              type:
+                - string
+                - 'null'
+              enum:
+                - observed
+                - archive_capture
+                - null
+          additionalProperties: false
+          description: '`first_seen_at` is when the catalogue entry was first observed by Furni.info, up to four hours after publication. `earliest_known_at` is the earliest moment we know the item existed, and `earliest_known_precision` says how it is known: `observed` when it is our own first observation (then `earliest_known_at` = `first_seen_at`), `archive_capture` when an archive saw the item earlier (then `earliest_known_at` < `first_seen_at`). An archive capture means "existed by", never a release date; `earliest_known_at` can move earlier as earlier captures are found, never later. Both are null together when neither is held.'
+          x-furni-provenance: observed
+          x-furni-group: observations
+      additionalProperties: false
+      x-furni-groups:
+        - observations
     FurniMarket:
       type: object
       required:
@@ -43089,6 +43592,10 @@ components:
             - 'https://api.furni.info/errors/unresolvable-items'
             - 'https://api.furni.info/errors/unknown-effect'
             - 'https://api.furni.info/errors/no-wardrobe-parts'
+            - 'https://api.furni.info/errors/invalid-hand-item-id'
+            - 'https://api.furni.info/errors/unsupported-format'
+            - 'https://api.furni.info/errors/no-such-hand-item'
+            - 'https://api.furni.info/errors/no-hand-item-art'
             - 'https://api.furni.info/errors/no-art-at-size'
             - 'https://api.furni.info/errors/unknown-floor'
             - 'https://api.furni.info/errors/unknown-wall'
@@ -43169,6 +43676,21 @@ components:
         oldest_available:
           type: string
           format: date-time
+        available_directions:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 7
+          description: '404 no-hand-item-art: the directions the hand item has art for in the requested mode, ascending; [] when the mode has none.'
+        available_modes:
+          type: array
+          items:
+            type: string
+            enum:
+              - crr
+              - drk
+          description: '404 no-hand-item-art: the modes the hand item has art in at any direction (crr before drk); [] when it has none.'
         request_id:
           type: string
           pattern: '^[0-9A-Z]{26}$'
@@ -47852,6 +48374,22 @@ x-furni-errors:
     status: 422
     title: 'No wardrobe parts'
     type: 'https://api.furni.info/errors/no-wardrobe-parts'
+  invalid-hand-item-id:
+    status: 400
+    title: 'Invalid hand item id'
+    type: 'https://api.furni.info/errors/invalid-hand-item-id'
+  unsupported-format:
+    status: 400
+    title: 'Unsupported format'
+    type: 'https://api.furni.info/errors/unsupported-format'
+  no-such-hand-item:
+    status: 404
+    title: 'No such hand item'
+    type: 'https://api.furni.info/errors/no-such-hand-item'
+  no-hand-item-art:
+    status: 404
+    title: 'No hand item art'
+    type: 'https://api.furni.info/errors/no-hand-item-art'
   no-art-at-size:
     status: 422
     title: 'No art at size'

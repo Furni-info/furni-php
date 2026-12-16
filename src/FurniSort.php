@@ -18,4 +18,8 @@ enum FurniSort: string
     case ReleaseDesc = '-release';
     case Revision = 'revision';
     case RevisionDesc = '-revision';
+    /** When the catalogue entry was first observed; items with no first observation sort last. @since 1.0.0-beta.4 */
+    case FirstSeen = 'first_seen';
+    /** @since 1.0.0-beta.4 */
+    case FirstSeenDesc = '-first_seen';
 }

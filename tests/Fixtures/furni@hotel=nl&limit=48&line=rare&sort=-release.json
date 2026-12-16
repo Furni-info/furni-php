@@ -21,7 +21,12 @@
      "nft": false,
      "is_clothing": false
     },
-    "release_year": 2001
+    "release_year": 2001,
+    "observations": {
+     "first_seen_at": "2026-01-30T00:00:00Z",
+     "earliest_known_at": "2026-01-30T00:00:00Z",
+     "earliest_known_precision": "observed"
+    }
    },
    {
     "classname": "rare_elephant_statue",
@@ -37,7 +42,12 @@
      "nft": false,
      "is_clothing": false
     },
-    "release_year": 2003
+    "release_year": 2003,
+    "observations": {
+     "first_seen_at": "2026-01-30T00:00:00Z",
+     "earliest_known_at": "2026-01-30T00:00:00Z",
+     "earliest_known_precision": "observed"
+    }
    },
    {
     "classname": "rare_fountain",
@@ -53,7 +63,12 @@
      "nft": false,
      "is_clothing": false
     },
-    "release_year": 2002
+    "release_year": 2002,
+    "observations": {
+     "first_seen_at": "2026-01-30T00:00:00Z",
+     "earliest_known_at": "2026-01-30T00:00:00Z",
+     "earliest_known_precision": "observed"
+    }
    }
   ],
   "meta": {
@@ -70,7 +85,11 @@
     "default": "fact",
     "fields": {
      "capabilities": "derived",
-     "release_year": "derived"
+     "release_year": "derived",
+     "observations.earliest_known_at": "derived"
+    },
+    "groups": {
+     "observations": "observed"
     }
    },
    "availability": {

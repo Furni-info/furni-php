@@ -21,7 +21,12 @@
      "nft": false,
      "is_clothing": false
     },
-    "release_year": 2001
+    "release_year": 2001,
+    "observations": {
+     "first_seen_at": "2026-01-30T00:00:00Z",
+     "earliest_known_at": "2012-12-01T00:00:00Z",
+     "earliest_known_precision": "archive_capture"
+    }
    },
    {
     "classname": "xmas_c20_angel",
@@ -37,7 +42,12 @@
      "nft": false,
      "is_clothing": false
     },
-    "release_year": 2020
+    "release_year": 2020,
+    "observations": {
+     "first_seen_at": null,
+     "earliest_known_at": null,
+     "earliest_known_precision": null
+    }
    }
   ],
   "meta": {
@@ -54,7 +64,11 @@
     "default": "fact",
     "fields": {
      "capabilities": "derived",
-     "release_year": "derived"
+     "release_year": "derived",
+     "observations.earliest_known_at": "derived"
+    },
+    "groups": {
+     "observations": "observed"
     }
    },
    "availability": {

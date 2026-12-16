@@ -62,6 +62,27 @@ It is not a render route: no scale and no webp, one option `format(BadgeArtForma
 no art in is a 404 (never a substitution), and a known code while the API holds no art mirror is `503 unavailable` with a
 `Retry-After`. A group's composed badge code is `not-found` here (group badges are not in V1). `fetch()` reads it like a render.
 
+## Hand items
+
+`$client->render()->handItem(1)->mode(HandMode::Drink)->direction(4)->scale(3)->url()` is one hand item's own art
+(what an avatar carries or drinks) as a plain image, without an avatar: a picker's thumbnail. Ids and the modes each
+has come from `$client->handItems()`. Keyless, browser-safe, `webp` (the default) or `png`; there is no animation, so
+`format(Apng|Gif)` throws `InvalidArgumentException` before any request. `mode` is carry (`crr`, the default) or drink
+(`drk`); `direction` is `0`–`7` (default `2`) and **exact**, it never snaps to a nearby one as a furni does.
+**Since 1.0.0-beta.4.**
+
+`fetch()` adds what the server says about the art: `$image->mode()`, `$image->direction()`,
+`$image->availableDirections()` (the directions that have art in that mode) and `$image->availableModes()`.
+Unlike the avatar render, which draws nothing for an id without art, this route answers `404` so a picker can tell:
+
+- `NoSuchHandItemException` (`no-such-hand-item`): the id is not in the hand-item reference.
+- `NoHandItemArtException` (`no-hand-item-art`): the id is listed but has no art for that mode and direction. Its
+  `availableDirections()` and `availableModes()` say what to ask for instead (both from the problem body, or from the
+  `X-Available-*` headers when the answer was an error pixel). An empty `availableDirections()` means the mode has no art at all.
+- `400 invalid-hand-item-id` and `400 unsupported-format` are `BadRequestException`s with those slugs.
+
+Both 404s are `NotFoundException`s, so code that catches that keeps working.
+
 ## Fetching the bytes and headers
 
 ```php
@@ -73,7 +94,11 @@ $image->frames(); $image->isAnimated(); $image->hasAnimation(); $image->behavior
 
 Every `X-Render-*` header has a typed accessor (null when the route does not send it), and `header($name)`
 reads any other. For a room, `tileOrigin()` and `pixelOf($x, $y, $z)` do the pixel arithmetic of schemas (re-read the origin on every render: the tight crop moves it). `availableParts()` lists the sections
-an icon request can ask for, on success and on error alike.
+an icon request can ask for, on success and on error alike. A furni render of 64-px art also sends
+`canvasOrigin()` (**Since 1.0.0-beta.4**): `[x, y]`, where in the delivered image the room point lies that the item stands on as a
+floor item (output pixels, either number may be negative). To lay the image over a room render, put its top-left at
+`$room->pixelOf($x, $y, $z)` minus `canvasOrigin()` (a wall item's point lies one scaled pixel further right). It is null
+for `size=32`, `size=icon` and a `304` answer.
 
 - `fetch()` is keyless. `useKey: true` offers your key to lift the per-address first-render ceiling.
 - `ifNoneMatch: $image->etag` revalidates a copy you hold: `$image->notModified` is true and there are no bytes.

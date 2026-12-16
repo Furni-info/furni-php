@@ -21,7 +21,7 @@ use Furni\Http\Response;
  *
  * {@see answer()} routes by URL: the extension picks the format, `rare_dragonlamp` is a stateful
  * furni (states 0 and 1), `nosuchfurni` is `404 unknown-furni`, a room route carries a tile origin
- * and size, `RENDERPENDING…` as a stored-room id is `423 capture-pending`, `ratelimited` as a
+ * and size, a hand item `1` has carry and drink art and `76` carry only (`999999` is unknown), `RENDERPENDING…` as a stored-room id is `423 capture-pending`, `ratelimited` as a
  * classname is `429 rate-limit-exceeded`, and `If-None-Match` on the fixture's ETag is a `304`.
  */
 final class RenderFixtures
@@ -66,7 +66,32 @@ final class RenderFixtures
             'X-Render-State-Resolved' => is_int($state) ? (string) $state : ($state === 'idle' || $state === 'off' || $state === 'default' ? '0' : '1'),
             'X-Render-Behavior' => 'toggle', 'X-Render-Has-Animation' => 'true', 'X-Render-Animated' => $animated ? 'true' : 'false',
             'X-Render-Frames' => $animated ? '2' : '1', 'X-Render-Period-Ticks' => '8', 'X-Render-Loop-Ticks' => '16',
+            'X-Render-Canvas-Origin' => sprintf('x=%d,y=%d', 40 * $scale, -6 * $scale),
         ]);
+    }
+
+    /**
+     * A hand item: id `1` has carry and drink art in directions 0, 2, 4 and 6; id `76` has carry art in 0 and 2
+     * only; any other id is `404 no-such-hand-item`. A mode or direction without art is `404 no-hand-item-art`
+     * as the error pixel, whose `X-Available-*` headers say what exists.
+     */
+    public static function handItem(int $id, string $format = 'png', int $scale = 1, string $mode = 'crr', int $direction = 2): Response
+    {
+        $modes = match ($id) {
+            1 => ['crr' => [0, 2, 4, 6], 'drk' => [0, 2, 4, 6]],
+            76 => ['crr' => [0, 2]],
+            default => null,
+        };
+        if ($modes === null) {
+            return self::errorPixel(404, 'no-such-hand-item');
+        }
+        $directions = $modes[$mode] ?? [];
+        $available = ['X-Available-Directions' => implode(',', $directions), 'X-Available-Modes' => implode(',', array_keys($modes))];
+        if (! in_array($direction, $directions, true)) {
+            return self::errorPixel(404, 'no-hand-item-art', $available);
+        }
+
+        return self::image($format, $available + ['X-Render-Kind' => 'hand-item', 'X-Render-Scale' => (string) $scale, 'X-Render-Direction' => (string) $direction, 'X-Render-Mode' => $mode]);
     }
 
     /** An avatar: the part sections an icon request can ask for. */
@@ -135,6 +160,12 @@ final class RenderFixtures
         }
         $format = preg_match('#\.(webp|png|apng|gif)$#', $path, $m) === 1 ? $m[1] : 'webp';
         $scale = preg_match('#@(\d)x\.#', $path, $s) === 1 ? (int) $s[1] : 1;
+
+        if (preg_match('#/render/hand-item/(\d+)(?:@\dx)?\.\w+$#', $path, $h) === 1) {
+            parse_str((string) parse_url($request->url, PHP_URL_QUERY), $query);
+
+            return self::handItem((int) $h[1], $format, $scale, is_string($query['mode'] ?? null) ? $query['mode'] : 'crr', is_numeric($query['direction'] ?? null) ? (int) $query['direction'] : 2);
+        }
 
         return match (true) {
             str_contains($path, '/render/room') => self::room($format, $scale),

@@ -162,7 +162,7 @@ final class Operations
                 Param::bool('clothing'), Param::bool('wall'), Param::bool('released'),
                 Param::int('release_year'), Param::string('q'), Param::timestamp('changed_since'),
                 Param::limit(500, 50), Param::cursor(),
-                Param::sort(['classname', '-classname', 'name', '-name', 'release', '-release', 'revision', '-revision']),
+                Param::sort(['classname', '-classname', 'name', '-name', 'release', '-release', 'revision', '-revision', 'first_seen', '-first_seen']),
             ], list: true, paginated: true),
             new Operation('furni.search', 'F1', '/furni/search', keyed: true, hotel: HotelParam::Localize, params: [
                 Param::string('q', required: true), Param::hotel(), Param::enum('type', self::FURNI_TYPES), Param::limit(25, 15),

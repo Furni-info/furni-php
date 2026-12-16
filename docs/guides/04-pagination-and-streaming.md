@@ -28,6 +28,13 @@ $next = $query->page(limit: 48, cursor: $page->nextCursor);   // the same query,
 $top = $client->furni()->sortBy(FurniSort::ReleaseDesc)->take(10)->list();
 ```
 
+`FurniSort::FirstSeen` / `FirstSeenDesc` order the catalogue by when each entry was first observed (items with no first
+observation last), and every row of that list carries `$entry->observations`: `firstSeenAt`, `earliestKnownAt` and
+`earliestKnownPrecision` (`Observed`, or `ArchiveCapture` when an archive saw the item before Furni.info did), all null
+together when neither is held. `earliestKnownAt` says the item **existed by** then: it is not a release date, and it
+can move earlier, never later. The same two fields are on an item's detail (`$item->detail->observations`).
+**Since 1.0.0-beta.4.**
+
 `take(n)->list()` makes the requests needed for `n` entries, and no more. A bounded query has no
 `page()`: you asked for a count, not a page.
 

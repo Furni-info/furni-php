@@ -34,6 +34,8 @@ final readonly class FurniSummary
         /** Wire `release_year`: an estimate of the year of the item's current art (a re-exported classic reads its re-export year), not its launch year; null means older than the estimate reaches (2014) or unknown. */
         public ?int $releaseYear,
         private array $raw,
+        /** The catalogue list's `observations` group (`/furni` only); null on every other list and embed. @since 1.0.0-beta.4 */
+        public ?FurniListObservations $observations = null,
     ) {}
 
     /** @internal */
@@ -49,6 +51,7 @@ final readonly class FurniSummary
             capabilities: SummaryCapabilities::fromReader($r->object('capabilities')),
             releaseYear: $r->nullableInt('release_year'),
             raw: $r->data(),
+            observations: ($observations = $r->nullableObject('observations')) === null ? null : FurniListObservations::fromReader($observations),
         );
     }
 

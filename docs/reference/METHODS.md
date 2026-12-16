@@ -1625,6 +1625,18 @@ Also has the methods of `RenderUrl`.
 - `size(int $pixels): FurniRender` — A pixel size (server default `64`).
 - `state(StateToken|string|int $state): FurniRender` — A state id, or `idle`/`active` (aliases `off`/`default`, `on`/`toggled`); anything else is `400 invalid-state`.
 
+### HandItemRender
+
+`GET /v1/render/hand-item/{id}`: one hand item's own art as a still image, at its native size (`@1x`) or scaled `@2x`–`@4x`, without an avatar. Formats: `webp` (the default) and `png`; there is no animation. The answer's `RenderImage::mode()`, `RenderImage::availableDirections()` and `RenderImage::availableModes()` say what was drawn and what else exists.
+
+**Since 1.0.0-beta.4.**
+
+Also has the methods of `RenderUrl`.
+
+- `direction(int $direction): HandItemRender` — `0`–`7` (the server's default is `2`); exact, not snapped. **Since 1.0.0-beta.4.**
+- `format(RenderFormat $format): HandItemRender` — Hand-item art is a still: `apng` and `gif` are refused (`400 unsupported-format`). **Since 1.0.0-beta.4.**
+- `mode(HandMode $mode): HandItemRender` — Carry (`crr`, the server's default) or drink (`drk`) art. **Since 1.0.0-beta.4.**
+
 ### OutfitRender
 
 `GET /v1/render/outfit?wear=`: an outfit composed from item classnames and colours on a mannequin.
@@ -1666,6 +1678,7 @@ Render URLs (`/v1/render/*`). `$client->render()`, or `Render::at()` with no cli
 - `fetch(ImageUrl $render, bool $useKey = false, ?string $ifNoneMatch = null): RenderImage` — Fetches a render or a badge's art: the bytes plus the self-describing `X-Render-*` headers (`RenderImage`). Only needed to read those headers or the bytes; to show an image, put `RenderUrl::url()` in an `<img>`. Throws: `FurniApiException`.
 - `fetchPath(string $pathAndQuery, bool $useKey = false, ?string $ifNoneMatch = null): RenderImage` — Fetches an image route given as a path and query string, for an image proxy that receives the request as text. Guarded: only `/render/{kind}/…` and `/badges/{code}/image` GETs relative to the API root; a scheme, host, `..`, empty or encoded-slash segment, control character or fragment is an `InvalidArgumentException`, and the request goes only to the API's own origin. The query is forwarded as given (the server validates it); POST renders are not reachable (use `postedRoom()`). Otherwise exactly `fetch()`. Throws: `\InvalidArgumentException`.
 - `furni(string $classname): FurniRender`
+- `handItem(int $id): HandItemRender` — One hand item's own art (what an avatar carries or drinks), without an avatar: a picker's thumbnail. Ids and the modes each has come from `$client->handItems()`. Keyless and browser-safe like every render. **Since 1.0.0-beta.4.**
 - `outfit(WearPiece ... $pieces): OutfitRender`
 - `part(string $type, string $partId): PartRender` — A wardrobe part icon: `part('hr', 'clothing_harajukuhair_M')` or `part('hd', 'default_180_F')`.
 - `postedRoom(RoomSpec $spec): PostedRoomRender` — An ad-hoc room with the spec in a POST body (nothing stored). Send it with a fetch.
@@ -1679,8 +1692,11 @@ Render URLs (`/v1/render/*`). `$client->render()`, or `Render::at()` with no cli
 
 A fetched render: the image bytes and what the server says about them (the self-describing `X-Render-*` headers of the render API), plus the validator for revalidation. Every typed accessor is null when the header was not sent for this kind of render; `header()` reads any header.
 
+- `availableDirections(): list<int>` — `X-Available-Directions` (hand items; sent on success and on error): the directions the item has art for in the mode drawn or asked for, ascending. **Since 1.0.0-beta.4.**
+- `availableModes(): list<HandMode>` — `X-Available-Modes` (hand items; sent on success and on error): the modes the item has art in at any direction. **Since 1.0.0-beta.4.**
 - `availableParts(): array`
 - `behavior(): ?string` — `static` `ambient` `toggle` `usage` `random` `crackable` (furni).
+- `canvasOrigin(): array{int, int}|null` — `X-Render-Canvas-Origin` on a furni render of 64-px art: `[x, y]`, where in the delivered image (output pixels, so already scaled) the room point lies that the item stands on as a floor item. It is the same reference as a room render's `tileOrigin()`: to lay the image over a room render, put its top-left at `room.pixelOf(x, y, z) - canvasOrigin` (a wall item's wall point lies one scaled pixel further right). Either number may be negative, when the point lies outside the art. Null when the header was not sent: `size=32` or `icon`, a `304` answer (a `200` served from a cache does carry it), or a render that does not place its image. **Since 1.0.0-beta.4.**
 - `direction(): ?int` — Direction used after snapping to a declared one.
 - `directions(): array`
 - `format(): ?string` — `X-Render-Format`: `webp`, `png`, `apng` or `gif`.
@@ -1692,6 +1708,7 @@ A fetched render: the image bytes and what the server says about them (the self-
 - `isAnimated(): ?bool` — This response *is* animated (a static subject asked as `apng` is a single frame: false).
 - `isTruncated(): ?bool` — apng rooms: the output budget cut the loop short.
 - `loopTicks(): ?int`
+- `mode(): ?HandMode` — `X-Render-Mode` (hand items): the mode drawn, `crr` (carry) or `drk` (drink). @since 1.0.0-beta.4 **Since 1.0.0-beta.4.**
 - `notice(): ?string` — A human hint, such as to use apng for true alpha.
 - `part(): ?string` — The section an icon render drew (`hr`, `ch`, …).
 - `periodTicks(): ?int` — apng rooms: the scene's natural period in ticks.
@@ -2240,6 +2257,8 @@ class, or `FurniApiException` for any API answer. All in namespace `Furni\Except
 | `MethodNotAllowedException` | `FurniApiException` | HTTP 405, slug `method-not-allowed` | 405 method-not-allowed. |
 | `MissingApiKeyException` | `LogicException` | no API answer: raised by the SDK | A keyed operation was called on a client that has no API key. Raised locally, before any I/O. |
 | `NoArtAtSizeException` | `UnprocessableException` | slug `no-art-at-size` | 422 no-art-at-size: a furni render at a pixel `size` the item has no art for (its manifest may declare the size, but ships nothing for it). Never a scaled-down other size: ask for one of `availableSizes()`, or `size=icon`. |
+| `NoHandItemArtException` | `NotFoundException` | slug `no-hand-item-art` | 404 no-hand-item-art: the hand item is listed but has no art for the requested `mode` and `direction` (art that is only a 1×1 placeholder frame counts as absent). Ask again with one of `availableDirections()` (in the mode you asked for) or one of `availableModes()`. |
+| `NoSuchHandItemException` | `NotFoundException` | slug `no-such-hand-item` | 404 no-such-hand-item: a hand-item render for an id that is not in the hand-item reference (`$client->handItems()`): the server holds no art and no name for it. |
 | `NotAcceptableException` | `FurniApiException` | HTTP 406, slug `not-acceptable` | 406 not-acceptable: the request's Accept header excluded application/json. |
 | `NotFoundException` | `FurniApiException` | HTTP 404, slug `not-found` | 404 not-found: the entity does not exist. Nonexistence is never an availability state. Note: a deployment that does not serve an endpoint family also answers 404. |
 | `PayloadTooLargeException` | `FurniApiException` | HTTP 413, slug `payload-too-large` | 413 payload-too-large. |
@@ -2279,7 +2298,7 @@ The namespace to `use` for each public class, enum and interface. `Furni\Furni`,
 - `Furni\Data\Effects`: `Effect`
 - `Furni\Data\Events`: `Event`, `EventProvenance`, `EventState`
 - `Furni\Data\Figures`: `FigureColor`, `FigurePalette`, `FigureSet`, `FigureSetPart`, `OutfitPart`, `PartCapabilities`
-- `Furni\Data\Furni`: `Behaviours`, `BundleMembership`, `BundleMemberships`, `BundlePrice`, `Capabilities`, `CatalogInfo`, `Category`, `Dimensions`, `DropSource`, `FurniDetail`, `FurniFacts`, `FurniNameRow`, `FurniNames`, `FurniObservations`, `FurniSearchHit`, `FurniSummary`, `Ingredient`, `Line`, `ListPrice`, `LootContext`, `LootItem`, `LootPack`, `LootTable`, `Recipe`, `RecipeContext`, `RecipeValuation`, `ResolveCandidate`, `Revision`, `RevisionAssets`, `RevisionDetail`, `RevisionDiff`, `RevisionHistory`, `RevisionState`, `RevisionTransition`, `SimilarItem`, `SummaryCapabilities`, `VisualMeta`, `VisualResult`, `VisualState`, `VisualTransition`
+- `Furni\Data\Furni`: `Behaviours`, `BundleMembership`, `BundleMemberships`, `BundlePrice`, `Capabilities`, `CatalogInfo`, `Category`, `Dimensions`, `DropSource`, `FurniDetail`, `FurniFacts`, `FurniListObservations`, `FurniNameRow`, `FurniNames`, `FurniObservations`, `FurniSearchHit`, `FurniSummary`, `Ingredient`, `Line`, `ListPrice`, `LootContext`, `LootItem`, `LootPack`, `LootTable`, `Recipe`, `RecipeContext`, `RecipeValuation`, `ResolveCandidate`, `Revision`, `RevisionAssets`, `RevisionDetail`, `RevisionDiff`, `RevisionHistory`, `RevisionState`, `RevisionTransition`, `SimilarItem`, `SummaryCapabilities`, `VisualMeta`, `VisualResult`, `VisualState`, `VisualTransition`
 - `Furni\Data\Groups`: `GroupCounts`, `GroupDetail`, `GroupMember`, `GroupObservations`, `GroupSearchHit`, `GroupSummary`, `ResolvedGroup`
 - `Furni\Data\HandItems`: `HandItem`
 - `Furni\Data\Hotels`: `HotelActivity`, `HotelLane`, `HotelMarket`, `HotelPopulation`, `HotelSummary`, `PresenceOnline`, `PresencePoint`, `PresenceRooms`, `PresenceSnapshot`
@@ -2292,10 +2311,10 @@ The namespace to `use` for each public class, enum and interface. `Furni\Furni`,
 - `Furni\Data\Shop`: `LimitedStock`, `ShopLimited`, `ShopOffer`, `ShopPage`, `ShopPageDetail`, `ShopPageRef`, `ShopPages`, `ShopPresenceInterval`, `ShopPrice`, `ShopProduct`
 - `Furni\Data\Users`: `BadgeAchievement`, `FriendEntry`, `GroupMembership`, `Outfit`, `OutfitValuation`, `ResolvedUser`, `Session`, `UserAchievement`, `UserBadge`, `UserCard`, `UserCollected`, `UserCounts`, `UserObservations`, `UserPresence`, `UserProfile`, `UserProgression`, `UserRef`, `UserSearchHit`, `WardrobeItem`
 - `Furni\Diagnostics`: `RepeatedRequests`
-- `Furni\Enums`: `Acquisition`, `ActivityClass`, `AsOfKind`, `AvailabilityReason`, `AvailabilityState`, `BadgeImageFormat`, `BadgeImageState`, `BadgeMatchedOn`, `CadenceClass`, `ChangelogKind`, `CoverageState`, `DatasetHealth`, `DealConfidence`, `DealSort`, `EffectKind`, `Emptiness`, `EntryKind`, `EventSort`, `EventType`, `FurniType`, `Gender`, `GroupType`, `HandMode`, `HealthStatus`, `HistoryPeriod`, `HistoryResolution`, `HistorySource`, `LootSource`, `MarketEventType`, `MatchedOn`, `MoveDirection`, `MoverWindow`, `OutfitTotalReason`, `PointType`, `PopularityLabel`, `PresenceBucket`, `PresenceTracking`, `PriceState`, `ProductKind`, `PromoColorMethod`, `ProvenanceKind`, `RarityTier`, `RefKind`, `RevisionSource`, `SearchKind`, `ShopCurrency`, `TimingBasis`, `TransitionKind`, `UserGroup`, `VisualBehaviour`, `VolumeBy`
+- `Furni\Enums`: `Acquisition`, `ActivityClass`, `AsOfKind`, `AvailabilityReason`, `AvailabilityState`, `BadgeImageFormat`, `BadgeImageState`, `BadgeMatchedOn`, `CadenceClass`, `ChangelogKind`, `CoverageState`, `DatasetHealth`, `DealConfidence`, `DealSort`, `EarliestKnownPrecision`, `EffectKind`, `Emptiness`, `EntryKind`, `EventSort`, `EventType`, `FurniType`, `Gender`, `GroupType`, `HandMode`, `HealthStatus`, `HistoryPeriod`, `HistoryResolution`, `HistorySource`, `LootSource`, `MarketEventType`, `MatchedOn`, `MoveDirection`, `MoverWindow`, `OutfitTotalReason`, `PointType`, `PopularityLabel`, `PresenceBucket`, `PresenceTracking`, `PriceState`, `ProductKind`, `PromoColorMethod`, `ProvenanceKind`, `RarityTier`, `RefKind`, `RevisionSource`, `SearchKind`, `ShopCurrency`, `TimingBasis`, `TransitionKind`, `UserGroup`, `VisualBehaviour`, `VolumeBy`
 - `Furni\Erasures`: `ErasedSubjects`, `ErasureCursor`, `ErasureNotice`, `ErasureRetentionExceeded`, `ErasureSyncInterrupted`, `ErasureSyncResult`, `ErasuresQuery`, `InMemoryErasedSubjects`
 - `Furni\Events`: `AttemptFinished`, `Event`, `Events`, `RepeatedRequestDetected`, `RequestFailed`, `RequestFinished`, `RetryScheduled`
-- `Furni\Exceptions`: `AmbiguousIdentifierException`, `BadRequestException`, `CapturePendingException`, `ConfigurationException`, `DataUnavailableException`, `DeadlineExceededException`, `FanOutLimitException`, `ForbiddenException`, `ForbiddenOriginException`, `FurniApiException`, `FurniException`, `HotelContextRequiredException`, `InvalidCursorException`, `InvalidCustomIdException`, `InvalidMetaException`, `InvalidParameterException`, `InvalidSpecException`, `MetaTooLargeException`, `MethodNotAllowedException`, `MissingApiKeyException`, `NoArtAtSizeException`, `NotAcceptableException`, `NotFoundException`, `PayloadTooLargeException`, `PrivateProfileException`, `Problem`, `QuotaExceededException`, `RateLimitExceededException`, `RelationNotApplicableException`, `RelationNotLoadedException`, `RetryableException`, `SceneTooLargeException`, `SecretKeyRequiredException`, `ServerException`, `SnapshotUnstableException`, `StreamConsumedException`, `SuspendedException`, `TemporarilyUnavailableException`, `TooManyItemsException`, `TooManyWallItemsException`, `TransportException`, `UnauthorizedException`, `UnexpectedResponseException`, `UnknownLandscapeException`, `UnknownParameterException`, `UnprocessableException`
+- `Furni\Exceptions`: `AmbiguousIdentifierException`, `BadRequestException`, `CapturePendingException`, `ConfigurationException`, `DataUnavailableException`, `DeadlineExceededException`, `FanOutLimitException`, `ForbiddenException`, `ForbiddenOriginException`, `FurniApiException`, `FurniException`, `HotelContextRequiredException`, `InvalidCursorException`, `InvalidCustomIdException`, `InvalidMetaException`, `InvalidParameterException`, `InvalidSpecException`, `MetaTooLargeException`, `MethodNotAllowedException`, `MissingApiKeyException`, `NoArtAtSizeException`, `NoHandItemArtException`, `NoSuchHandItemException`, `NotAcceptableException`, `NotFoundException`, `PayloadTooLargeException`, `PrivateProfileException`, `Problem`, `QuotaExceededException`, `RateLimitExceededException`, `RelationNotApplicableException`, `RelationNotLoadedException`, `RetryableException`, `SceneTooLargeException`, `SecretKeyRequiredException`, `ServerException`, `SnapshotUnstableException`, `StreamConsumedException`, `SuspendedException`, `TemporarilyUnavailableException`, `TooManyItemsException`, `TooManyWallItemsException`, `TransportException`, `UnauthorizedException`, `UnexpectedResponseException`, `UnknownLandscapeException`, `UnknownParameterException`, `UnprocessableException`
 - `Furni\Execution`: `Attempt`, `CostBasis`, `CostEstimate`, `ExecutionReport`, `ExecutionStep`, `FanOutPhase`, `Plan`, `PlannedRelation`, `PlannedRequest`
 - `Furni\Feeds`: `EventCorrected`, `EventRetracted`, `Feed`, `FeedAttribution`, `FeedCaughtUp`, `FeedCheckpoint`, `FeedCheckpointed`, `FeedPoll`, `FeedRecovered`, `FeedStart`, `FeedUnavailable`, `Follow`
 - `Furni\Http`: `AsyncTransport`, `Deprecation`, `GuzzleTransport`, `Headers`, `Request`, `Response`, `ResponseInfo`, `TransferTimings`, `Transport`
@@ -2324,7 +2343,7 @@ The namespace to `use` for each public class, enum and interface. `Furni\Furni`,
 - `Furni\Query\Shop`: `BoundedShopHistoryQuery`, `BoundedShopLimitedQuery`, `BoundedShopOffersQuery`, `ShopHistoryQuery`, `ShopLimitedQuery`, `ShopOffersQuery`, `ShopPageQuery`, `ShopPagesQuery`
 - `Furni\Query\Users`: `BoundedFriendsQuery`, `BoundedUserAchievementsQuery`, `BoundedUserBadgesQuery`, `BoundedUserGroupsQuery`, `BoundedUserRoomsQuery`, `BoundedWardrobeQuery`, `FriendsQuery`, `OutfitQuery`, `PresenceQuery`, `UserAchievementsQuery`, `UserBadgesQuery`, `UserGroupsQuery`, `UserRoomsQuery`, `UserScope`, `WardrobeQuery`
 - `Furni\RateLimit`: `LegacyDailyLimit`, `RateLimitLayer`, `RateLimitSnapshot`, `RateLimitState`
-- `Furni\Render`: `Action`, `AvatarRender`, `BadgeArt`, `BadgeArtFormat`, `ClothingRender`, `FurniRender`, `Gender`, `Gesture`, `GifAlpha`, `ImageUrl`, `Mannequin`, `OutfitRender`, `PartRender`, `PostedRoomRender`, `Render`, `RenderFormat`, `RenderImage`, `RenderUrl`, `RoomRender`, `RoomTexture`, `ShowcaseRender`, `StateToken`, `StoredRoomRender`, `UserRender`, `WearColor`, `WearPiece`
+- `Furni\Render`: `Action`, `AvatarRender`, `BadgeArt`, `BadgeArtFormat`, `ClothingRender`, `FurniRender`, `Gender`, `Gesture`, `GifAlpha`, `HandItemRender`, `ImageUrl`, `Mannequin`, `OutfitRender`, `PartRender`, `PostedRoomRender`, `Render`, `RenderFormat`, `RenderImage`, `RenderUrl`, `RoomRender`, `RoomTexture`, `ShowcaseRender`, `StateToken`, `StoredRoomRender`, `UserRender`, `WearColor`, `WearPiece`
 - `Furni\Render\Composed`: `ComposedRoom`, `ComposedRoomSaved`, `ComposedRooms`
 - `Furni\Render\Room`: `AreaHide`, `FloorItem`, `RoomSpec`, `WallItem`
 - `Furni\Resources`: `FiguresResource`, `GroupsResource`, `LeaderboardsResource`, `MarketResource`, `MetaResource`, `RoomsResource`, `ShopResource`, `UsersResource`
@@ -2380,6 +2399,7 @@ stand-in for a value it does not know yet; it is never sent and is left out of t
 - `DatasetHealth`: `Ok = 'ok'`, `Stale = 'stale'`, `Unavailable = 'unavailable'`
 - `DealConfidence`: `Low = 'low'`, `Medium = 'medium'`, `High = 'high'`
 - `DealSort`: `DiscountDesc = '-discount'`, `CurrentPrice = 'current_price'`, `SoldCount30dDesc = '-sold_count_30d'`
+- `EarliestKnownPrecision`: `Observed = 'observed'`, `ArchiveCapture = 'archive_capture'`
 - `EffectKind`: `Effect = 'fx'`, `Dance = 'dance'`
 - `Emptiness`: `KnownEmpty = 'known_empty'`, `Indeterminate = 'indeterminate'`
 - `EntryKind`: `Group = 'group'`, `Listing = 'listing'`
@@ -2389,7 +2409,7 @@ stand-in for a value it does not know yet; it is never sent and is left out of t
 - `Feed`: `MarketEvents = 'market_events'`, `Activity = 'activity'`
 - `FriendSort`: `Name = 'name'`, `SinceDesc = '-since'`, `Since = 'since'`
 - `FurniData`: `Details = 'details'`, `Names = 'names'`, `Revisions = 'revisions'`, `Recipes = 'recipes'`, `Bundles = 'bundles'`, `Loot = 'loot'`, `Clothing = 'clothing'`, `Market = 'market'`
-- `FurniSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`, `Revision = 'revision'`, `RevisionDesc = '-revision'`
+- `FurniSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`, `Revision = 'revision'`, `RevisionDesc = '-revision'`, `FirstSeen = 'first_seen'`, `FirstSeenDesc = '-first_seen'`
 - `FurniType`: `Floor = 'floor'`, `Wall = 'wall'`, `Clothing = 'clothing'`, `Effect = 'effect'`, `Badge = 'badge'`, `Pet = 'pet'`, `Other = 'other'`
 - `Gender`: `Male = 'M'`, `Female = 'F'`, `Unisex = 'U'`
 - `Gesture`: `Smile = 'sml'`, `Sad = 'sad'`, `Angry = 'agr'`, `Surprised = 'srp'`, `Speak = 'spk'`, `Eyeblink = 'eyb'`

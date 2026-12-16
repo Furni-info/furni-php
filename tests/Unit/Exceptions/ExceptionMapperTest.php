@@ -61,6 +61,8 @@ final class ExceptionMapperTest extends TestCase
             [401, 'unauthorized', UnauthorizedException::class],
             [403, 'suspended', SuspendedException::class],
             [409, 'ambiguous-identifier', AmbiguousIdentifierException::class],
+            [404, 'no-such-hand-item', \Furni\Exceptions\NoSuchHandItemException::class],
+            [404, 'no-hand-item-art', \Furni\Exceptions\NoHandItemArtException::class],
             [422, 'no-art-at-size', NoArtAtSizeException::class],
             [422, 'scene-too-large', SceneTooLargeException::class],
             [422, 'unknown-landscape', UnknownLandscapeException::class],
@@ -112,9 +114,9 @@ final class ExceptionMapperTest extends TestCase
         self::assertSame($status, $e->status());
     }
 
-    public function test_the_registry_has_56_slugs(): void
+    public function test_the_registry_has_58_slugs(): void
     {
-        self::assertCount(56, iterator_to_array(self::registry()));
+        self::assertCount(58, iterator_to_array(self::registry()));
     }
 
     public function test_problem_and_request_id_are_preserved(): void

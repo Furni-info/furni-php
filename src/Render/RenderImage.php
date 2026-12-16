@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Furni\Render;
 
+use Furni\Enums\HandMode;
 use Furni\Http\Headers;
 
 /**
@@ -119,6 +120,64 @@ final readonly class RenderImage
     public function hotel(): ?string
     {
         return $this->header('X-Data-Hotel');
+    }
+
+    /** `X-Render-Mode` (hand items): the mode drawn, `crr` (carry) or `drk` (drink). @since 1.0.0-beta.4 */
+    public function mode(): ?HandMode
+    {
+        $mode = $this->header('X-Render-Mode');
+
+        return $mode === null ? null : HandMode::fromWire(strtolower(trim($mode)));
+    }
+
+    /**
+     * `X-Available-Directions` (hand items; sent on success and on error): the directions the item has art
+     * for in the mode drawn or asked for, ascending.
+     *
+     * @since 1.0.0-beta.4
+     *
+     * @return list<int>
+     */
+    public function availableDirections(): array
+    {
+        $directions = $this->ints('X-Available-Directions');
+        sort($directions);
+
+        return $directions;
+    }
+
+    /**
+     * `X-Available-Modes` (hand items; sent on success and on error): the modes the item has art in at any direction.
+     *
+     * @since 1.0.0-beta.4
+     *
+     * @return list<HandMode>
+     */
+    public function availableModes(): array
+    {
+        return array_map(static fn(string $m): HandMode => HandMode::fromWire(strtolower($m)), self::tokens($this->header('X-Available-Modes')));
+    }
+
+    /**
+     * `X-Render-Canvas-Origin` on a furni render of 64-px art: `[x, y]`, where in the delivered image (output
+     * pixels, so already scaled) the room point lies that the item stands on as a floor item. It is the same
+     * reference as a room render's {@see tileOrigin()}: to lay the image over a room render, put its top-left at
+     * `room.pixelOf(x, y, z) - canvasOrigin` (a wall item's wall point lies one scaled pixel further right). Either
+     * number may be negative, when the point lies outside the art. Null when the header was not sent: `size=32`
+     * or `icon`, a `304` answer (a `200` served from a cache does carry it), or a render that does not place its image.
+     *
+     * @since 1.0.0-beta.4
+     *
+     * @return array{int, int}|null
+     */
+    public function canvasOrigin(): ?array
+    {
+        $v = $this->header('X-Render-Canvas-Origin');
+        if ($v === null || preg_match('/^\s*x=(-?\d+),\s*y=(-?\d+)\s*$/', $v, $m) !== 1) {
+            return null;
+        }
+
+        return [(int) $m[1], (int) $m[2]];
     }
 
     /** @return array{int, int}|null room plan size in tiles: [width, length] */

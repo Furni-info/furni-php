@@ -60,6 +60,8 @@
    },
    "observations": {
     "first_seen_at": "2026-01-30T00:00:00Z",
+    "earliest_known_at": "2026-01-30T00:00:00Z",
+    "earliest_known_precision": "observed",
     "revision_count": 1,
     "latest_revision_at": null
    },
@@ -90,7 +92,8 @@
     "fields": {
      "capabilities": "derived",
      "catalog.acquisition": "derived",
-     "catalog.release_year": "derived"
+     "catalog.release_year": "derived",
+     "observations.earliest_known_at": "derived"
     }
    },
    "availability": {

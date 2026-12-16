@@ -29,6 +29,8 @@ final class ExceptionMapper
         'forbidden-origin' => ForbiddenOriginException::class,
         'private-profile' => PrivateProfileException::class,
         'not-found' => NotFoundException::class,
+        'no-such-hand-item' => NoSuchHandItemException::class,
+        'no-hand-item-art' => NoHandItemArtException::class,
         'method-not-allowed' => MethodNotAllowedException::class,
         'not-acceptable' => NotAcceptableException::class,
         'payload-too-large' => PayloadTooLargeException::class,

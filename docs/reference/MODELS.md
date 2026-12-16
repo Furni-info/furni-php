@@ -820,6 +820,18 @@ The `facts` group: what the item's own asset declarations say (schema 06).
 | `specialType` | `?int` | Wire `special_type`. |
 | `logicType` | `?string` | Wire `logic_type`. |
 
+### FurniListObservations
+
+The `observations` group on a row of the catalogue list (`/furni`): the same three fields as {@see FurniObservations}, each null when Furni.info holds neither a first observation nor an archive capture of the item (the three are null together). Neither time is a release date: `earliestKnownAt` says the item **existed by** then, and it can move earlier, never later.
+
+Since 1.0.0-beta.4.
+
+| field | type | |
+|---|---|---|
+| `firstSeenAt` | `?DateTimeImmutable` | Wire `first_seen_at`: when the catalogue entry was first observed, up to four hours after publication. |
+| `earliestKnownAt` | `?DateTimeImmutable` | Wire `earliest_known_at`. |
+| `earliestKnownPrecision` | `?EarliestKnownPrecision` | Wire `earliest_known_precision`. |
+
 ### FurniNameRow
 
 One hotel's localization of an item. Every value may be null: the hotel carries the item but has no numeric id, name or description for it, or the localization's confirmation time is unknown (`observedAt` is nullable in the implementation; item 4).
@@ -846,13 +858,15 @@ An item's name, description and numeric id on every hotel that carries it (`/fur
 
 ### FurniObservations
 
-The `observations` group (observed, not published). `firstSeenAt` is when the catalogue entry first entered Furni.info's catalogue, up to four hours after publication, not the item's release. `latestRevisionAt` is null when no revision time is known.
+The `observations` group (observed, not published). `firstSeenAt` is when the catalogue entry first entered Furni.info's catalogue, up to four hours after publication, not the item's release. `latestRevisionAt` is null when no revision time is known. `earliestKnownAt` is the earliest moment Furni.info knows the item existed (an archive may have seen it before Furni.info did; see `earliestKnownPrecision`): never a release date, and it can move earlier, never later.
 
 | field | type | |
 |---|---|---|
 | `firstSeenAt` | `DateTimeImmutable` | Wire `first_seen_at`. |
 | `revisionCount` | `int` | Wire `revision_count`. |
 | `latestRevisionAt` | `?DateTimeImmutable` | Wire `latest_revision_at`. |
+| `earliestKnownAt` | `?DateTimeImmutable` | Wire `earliest_known_at`; null when unknown. @since 1.0.0-beta.4 |
+| `earliestKnownPrecision` | `?EarliestKnownPrecision` | Wire `earliest_known_precision`; null with `earliestKnownAt`. @since 1.0.0-beta.4 |
 
 ### FurniSearchHit
 
@@ -881,6 +895,7 @@ A catalogue entry as lists and searches return it (schema 06 FurniSummary).
 | `line` | `?string` | The furniline, or null. |
 | `capabilities` | `SummaryCapabilities` |  |
 | `releaseYear` | `?int` | Wire `release_year`: an estimate of the year of the item's current art (a re-exported classic reads its re-export year), not its launch year; null means older than the estimate reaches (2014) or unknown. |
+| `observations` | `?FurniListObservations` | The catalogue list's `observations` group (`/furni` only); null on every other list and embed. @since 1.0.0-beta.4 |
 
 ### Ingredient
 
@@ -2726,6 +2741,7 @@ One item found by enumeration: a catalogue page or stream, `take(n)->list()`, `f
 
 | field | type | |
 |---|---|---|
+| `observations` | `?FurniListObservations` | The catalogue list's `observations` group (`/furni`, `sort=first_seen`); null on every other list. @since 1.0.0-beta.4 |
 | `summary` | `FurniSummary` |  |
 | `discoveredAt` | `?DateTimeImmutable` | Upcoming entries only (wire `discovered_at`): when the catalogue entry was first observed. |
 | `colorCount` | `?int` | Upcoming entries only (wire `color_count`): stack-marker colour variants (`classname*N`). |

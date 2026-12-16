@@ -81,6 +81,8 @@ generated from the code, so it lists every one:
 | `MethodNotAllowedException` | `FurniApiException` | HTTP 405, slug `method-not-allowed` | 405 method-not-allowed. |
 | `MissingApiKeyException` | `LogicException` | no API answer: raised by the SDK | A keyed operation was called on a client that has no API key. Raised locally, before any I/O. |
 | `NoArtAtSizeException` | `UnprocessableException` | slug `no-art-at-size` | 422 no-art-at-size: a furni render at a pixel `size` the item has no art for (its manifest may declare the size, but ships nothing for it). Never a scaled-down other size: ask for one of `availableSizes()`, or `size=icon`. |
+| `NoHandItemArtException` | `NotFoundException` | slug `no-hand-item-art` | 404 no-hand-item-art: the hand item is listed but has no art for the requested `mode` and `direction` (art that is only a 1×1 placeholder frame counts as absent). Ask again with one of `availableDirections()` (in the mode you asked for) or one of `availableModes()`. |
+| `NoSuchHandItemException` | `NotFoundException` | slug `no-such-hand-item` | 404 no-such-hand-item: a hand-item render for an id that is not in the hand-item reference (`$client->handItems()`): the server holds no art and no name for it. |
 | `NotAcceptableException` | `FurniApiException` | HTTP 406, slug `not-acceptable` | 406 not-acceptable: the request's Accept header excluded application/json. |
 | `NotFoundException` | `FurniApiException` | HTTP 404, slug `not-found` | 404 not-found: the entity does not exist. Nonexistence is never an availability state. Note: a deployment that does not serve an endpoint family also answers 404. |
 | `PayloadTooLargeException` | `FurniApiException` | HTTP 413, slug `payload-too-large` | 413 payload-too-large. |

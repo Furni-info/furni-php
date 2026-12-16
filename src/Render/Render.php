@@ -45,6 +45,17 @@ final class Render
         return new FurniRender($this->baseUrl, $classname);
     }
 
+    /**
+     * One hand item's own art (what an avatar carries or drinks), without an avatar: a picker's thumbnail.
+     * Ids and the modes each has come from `$client->handItems()`. Keyless and browser-safe like every render.
+     *
+     * @since 1.0.0-beta.4
+     */
+    public function handItem(int $id): HandItemRender
+    {
+        return new HandItemRender($this->baseUrl, $id);
+    }
+
     /** One item presented in an auto-built room. */
     public function showcase(string $classname): ShowcaseRender
     {

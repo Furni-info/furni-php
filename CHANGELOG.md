@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added `$client->render()->handItem($id)` (`HandItemRender`): `GET /v1/render/hand-item/{id}[@Nx].{png|webp}`, one hand item's own art without an avatar. `mode(HandMode)`, `direction(0–7)` (exact, never snapped), `scale()`, `format()` (`webp` or `png`; `apng` and `gif` throw before any request) and `cacheBuster()`, keyless and browser-safe. `fetch()` exposes `RenderImage::mode()`, `availableDirections()` and `availableModes()`, and `fetchPath()` accepts the route.
+- Added `NoSuchHandItemException` (`no-such-hand-item`) and `NoHandItemArtException` (`no-hand-item-art`, with `availableDirections()` and `availableModes()` read from the problem body or from the `X-Available-*` headers of an error pixel). Both extend `NotFoundException`, which is no longer `final`. `invalid-hand-item-id` and `unsupported-format` are `BadRequestException`s with those slugs.
+- Added `FurniSort::FirstSeen` and `FirstSeenDesc` for the catalogue list. Each row of `/furni` has `FurniEntry::$observations` (`FurniListObservations`: `firstSeenAt`, `earliestKnownAt` and `earliestKnownPrecision`, all null together when neither is held), and `FurniSummary::$observations` is null on every other list. An item's detail `FurniObservations` gains `earliestKnownAt` and `earliestKnownPrecision` (`EarliestKnownPrecision`: `Observed`, `ArchiveCapture`). `earliestKnownAt` says the item existed by then; it is not a release date.
+- Added `RenderImage::canvasOrigin()`: `X-Render-Canvas-Origin` on furni renders of 64-px art, `[x, y]` in output pixels (either may be negative; null for other sizes and for a `304`).
+- Hourly history with `period=all` needs no change: `HistoryPeriod::All` already exists.
+- Changed the test fixtures: `/furni` and furni detail fixtures carry the observation fields, and `RenderFixtures` serves hand items (`1` has carry and drink art, `76` carry only, anything else is unknown) and a canvas origin on furni renders.
+
 ## 1.0.0-beta.3 — 2026-12-16
 
 The guides and the method reference mark each feature added since 1.0.0-beta.2 **Since 1.0.0-beta.3**. The contract is pinned to the live release.
