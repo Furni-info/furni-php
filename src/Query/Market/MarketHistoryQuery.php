@@ -40,6 +40,10 @@ use Furni\Results\Page;
  * - `KnownEmpty` (`NoActivityInWindow`), daily only: no sales in the window, a fact about it. An
  *   hourly answer with no points is always `HourlyNotObserved` instead.
  *
+ * Freshness: with `Hourly`, `meta()->freshness->asOf` is the end of the item's newest hour in the window, and
+ * `nextExpectedAt` is when the hourly feed's next closed hour should land (about three hours and a quarter after
+ * it closes): an estimate for the dataset, not the item, so a quiet item is not late for missing it.
+ *
  * Page sizes 1–2000 (default 400).
  *
  * @extends PaginatedQuery<HistoryPoint>

@@ -107,6 +107,14 @@ for `size=32`, `size=icon` and a `304` answer.
 - Errors are the usual typed exceptions. An image route may answer an error as a 1×1 pixel; the `X-Error`
   slug is always there, and the SDK builds the exception from it. `429 rate-limit-exceeded` applies only to
   URLs needing a **new** render (cached ones keep serving, 304s and hits cost nothing).
+- **Room limits** (**Since 1.0.0-beta.4**). An ad-hoc room render (`room($spec)`, `postedRoom($spec)`) obeys the
+  same RoomSpec limits as `composedRooms()->create()`: at most 2,000 floor items (`TooManyItemsException`), 500
+  wall items (`TooManyWallItemsException`) and a plan of at most 72 rows of 72 tiles (`InvalidSpecException`),
+  all `422`. `create()` checks all three before it sends; `fetch()` and a browser get the answer from the
+  server. Only **one** room render that is not already cached runs at a time per address: a second miss
+  from the same address while one runs is `RateLimitExceededException` (`429`, `layer()` `ip`) with
+  `retryAfter()` of 5 seconds. Cached renders and 304s never take that turn, so a page of repeat room
+  images is unaffected; only a burst of brand-new rooms from one address queues behind itself.
   `CapturePendingException` (423) is retryable: `retryAfter()`.
 
 Tests: `Testing\RenderFixtures::answer(...)` as a `MockTransport` handler serves tiny valid images in every format
@@ -145,7 +153,7 @@ $client->composedRooms()->delete($saved->room->id);
   place (create a variant, get a new id). Other apps can store the identical spec; the public render URL
   stays valid while any app holds a claim.
 - `create()` costs 3. The documented limits are **checked first**, so a wasted cost-3 call never happens:
-  body 512 KB, 2,000 floor items, 500 wall items, `meta` 2 KB and a JSON object, `custom_id` 1–64 of
+  body 512 KB, 2,000 floor items, 500 wall items, a plan of at most 72 rows of 72 tiles (`InvalidSpecException`), `meta` 2 KB and a JSON object, `custom_id` 1–64 of
   `A-Za-z0-9_.:-`. A violation throws the same exception the server's answer would (`TooManyItemsException`,
   `TooManyWallItemsException`, `MetaTooLargeException`, `InvalidMetaException`, `InvalidCustomIdException`,
   `PayloadTooLargeException`); the message says it was checked locally. The server stays authoritative.

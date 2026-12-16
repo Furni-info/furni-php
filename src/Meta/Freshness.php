@@ -14,7 +14,8 @@ use Furni\Hydration\Reader;
  *
  * `asOf` is when Furni.info actually **observed** the data. It is not the request time, not when
  * the response was generated, and not when this SDK cached it. Stale data can legitimately be
- * served; availability then says `stale`.
+ * served; availability then says `stale`. `nextExpectedAt` is `asOf` plus `cadenceSeconds` unless the
+ * resource documents its own estimate (hourly market history: when the feed's next closed hour lands).
  */
 final readonly class Freshness
 {

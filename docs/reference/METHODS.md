@@ -2252,7 +2252,7 @@ class, or `FurniApiException` for any API answer. All in namespace `Furni\Except
 | `InvalidCustomIdException` | `UnprocessableException` | slug `invalid-custom-id` | 422 invalid-custom-id: a composed room's custom_id must be 1–64 characters from A-Z, a-z, 0-9, underscore, dot, colon and hyphen |
 | `InvalidMetaException` | `UnprocessableException` | slug `invalid-meta` | 422 invalid-meta: a composed room's meta is not a JSON object. |
 | `InvalidParameterException` | `BadRequestException` | slug `invalid-parameter` | 400 invalid-parameter: a parameter has an invalid value; `param()` names it. |
-| `InvalidSpecException` | `UnprocessableException` | slug `invalid-spec` | 422 invalid-spec: e.g. figure encoding found nothing encodable. |
+| `InvalidSpecException` | `UnprocessableException` | slug `invalid-spec` | 422 invalid-spec: e.g. figure encoding found nothing encodable, or a room plan of more than 72 rows or a row of more than 72 tiles. |
 | `MetaTooLargeException` | `UnprocessableException` | slug `meta-too-large` | 422 meta-too-large: a composed room's meta is over 2 KB. |
 | `MethodNotAllowedException` | `FurniApiException` | HTTP 405, slug `method-not-allowed` | 405 method-not-allowed. |
 | `MissingApiKeyException` | `LogicException` | no API answer: raised by the SDK | A keyed operation was called on a client that has no API key. Raised locally, before any I/O. |
@@ -2274,8 +2274,8 @@ class, or `FurniApiException` for any API answer. All in namespace `Furni\Except
 | `StreamConsumedException` | `LogicException` | no API answer: raised by the SDK | A `Stream` was iterated a second time. A stream is a single pass over live pages: once iteration has started (even if it was stopped early) it cannot be rewound, because replaying would silently repeat requests. Ask the query for a new stream to start again: `$query->stream()`; queries are immutable and reusable. |
 | `SuspendedException` | `ForbiddenException` | slug `suspended` | 403 suspended: the key or app is suspended; the detail carries the reason and the appeal path. |
 | `TemporarilyUnavailableException` | `ServerException` | HTTP 503, slug `temporarily-unavailable` | 503 temporarily-unavailable: the data cannot be served right now. `retryAfter()` says when the server suggests trying again. |
-| `TooManyItemsException` | `UnprocessableException` | slug `too-many-items` | 422 too-many-items: a composed room holds at most 2,000 floor items. |
-| `TooManyWallItemsException` | `UnprocessableException` | slug `too-many-wall-items` | 422 too-many-wall-items: a composed room holds at most 500 wall items. |
+| `TooManyItemsException` | `UnprocessableException` | slug `too-many-items` | 422 too-many-items: a RoomSpec holds at most 2,000 floor items (a composed room or an ad-hoc room render). |
+| `TooManyWallItemsException` | `UnprocessableException` | slug `too-many-wall-items` | 422 too-many-wall-items: a RoomSpec holds at most 500 wall items (a composed room or an ad-hoc room render). |
 | `TransportException` | `RuntimeException` | no API answer: raised by the SDK | The request never produced an HTTP response: DNS, connect, TLS, timeout or connection reset. Safe to retry for idempotent operations (every operation is an idempotent GET). |
 | `UnauthorizedException` | `FurniApiException` | HTTP 401, slug `unauthorized` | 401 unauthorized: the API key is missing, malformed, revoked or expired. |
 | `UnexpectedResponseException` | `RuntimeException` | no API answer: raised by the SDK | The server answered, but not with something the Furni.info contract allows: an HTML page (for example an access proxy's login page), a redirect, malformed JSON, or JSON that is missing fields the contract makes required. The full response is available for diagnosis. |

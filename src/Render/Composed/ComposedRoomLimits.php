@@ -30,6 +30,9 @@ final class ComposedRoomLimits
 
     public const META_BYTES = 2048;
 
+    /** Rows in a plan, and tiles in a row. */
+    public const PLAN = 72;
+
     /** @param array<array-key, mixed>|null $meta */
     public static function check(RoomSpec $spec, ?string $customId, ?array $meta, string $body): void
     {
@@ -52,6 +55,10 @@ final class ComposedRoomLimits
         }
         if (strlen($body) > self::BODY_BYTES) {
             throw self::local(413, 'payload-too-large', 'The request body is at most 512 KB.');
+        }
+        $rows = preg_split('/\r\n|\r|\n/', rtrim($spec->plan, "\r\n")) ?: [];
+        if (count($rows) > self::PLAN || max(array_map('strlen', $rows) ?: [0]) > self::PLAN) {
+            throw self::local(422, 'invalid-spec', 'plan: at most 72 rows of at most 72 tiles.');
         }
     }
 

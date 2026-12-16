@@ -153,6 +153,8 @@ final class ComposedRoomsTest extends TestCase
         yield 'an empty custom id' => [$base, '', null, InvalidCustomIdException::class];
         yield 'meta over 2 KB' => [$base, null, ['k' => str_repeat('a', 2049)], MetaTooLargeException::class];
         yield 'meta that is a list' => [$base, null, ['a', 'b'], InvalidMetaException::class];
+        yield '73 plan rows' => [RoomSpec::plan(array_fill(0, 73, '0')), null, null, \Furni\Exceptions\InvalidSpecException::class];
+        yield 'a plan row of 73 tiles' => [RoomSpec::plan(str_repeat('0', 73)), null, null, \Furni\Exceptions\InvalidSpecException::class];
         yield 'a body over 512 KB' => [RoomSpec::plan(str_repeat('0', 600000)), null, null, PayloadTooLargeException::class];
     }
 
@@ -178,7 +180,7 @@ final class ComposedRoomsTest extends TestCase
     {
         $t = new MockTransport();
         $t->push(self::json(201, self::room()));
-        $spec = RoomSpec::plan('x0')->withItem(...array_fill(0, 2000, new FloorItem('a', 0, 0)))->withWallItem(...array_fill(0, 500, new WallItem('a', ':w=1,1 l=1,1 l')));
+        $spec = RoomSpec::plan(array_fill(0, 72, str_repeat('0', 72)))->withItem(...array_fill(0, 2000, new FloorItem('a', 0, 0)))->withWallItem(...array_fill(0, 500, new WallItem('a', ':w=1,1 l=1,1 l')));
         $this->client($t)->composedRooms()->create($spec, str_repeat('a', 64), ['k' => str_repeat('a', 2048 - 8)]);
         self::assertSame(1, $t->sentCount());
     }

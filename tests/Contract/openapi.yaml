@@ -9152,7 +9152,7 @@ paths:
         -
           name: resolution
           in: query
-          description: 'daily: closed days from the first day served (coverage.oldest_available); hourly: the last 90 days.'
+          description: "daily: closed days from the first day served (coverage.oldest_available); hourly: the last 90 days, with `meta.freshness.as_of` the end of the item's newest hour in the window and `next_expected_at` when the hourly feed's next closed hour should land (an estimate for the dataset, not the item)."
           schema:
             type: string
             enum:
@@ -33348,6 +33348,8 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - too-many-items
+            - too-many-wall-items
             - unknown-landscape
             - scene-too-large
           headers:
@@ -33358,6 +33360,8 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - too-many-items
+                  - too-many-wall-items
                   - unknown-landscape
                   - scene-too-large
         429:
@@ -33717,6 +33721,8 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - too-many-items
+            - too-many-wall-items
             - unknown-landscape
             - scene-too-large
           headers:
@@ -33727,6 +33733,8 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - too-many-items
+                  - too-many-wall-items
                   - unknown-landscape
                   - scene-too-large
         429:
@@ -34862,6 +34870,8 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - too-many-items
+            - too-many-wall-items
             - unknown-landscape
             - scene-too-large
           headers:
@@ -34872,6 +34882,8 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - too-many-items
+                  - too-many-wall-items
                   - unknown-landscape
                   - scene-too-large
         429:
@@ -35237,6 +35249,8 @@ paths:
               x-furni-error-pixel: '1×1 transparent GIF; Cache-Control: no-store'
           x-furni-slugs:
             - invalid-spec
+            - too-many-items
+            - too-many-wall-items
             - unknown-landscape
             - scene-too-large
           headers:
@@ -35247,6 +35261,8 @@ paths:
                 type: string
                 enum:
                   - invalid-spec
+                  - too-many-items
+                  - too-many-wall-items
                   - unknown-landscape
                   - scene-too-large
         429:
@@ -39533,7 +39549,7 @@ components:
             - 'null'
           format: date-time
           pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
-          description: "`as_of` + `cadence_s`: when the next observation would land if collection keeps its cadence. An estimate, never a promise, and not rolled forward: a time in the past means the next observation is late. Whether an answer is `stale` is decided only by the dataset's critical threshold, never by this field. null whenever `cadence_s` is null."
+          description: "When the next observation would land if collection keeps its cadence: `as_of` + `cadence_s`, unless the resource documents its own estimate (hourly market history: when the feed's next closed hour lands). An estimate, never a promise, and not rolled forward: a time in the past means the next observation is late. Whether an answer is `stale` is decided only by the dataset's critical threshold, never by this field. null whenever `cadence_s` is null."
         age_s:
           type: integer
         groups:
@@ -43421,7 +43437,7 @@ components:
             - 'null'
           format: date-time
           pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
-          description: "`as_of` + `cadence_s`: when the next observation would land if collection keeps its cadence. An estimate, never a promise, and not rolled forward: a time in the past means the next observation is late. Whether an answer is `stale` is decided only by the dataset's critical threshold, never by this field. null whenever `cadence_s` is null."
+          description: "When the next observation would land if collection keeps its cadence: `as_of` + `cadence_s`, unless the resource documents its own estimate (hourly market history: when the feed's next closed hour lands). An estimate, never a promise, and not rolled forward: a time in the past means the next observation is late. Whether an answer is `stale` is decided only by the dataset's critical threshold, never by this field. null whenever `cadence_s` is null."
         age_s:
           type: integer
         verified_at:
