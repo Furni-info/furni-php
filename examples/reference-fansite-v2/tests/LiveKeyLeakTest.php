@@ -37,8 +37,21 @@ final class LiveKeyLeakTest extends TestCase
             }
         }
         foreach (self::$files as $file) {
-            @unlink($file);
+            is_dir($file) ? self::removeTree($file) : @unlink($file);
         }
+    }
+
+    private string $varDir = '';
+
+    private static function removeTree(string $dir): void
+    {
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+            is_dir($dir.'/'.$entry) ? self::removeTree($dir.'/'.$entry) : @unlink($dir.'/'.$entry);
+        }
+        @rmdir($dir);
     }
 
     public function test_live_mode_never_sends_the_key_or_the_feed_token_to_a_visitor(): void
@@ -207,10 +220,9 @@ final class LiveKeyLeakTest extends TestCase
         self::assertTrue(site_config_from(['mode' => 'live', 'dev' => ['request_log' => true]], ['FURNI_API_KEY' => 'k'])['request_log']);
 
         // Switched on in the config file, with the key in play: what it writes is free of the key.
-        $logFile = dirname(__DIR__).'/var/measure/requests.log';
-        @unlink($logFile);
         $stub = $this->start(['STUB_KEY' => self::KEY, 'STUB_OTHER_KEY' => self::OTHER_KEY], dirname(__DIR__).'/tests/support', 'stub-api.php');
         $site = $this->site($stub, ['FURNI_TEST_REQUEST_LOG' => '1']);
+        $logFile = $this->varDir.'/measure/requests.log';
         $seen = $this->crawl($site, ['/item.php?hotel=nl&cn=throne', '/item.php?hotel=nl&cn=sample_boom', '/habbo.php?hotel=nl&id=hhnl-9f1c2a7e', '/market.php?hotel=nl']);
         self::assertSame([], $seen['leaks']);
         self::assertFileExists($logFile, 'the log was written');
@@ -220,7 +232,6 @@ final class LiveKeyLeakTest extends TestCase
         self::assertStringNotContainsString(self::FEED_TOKEN, $written);
         self::assertStringNotContainsString('Authorization', $written);
         self::assertStringNotContainsString('Bearer', $written);
-        @unlink($logFile);
     }
 
     /**
@@ -297,7 +308,10 @@ final class LiveKeyLeakTest extends TestCase
     private function site(string $stub, array $environment = []): string
     {
         $state = $this->tempFile('state');
-        $env = $environment + ['FURNI_API_KEY' => self::KEY, 'FURNI_FEED_TOKEN' => self::FEED_TOKEN, 'FURNI_STUB_URL' => $stub, 'FURNI_CLUB_CONFIG' => __DIR__.'/live-config.php', 'FURNI_CLUB_FEED_DIR' => $state.'-feed', 'FURNI_CLUB_ERASURE_DIR' => $state.'-erasures'];
+        // Each site writes under its own var directory: a suite running beside this one (or a dev server in the
+        // same checkout) shares no cache, log or guard file with it.
+        $this->varDir = $this->tempFile('var');
+        $env = $environment + ['FURNI_CLUB_VAR_DIR' => $this->varDir, 'FURNI_API_KEY' => self::KEY, 'FURNI_FEED_TOKEN' => self::FEED_TOKEN, 'FURNI_STUB_URL' => $stub, 'FURNI_CLUB_CONFIG' => __DIR__.'/live-config.php', 'FURNI_CLUB_FEED_DIR' => $state.'-feed', 'FURNI_CLUB_ERASURE_DIR' => $state.'-erasures'];
 
         return $this->start($env, dirname(__DIR__).'/public', null, '');
     }

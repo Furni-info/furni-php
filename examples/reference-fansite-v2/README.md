@@ -95,6 +95,7 @@ use the environment or a dotenv file. No page prints a key, a header or a token.
 | `images` | | `render` (the default: the SDK's `render()` builders: stills, @2x, avatars from the card's own figure) or `off`. The old value `furni-v0` now means `render` |
 | `featured_bundle` | | The bundle the homepage shows |
 | `ca_bundle` | | PHP's CA bundle, where PHP ships without one (Windows; untested on Linux CI) |
+| `analytics.umami_website_id` | `FURNI_UMAMI_WEBSITE_ID` | Off by default. A UUID turns on cookie-free Umami analytics: pages load `/umami/script.js` from their own origin (the web server relays `/umami/*`), with `data-exclude-search` and `data-do-not-track`. Anything that is not a UUID is ignored |
 | `profile` | | `production` for a public deployment: live only, the public API, no extra headers, no `render_proxy`, no `dev.*`, the guard on with public-traffic numbers. Asking for any of those is a setup error that names it. See `config.example.php` |
 | `var_dir` | `FURNI_CLUB_VAR_DIR` | Where the site writes (cache, guard state, logs, feed, erasures, picture cache): absolute and writable; default `var/` beside the code |
 | `feed_dir` | | Where the Live market page keeps its feed position (default `var/feed`) |

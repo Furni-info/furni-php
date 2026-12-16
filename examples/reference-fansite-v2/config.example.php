@@ -36,6 +36,11 @@ return [
     // page, operation, status, cache, dispatches, cost and time; never a URL, so never a name):
     // 'dev' => ['request_log' => true],
 
+    // Cookie-free Umami analytics: off unless set. The site then loads /umami/script.js from its own origin
+    // (the web server relays /umami/* to the Umami host; nothing is loaded from a third party). The id must be
+    // a UUID, else it is ignored. Or FURNI_UMAMI_WEBSITE_ID. Never commit a real id.
+    // 'analytics' => ['umami_website_id' => '00000000-0000-0000-0000-000000000000'],
+
     // ---- A public deployment ---------------------------------------------------------------------------
     // 'profile' => 'production' turns the development conveniences off and refuses them: if the file also
     // asks for any of them, the site answers its "isn't connected" page (503) and says which, rather than

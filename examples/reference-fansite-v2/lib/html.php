@@ -58,6 +58,7 @@ function page_start(string $title, string $nav = '', bool $noindex = false): voi
     $keep = array_diff_key(array_filter($_GET, 'is_string'), ['hotel' => true, 'cursor' => true]);
     $path = parse_url(is_string($_SERVER['REQUEST_URI'] ?? null) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH);
     $devTiming = site_config()['dev_timing'];
+    $umamiId = site_config()['umami_website_id'];
     if ($noindex && ! headers_sent()) {
         header('X-Robots-Tag: noindex, nofollow');
     }
@@ -79,6 +80,8 @@ function page_start(string $title, string $nav = '', bool $noindex = false): voi
 <script src="/assets/autocomplete.js" defer></script>
 <script src="/assets/market-live.js" defer></script>
 <script src="/assets/presence-chart.js" defer></script>
+<?php if ($umamiId !== null): ?><script defer src="/umami/script.js" data-website-id="<?= e($umamiId) ?>" data-host-url="/umami" data-exclude-search="true" data-do-not-track="true"></script>
+<?php endif ?>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

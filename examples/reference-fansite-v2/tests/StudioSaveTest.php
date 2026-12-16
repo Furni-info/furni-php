@@ -137,7 +137,7 @@ final class StudioSaveTest extends TestCase
 
     public function test_a_save_needs_this_sites_own_form_and_its_token(): void
     {
-        [, $port] = self::server('on', true);
+        [, $port] = self::server('refusals', true);
         [$token] = self::token($port);
         $form = ['token' => $token, 'preset' => 'lounge'];
 

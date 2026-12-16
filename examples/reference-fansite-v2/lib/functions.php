@@ -63,11 +63,11 @@ const SITE_PRODUCTION_GUARD = [
  * `api.key`/`api.headers`, then the environment (FURNI_API_KEY, FURNI_API_BASE_URL,
  * FURNI_API_HEADERS), then the dotenv file named by `api.env_file`. Never print this array.
  *
- * @return array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
+ * @return array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, umami_website_id: ?string, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
  */
 function site_config(): array
 {
-    /** @var array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}|null $config */
+    /** @var array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, umami_website_id: ?string, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}|null $config */
     static $config = null;
     if ($config !== null) {
         return $config;
@@ -84,7 +84,7 @@ function site_config(): array
  * @param array<mixed>          $local       the config.local.php array
  * @param array<string, string> $environment the process environment
  *
- * @return array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
+ * @return array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, umami_website_id: ?string, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
  */
 function site_config_from(array $local, array $environment): array
 {
@@ -191,6 +191,14 @@ function site_config_from(array $local, array $environment): array
 
     // 'render' (the default): the SDK's render() builders; 'off'. 'furni-v0' (the retired experimental renderer's
     // old name) and true now mean 'render'. Anything else is off, never a guess.
+    // Cookie-free Umami analytics, off unless a website id is set (analytics.umami_website_id or
+    // FURNI_UMAMI_WEBSITE_ID). The id is the operator's own, so it is never in the repository, and a value
+    // that is not a UUID is not used at all rather than printed into a page.
+    $umamiId = $setting(is_array($local['analytics'] ?? null) ? ($local['analytics']['umami_website_id'] ?? null) : null, 'FURNI_UMAMI_WEBSITE_ID');
+    if ($umamiId !== null && preg_match('~^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$~iD', $umamiId) !== 1) {
+        $umamiId = null;
+    }
+
     $imageSource = match ($local['images'] ?? 'render') {
         'render', 'furni-v0', true => 'render',
         default => 'off',
@@ -230,6 +238,7 @@ function site_config_from(array $local, array $environment): array
         'publishable_key' => $setting(null, 'FURNI_PUBLISHABLE_KEY'),
         // Saving studio rooms spends the app's stored-room quota with its secret key, so it is the operator's switch.
         'studio_save' => $setting(null, 'FURNI_STUDIO_SAVE') === '1',
+        'umami_website_id' => $umamiId,
         // What the site remembers to honour erasures (ids only): see src/Erasure.
         'erasure_dir' => is_string($local['erasure_dir'] ?? null) && $local['erasure_dir'] !== '' ? $local['erasure_dir'] : $varDir.'/erasures',
         // The image proxy, for testing behind Cloudflare Access only: see public/render-proxy.php.
