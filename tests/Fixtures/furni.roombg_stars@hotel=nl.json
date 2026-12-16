@@ -50,7 +50,13 @@
      "sit": true,
      "lay": false,
      "stand": false,
-     "stack": false
+     "stack": false,
+     "declared": {
+      "sit": true,
+      "lay": false,
+      "stand": false,
+      "stack": false
+     }
     },
     "directions": [],
     "special_type": null,

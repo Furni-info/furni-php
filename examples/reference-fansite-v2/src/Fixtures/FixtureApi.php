@@ -710,7 +710,7 @@ final class FixtureApi
             ],
             'facts' => $item['factsUnknown'] ? null : [
                 'dimensions' => ['x' => (int) ($item['dims'][0] ?? 1), 'y' => (int) ($item['dims'][1] ?? 1), 'z' => $item['dims'][2] ?? 1.0],
-                'behaviours' => ['sit' => $item['sit'], 'lay' => false, 'stand' => $item['stand'], 'stack' => false],
+                'behaviours' => ['sit' => $item['sit'], 'lay' => false, 'stand' => $item['stand'], 'stack' => false, 'declared' => ['sit' => true, 'lay' => true, 'stand' => true, 'stack' => true]],
                 'directions' => $item['type'] === 'wall' ? null : $item['dirs'],
                 'special_type' => null,
                 'logic_type' => 'furniture_basic',

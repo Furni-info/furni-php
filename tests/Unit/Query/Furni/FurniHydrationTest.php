@@ -72,6 +72,7 @@ final class FurniHydrationTest extends TestCase
         self::assertNotNull($d->facts);
         self::assertSame([1, 1, 1.0], [$d->facts->dimensions->x, $d->facts->dimensions->y, $d->facts->dimensions->z]);
         self::assertTrue($d->facts->behaviours->sit);
+        self::assertTrue($d->facts->behaviours->declared->stack, 'furnidata declares all four on the throne');
         self::assertSame([2, 4], $d->facts->directions);
         self::assertNull($d->facts->specialType);
         self::assertSame('furniture_basic', $d->facts->logicType);

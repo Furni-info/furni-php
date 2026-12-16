@@ -3,7 +3,7 @@
     "capabilities": { "tradeable": true, "rare": false, "ltd": false, "nft": false, "wall_item": false, "crackable": false, "dropped_from_crackable": false,
                       "craftable": false, "crafting_table": false, "crafting_ingredient": false, "in_bundles": false, "has_revisions": true, "has_visual": true, "is_clothing": false },
     "catalog": { "list_price": null, "acquisition": "rare", "release_year": 2001, "is_rare": false, "is_tradeable": true, "is_nft": false, "is_ltd": false },
-    "facts": { "dimensions": { "x": 1, "y": 1, "z": 1.0 }, "behaviours": { "sit": true, "lay": false, "stand": false, "stack": false }, "directions": [0, 2, 4, 6], "special_type": null, "logic_type": "furniture_basic" },
+    "facts": { "dimensions": { "x": 1, "y": 1, "z": 1.0 }, "behaviours": { "sit": true, "lay": false, "stand": false, "stack": false, "declared": { "sit": true, "lay": true, "stand": true, "stack": true } }, "directions": [0, 2, 4, 6], "special_type": null, "logic_type": "furniture_basic" },
     "observations": { "first_seen_at": "2026-01-30T00:00:00Z", "earliest_known_at": "2012-12-01T00:00:00Z", "earliest_known_precision": "archive_capture", "revision_count": 3, "latest_revision_at": "2019-04-02T00:00:00Z" },
     "hotels": ["nl","com","de","es","fr","fi","it","br","tr"] },
   "meta": { "generated_at": "2026-09-17T10:00:00Z", "hotel": "nl",

@@ -39830,6 +39830,7 @@ components:
                 - lay
                 - stand
                 - stack
+                - declared
               properties:
                 sit:
                   type: boolean
@@ -39839,6 +39840,23 @@ components:
                   type: boolean
                 stack:
                   type: boolean
+                declared:
+                  type: object
+                  required:
+                    - sit
+                    - lay
+                    - stand
+                    - stack
+                  properties:
+                    sit:
+                      type: boolean
+                    lay:
+                      type: boolean
+                    stand:
+                      type: boolean
+                    stack:
+                      type: boolean
+                  additionalProperties: false
               additionalProperties: false
             directions:
               type:
@@ -39855,7 +39873,7 @@ components:
                 - string
                 - 'null'
           additionalProperties: false
-          description: "From the item's own asset declarations; null when assets were never extracted. `directions` is null when the current revision's declarations are not held, [] when they declare none."
+          description: "From the item's own asset declarations; null when assets were never extracted. `directions` is null when the current revision's declarations are not held, [] when they declare none. `behaviours.declared` says, per behaviour, whether the item's furnidata declares it; an undeclared behaviour is still served false, meaning not declared, not that the item cannot do it."
           x-furni-provenance: fact
           x-furni-group: facts
         observations:

@@ -167,4 +167,20 @@ serializable (cacheable with your page). Compare it with `is_a($failure->excepti
 The root must still succeed. Local decisions (the fan-out limit, a missing key, the deadline)
 still throw.
 
+## A `false` that means "not declared"
+
+**Since 1.0.0-beta.4.** A furni's `facts->behaviours` (`sit`, `lay`, `stand`, `stack`) are taken from its furnidata,
+and furnidata does not declare every behaviour for every item. An undeclared behaviour is served `false`, which
+means *not declared*, never "the item cannot do this". `facts->behaviours->declared` (`DeclaredBehaviours`) says,
+per behaviour, whether furnidata declares it:
+
+```php
+$b = $item->facts->behaviours;
+$label = match (true) {
+    $b->stack           => 'Things can be stacked on it',
+    $b->declared->stack => 'Cannot be stacked on',      // declared, and declared false
+    default             => 'Unknown',                   // furnidata says nothing: do not claim "no"
+};
+```
+
 Next: [Caching and revalidation](06-caching.md).

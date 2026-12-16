@@ -680,6 +680,7 @@ What an avatar or another item can do with this one, as its declarations say.
 | `lay` | `bool` |  |
 | `stand` | `bool` |  |
 | `stack` | `bool` |  |
+| `declared` | `DeclaredBehaviours` | Per behaviour, whether furnidata declares it; `false` makes the value above "not declared", not "cannot". @since 1.0.0-beta.4 |
 
 ### BundleMembership
 
@@ -761,6 +762,19 @@ A catalogue category with its item count (`/furni/categories`); on a hotel conte
 |---|---|---|
 | `category` | `string` |  |
 | `itemCount` | `int` | Wire `item_count`. |
+
+### DeclaredBehaviours
+
+Which behaviours the item's furnidata declares at all (`facts.behaviours.declared`).
+
+Since 1.0.0-beta.4.
+
+| field | type | |
+|---|---|---|
+| `sit` | `bool` |  |
+| `lay` | `bool` |  |
+| `stand` | `bool` |  |
+| `stack` | `bool` |  |
 
 ### Dimensions
 

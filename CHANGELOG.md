@@ -9,6 +9,7 @@
 - Hourly history with `period=all` needs no change: `HistoryPeriod::All` already exists.
 - Added the RoomSpec limits to ad-hoc room renders (`room()`, `postedRoom()`): `422 too-many-items` (`TooManyItemsException`, over 2,000 floor items) and `422 too-many-wall-items` (`TooManyWallItemsException`, over 500), and a plan of more than 72 rows or a row of more than 72 tiles is `422 invalid-spec` (`InvalidSpecException`) on both. `composedRooms()->create()` checks the plan before it sends, as it does the item counts.
 - Added the room-render turn: only one room render that is not already cached runs at a time per address, so a second room miss is `429 rate-limit-exceeded` (`RateLimitExceededException`, `layer()` `ip`, `retryAfter()` 5 s). Cached renders and 304s never take that turn.
+- Added `FurniFacts::$behaviours->declared` (`DeclaredBehaviours`: `sit`, `lay`, `stand`, `stack`): whether the item's furnidata declares each behaviour. An undeclared behaviour is still served `false`, which means not declared, not that the item cannot do it.
 - Documented hourly market history's freshness: `nextExpectedAt` is when the hourly feed's next closed hour should land (an estimate for the dataset, not the item), and `asOf` is the end of the item's newest hour in the window.
 - Changed the test fixtures: `/furni` and furni detail fixtures carry the observation fields, and `RenderFixtures` serves hand items (`1` has carry and drink art, `76` carry only, anything else is unknown) and a canvas origin on furni renders.
 
