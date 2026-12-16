@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed `MarketFixtures::history()` to serve thirty closed days of daily points for any item on any hotel but TR, as the live API does. TR is the one hotel that answers `not_collected` `daily-not-collected` ("No daily point is served for this hotel yet."); `historyDailyNotCollected()` is now TR daily. The captured example moved to `furni.throne.market.history@hotel=tr&resolution=daily.json`.
 - Corrected the history docs: daily history is served, so asking for `resolution(HistoryResolution::Daily)` no longer throws except for a hotel with no daily point yet. The credit texts on relayed daily rows (`credit`, `meta()->credits`) are available to show with the figure, not required. The search guide explains home-hotel-first ranking and `matchedHotel`. Guide 18 and `RoomSpec::withDecor()` explain landscape ids (`{sky}.{scene}`, shown only through wall windows, `unknown-landscape` on a miss).
 - Added `matchedHotel` (`Hotel|null`) to furni search matches: the hotel whose name text matched, null when the classname matched. With `hotel`, a furni search lists that hotel's matches first, so `score` is no longer monotonic down the list.
 - Added `Ref::$image` (`BadgeImage|null`): a badge reference says whether its art exists and in which format. Null on every other kind of reference.

@@ -467,9 +467,10 @@ final class MarketFixtures
      * a normal week ending {@see HISTORY_AS_OF}, with the six-hour {@see HISTORY_GAP} and the quiet
      * hour {@see HISTORY_QUIET} (162 points);
      * `limit` and `cursor` page it. The other cases, by request:
-     * - `resolution` omitted or `daily`: `not_collected` `daily-not-collected`, except `chair_norja`'s
-     *   daily answer, `known_empty` `no-activity-in-window` (ahead of the server, which serves no daily
-     *   points yet: the state belongs to daily only);
+     * - `resolution` omitted or `daily`: thirty closed days of daily points ({@see DAILY_ITEM} describes
+     *   them), except `chair_norja`, whose daily answer is `known_empty` `no-activity-in-window` (a state
+     *   that belongs to daily only), and TR, the one hotel with no daily point yet:
+     *   `not_collected` `daily-not-collected`;
      * - FR: `stale` `buckets-not-closed` (the hotel's newest hour is late), points still served;
      * - TR: `not_collected` `hourly-not-collected` (no hourly buckets held for the hotel);
      * - `hc_chr` and `chair_norja`: `not_collected` `hourly-not-observed` (held, but the item was seen
@@ -487,7 +488,7 @@ final class MarketFixtures
             return MockResponse::problem(404, 'not-found', "No furni {$classname}.");
         }
         if ($classname === self::DAILY_ITEM) {
-            return self::dailyAnswer($hotel, $query);
+            return self::dailyAnswer($classname, $hotel, $query);
         }
         if (($query['resolution'] ?? 'daily') !== 'hourly' && $classname === 'chair_norja') {
             $meta = self::historyMeta($hotel, '2026-09-27T00:00:00Z', ['state' => 'known_empty', 'reason' => 'no-activity-in-window'], 'daily') + ['page' => ['count' => 0, 'limit' => (int) ($query['limit'] ?? 400), 'next_cursor' => null]];
@@ -495,7 +496,9 @@ final class MarketFixtures
             return self::answer('furni.market.history', ['furni' => self::ref($classname, self::HISTORY_NAMES[$classname]), 'hotel' => $hotel, 'resolution' => 'daily', 'points' => []], $meta);
         }
         if (($query['resolution'] ?? 'daily') !== 'hourly') {
-            return self::historyNothing($hotel, 'daily', 'not_collected', 'daily-not-collected', 'Daily points are not served yet.');
+            return $hotel === 'tr'
+                ? self::historyNothing($hotel, 'daily', 'not_collected', 'daily-not-collected', 'No daily point is served for this hotel yet.')
+                : self::dailyAnswer($classname, $hotel, $query);
         }
         if (isset($query['from']) && $query['from'] < '2026-06-30') {
             return MockResponse::problem(400, 'invalid-parameter', 'resolution=hourly is limited to the last 90 days.', ['param' => 'from']);
@@ -524,7 +527,7 @@ final class MarketFixtures
     }
 
     /**
-     * `chair_daily` on NL, daily: 30 closed days, 2026-08-29 to 2026-09-27, ahead of the server (`source` and `credit` on every point; the credit is per row, so the meta has no `credits`). The
+     * `chair_daily` on NL, daily: 30 closed days, 2026-08-29 to 2026-09-27 (`source` and `credit` on every point; the credit is per row, so the meta has no `credits`). The
      * first nine days are relayed from the archive (`habboapi.site`, with the credit, except 2026-09-01:
      * relayed with no credit, which the contract does not produce but a client must survive), the rest
      * are our own (`furni.info`, credit null), and 2026-09-04 has no point (Habbo publishes only days with sales).
@@ -536,8 +539,11 @@ final class MarketFixtures
     }
 
     /** @param array<string, string> $query */
-    private static function dailyAnswer(string $hotel, array $query): Response
+    private static function dailyAnswer(string $classname, string $hotel, array $query): Response
     {
+        if ($hotel === 'tr' && ($query['resolution'] ?? 'daily') !== 'hourly') {
+            return self::historyNothing($hotel, 'daily', 'not_collected', 'daily-not-collected', 'No daily point is served for this hotel yet.');
+        }
         if (($query['resolution'] ?? 'daily') === 'hourly') {
             return self::historyNothing($hotel, 'hourly', 'not_collected', 'hourly-not-observed', 'The item was not observed in any hour of the window.');
         }
@@ -557,7 +563,7 @@ final class MarketFixtures
         $points = array_values(array_filter($points, static fn(array $p): bool => ($query['from'] ?? '0000') <= $p['bucket'] && $p['bucket'] <= ($query['to'] ?? '9999')));
         $meta = self::historyMeta($hotel, '2026-09-27T00:00:00Z', ['state' => 'available'], 'daily') + ['page' => ['count' => count($points), 'limit' => (int) ($query['limit'] ?? 400), 'next_cursor' => null]];
 
-        return self::answer('furni.market.history', ['furni' => self::ref(self::DAILY_ITEM, 'Dagstoel'), 'hotel' => $hotel, 'resolution' => 'daily', 'points' => $points], $meta);
+        return self::answer('furni.market.history', ['furni' => self::ref($classname, self::HISTORY_NAMES[$classname]), 'hotel' => $hotel, 'resolution' => 'daily', 'points' => $points], $meta);
     }
 
     /** NL hourly, the normal week with its gap. */
@@ -590,15 +596,15 @@ final class MarketFixtures
         return self::history('hc_chr');
     }
 
-    /** Daily (the server's default resolution): `not_collected` `daily-not-collected`. */
+    /** TR daily: the one hotel with no daily point yet, `not_collected` `daily-not-collected`. */
     public static function historyDailyNotCollected(): Response
     {
-        return self::history('throne', ['hotel' => 'nl']);
+        return self::history('throne', ['hotel' => 'tr', 'resolution' => 'daily']);
     }
 
     /**
      * `chair_norja` daily on NL: `known_empty` `no-activity-in-window`, no points. A daily-only state
-     *, so ahead of the server, which serves no daily points yet.
+     *.
      */
     public static function historyNoActivity(): Response
     {

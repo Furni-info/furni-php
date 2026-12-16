@@ -296,11 +296,18 @@ final class SiteTest extends TestCase
         self::assertStringContainsString('Not observed: Furni.info didn’t look at this item in any hour of this window, so it has no hourly history. That says nothing about whether it was on the market.', $history('hotel=nl&cn=hc_chr'));
 
         file_put_contents(self::dispatchLog(), '');
-        $daily = $history('hotel=nl&cn=hc_chr&history=daily');
+        $daily = $history('hotel=tr&cn=throne&history=daily');
         self::assertStringContainsString('Daily history isn’t served yet.', $daily);
         self::assertStringNotContainsString('Latest hour', $daily, 'no chart for a window that isn’t served');
-        self::assertSame(1, self::dispatches('/furni/hc_chr/market/history'), 'the daily tab asks for daily instead of hourly, never both');
-        self::assertStringContainsString('resolution=daily', self::dispatchLine('/furni/hc_chr/market/history'));
+        self::assertSame(1, self::dispatches('/furni/throne/market/history'), 'the daily tab asks for daily instead of hourly, never both');
+        self::assertStringContainsString('resolution=daily', self::dispatchLine('/furni/throne/market/history'));
+
+        // A normal hotel serves daily points for any item, relayed days with their credit.
+        [$status, , $body] = $this->get('/item-market.php?hotel=nl&cn=throne&history=daily');
+        self::assertSame(200, $status);
+        $section = self::section($body, 'history', 'book');
+        self::assertStringContainsString('<svg class="pchart pchart--daily"', $section);
+        self::assertStringContainsString(MarketFixtures::DAILY_CREDIT, html_entity_decode(strip_tags($section)), 'relayed days carry their credit');
     }
 
     public function test_the_daily_chart_carries_each_relayed_days_credit_and_never_invents_one(): void

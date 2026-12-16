@@ -109,13 +109,13 @@ final class MarketHistoryQueriesTest extends TestCase
         self::assertSame([0, HistoryResolution::Daily], [count($daily->get()), $daily->get()->resolution]);
 
         $default = $client->hotel(Hotel::FR)->furni()->item('throne')->market()->history()->get();
-        self::assertSame(HistoryResolution::Hourly, $default->resolution, 'without resolution() the SDK asks for hourly: the server default (daily) is not served yet');
+        self::assertSame(HistoryResolution::Hourly, $default->resolution, 'without resolution() the SDK asks for hourly: the server default is daily, the SDK keeps hourly');
 
         foreach ([
             'hourly not held' => [static fn() => $item(Hotel::TR, 'throne')->get(), AvailabilityReason::HourlyNotCollected],
             'item not observed' => [static fn() => $item(Hotel::NL, 'hc_chr')->get(), AvailabilityReason::HourlyNotObserved],
             'no hourly points is never known_empty' => [static fn() => $item(Hotel::NL, 'chair_norja')->page(), AvailabilityReason::HourlyNotObserved],
-            'daily, chosen' => [static fn() => $client->hotel(Hotel::NL)->furni()->item('throne')->market()->history()->resolution(HistoryResolution::Daily)->page(), AvailabilityReason::DailyNotCollected],
+            'daily, on the one hotel with no daily point yet' => [static fn() => $client->hotel(Hotel::TR)->furni()->item('throne')->market()->history()->resolution(HistoryResolution::Daily)->page(), AvailabilityReason::DailyNotCollected],
         ] as $case => [$call, $reason]) {
             try {
                 $call();
@@ -128,7 +128,7 @@ final class MarketHistoryQueriesTest extends TestCase
 
     public function test_a_daily_point_once_served_reads_as_the_contract_describes_it(): void
     {
-        // Ahead of the server (daily is not served yet): the schema 04 example's two daily points.
+        // The schema 04 example's two daily points.
         $body = ['data' => ['furni' => ['kind' => 'furni', 'id' => 'throne', 'name' => 'Troon'], 'hotel' => 'nl', 'resolution' => 'daily', 'points' => [
             ['bucket' => '2025-12-30', 'average_price' => 41000, 'sold_count' => 3, 'credit_volume' => 123000, 'open_offers' => 4, 'source' => 'habboapi.site', 'credit' => 'Collected by QDave, habboapi.site'],
             ['bucket' => '2026-09-15', 'average_price' => 42000, 'sold_count' => 2, 'credit_volume' => 84000, 'open_offers' => 3, 'source' => 'furni.info', 'credit' => null],
@@ -141,6 +141,21 @@ final class MarketHistoryQueriesTest extends TestCase
         [$archived, $own] = $daily->points;
         self::assertSame(['2025-12-30T00:00:00+00:00', 41000, 3, 123000, 4, HistorySource::HabboapiSite, 'Collected by QDave, habboapi.site'], [$archived->bucket->format('c'), $archived->averagePrice, $archived->soldCount, $archived->creditVolume, $archived->openOffers, $archived->source, $archived->credit]);
         self::assertSame([null, null, null, HistorySource::FurniInfo, null], [$own->minPrice, $own->maxPrice, $own->samples, $own->source, $own->credit], 'no hourly fields on a day; our own point carries furni.info and no credit');
+    }
+
+    public function test_the_fixtures_serve_daily_points_for_a_normal_hotel_and_none_for_tr(): void
+    {
+        $client = Furni::client('test-key', transport: new MockTransport(static fn(Request $r) => MarketFixtures::history('throne', MockTransport::queryOf($r))));
+
+        $nl = $client->hotel(Hotel::NL)->furni()->item('throne')->market()->history()->resolution(HistoryResolution::Daily)->get();
+        self::assertSame([HistoryResolution::Daily, 29], [$nl->resolution, count($nl->points)], 'throne on NL has daily points');
+
+        try {
+            $client->hotel(Hotel::TR)->furni()->item('throne')->market()->history()->resolution(HistoryResolution::Daily)->get();
+            self::fail('TR has no daily point yet');
+        } catch (DataUnavailableException $e) {
+            self::assertSame([AvailabilityReason::DailyNotCollected, 'No daily point is served for this hotel yet.'], [$e->availability()?->reasonCode, $e->availability()?->detail]);
+        }
     }
 
     public function test_the_daily_fixture_carries_source_credit_and_a_missing_day(): void

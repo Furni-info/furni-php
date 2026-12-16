@@ -9,7 +9,7 @@
         "data": null,
         "meta": {
             "generated_at": "2026-09-28T10:11:43Z",
-            "hotel": "nl",
+            "hotel": "tr",
             "freshness": {
                 "as_of": "2026-09-28T09:00:00Z",
                 "as_of_kind": "closed",
@@ -24,7 +24,7 @@
             "availability": {
                 "state": "not_collected",
                 "reason": "daily-not-collected",
-                "detail": "Daily points are not served yet."
+                "detail": "No daily point is served for this hotel yet."
             },
             "coverage": {
                 "dataset": "price_history",
