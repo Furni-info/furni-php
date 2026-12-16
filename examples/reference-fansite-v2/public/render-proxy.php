@@ -35,7 +35,7 @@ if (! in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
 $path = is_string($_SERVER['PATH_INFO'] ?? null) ? $_SERVER['PATH_INFO'] : '';
 $query = is_string($_SERVER['QUERY_STRING'] ?? null) && $_SERVER['QUERY_STRING'] !== '' ? '?'.$_SERVER['QUERY_STRING'] : '';
 $match = is_string($_SERVER['HTTP_IF_NONE_MATCH'] ?? null) ? $_SERVER['HTTP_IF_NONE_MATCH'] : null;
-$answer = render_proxy_cached(furni_render_client(), $path.$query, $match, (getenv('FURNI_CLUB_RENDER_CACHE_DIR') ?: SITE_ROOT.'/var/render-cache'));
+$answer = render_proxy_cached(furni_render_client(), $path.$query, $match, (getenv('FURNI_CLUB_RENDER_CACHE_DIR') ?: site_config()['var_dir'].'/render-cache'));
 // [/how-this-page-works]
 
 http_response_code($answer['status']);

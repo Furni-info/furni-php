@@ -36,6 +36,25 @@ use FurniClubV2\Fixtures\FixtureApi;
 
 const SITE_ROOT = __DIR__.'/..';
 const APP_NAME = 'FurniClub/2.0';
+/**
+ * The scrape guard's numbers for a public deployment (the production profile): a little tighter than the
+ * development defaults, and the day's budget kept well inside an app's pool. Anything set under
+ * `guard` in config.local.php wins over these.
+ */
+const SITE_PRODUCTION_GUARD = [
+    'page_capacity' => 40,
+    'page_refill' => 0.5,
+    'spend_capacity' => 25,
+    'spend_refill' => 0.25,
+    'deep_capacity' => 10,
+    'deep_refill' => 1 / 60,
+    'write_capacity' => 3,
+    'write_refill' => 1 / 600,
+    'daily_budget' => 3000,
+    'request_cap' => 12,
+    'proxy_capacity' => 300,
+    'proxy_refill' => 20,
+];
 
 // ---- configuration and the SDK client ---------------------------------------------------------
 
@@ -44,11 +63,11 @@ const APP_NAME = 'FurniClub/2.0';
  * `api.key`/`api.headers`, then the environment (FURNI_API_KEY, FURNI_API_BASE_URL,
  * FURNI_API_HEADERS), then the dotenv file named by `api.env_file`. Never print this array.
  *
- * @return array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
+ * @return array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
  */
 function site_config(): array
 {
-    /** @var array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}|null $config */
+    /** @var array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}|null $config */
     static $config = null;
     if ($config !== null) {
         return $config;
@@ -65,7 +84,7 @@ function site_config(): array
  * @param array<mixed>          $local       the config.local.php array
  * @param array<string, string> $environment the process environment
  *
- * @return array{mode: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
+ * @return array{mode: string, profile: 'development'|'production', var_dir: string, key: ?string, base_url: string, headers: array<string, string>, hotel: string, images: bool, image_source: 'off'|'render', render_base: string, featured_bundle: ?string, dev_timing: bool, dispatch_cap: ?int, retries: bool, request_log: bool, feed_token: ?string, feed_dir: string, publishable_key: ?string, studio_save: bool, render_proxy: bool, erasure_dir: string, guard: array{enabled: bool, dir: string, limits: array<array-key, mixed>, proxy_header: ?string}, problems: list<string>}
  */
 function site_config_from(array $local, array $environment): array
 {
@@ -118,6 +137,58 @@ function site_config_from(array $local, array $environment): array
         $problems[] = 'The API base URL must use https.';
     }
 
+    // The production profile (config.example.php): what a public deployment may and may not do. Anything a
+    // development setting asks for that it refuses is a problem, so a live page shows the setup error
+    // page rather than quietly running a dev control in public. An unknown profile is read as production.
+    $profile = $local['profile'] ?? 'development';
+    if ($profile !== 'development' && $profile !== 'production') {
+        $problems[] = 'profile must be "development" or "production".';
+        $profile = 'production';
+    }
+    $dev = is_array($local['dev'] ?? null) ? $local['dev'] : [];
+    $guard = is_array($local['guard'] ?? null) ? $local['guard'] : [];
+    $renderProxy = $mode === 'live' && ($local['render_proxy'] ?? false) === true;
+    $requestLog = ($dev['request_log'] ?? false) === true;
+    $devTiming = ($dev['timing'] ?? false) === true;
+    $dispatchCap = is_int($dev['dispatch_cap'] ?? null) ? $dev['dispatch_cap'] : null;
+    if ($profile === 'production') {
+        foreach ([
+            'render_proxy' => $renderProxy,
+            'dev.request_log' => $requestLog,
+            'dev.timing' => $devTiming,
+            'dev.dispatch_cap' => $dispatchCap !== null,
+            'api.headers (Access headers)' => $headers !== [],
+        ] as $name => $asked) {
+            if ($asked) {
+                $problems[] = 'The production profile does not allow '.$name.'.';
+            }
+        }
+        if ($mode !== 'live') {
+            $problems[] = 'The production profile runs live.';
+        }
+        if (rtrim($baseUrl, '/') !== \Furni\Config::DEFAULT_BASE_URL) {
+            $problems[] = 'The production profile talks to the public API at '.\Furni\Config::DEFAULT_BASE_URL.' only.';
+        }
+        if (($guard['enabled'] ?? true) !== true) {
+            $problems[] = 'The production profile keeps the scrape guard on.';
+        }
+        // Whatever was asked for, the dev controls are off.
+        $renderProxy = false;
+        $requestLog = false;
+        $devTiming = false;
+        $dispatchCap = null;
+        $headers = [];
+        $guard += SITE_PRODUCTION_GUARD;
+    }
+    // Where the site writes (its cache, guard state, logs, feed and erasure records): var/ beside the code
+    // unless set (api: var_dir, or FURNI_CLUB_VAR_DIR). Absolute, and writable by the PHP user.
+    $varDir = $setting($local['var_dir'] ?? null, 'FURNI_CLUB_VAR_DIR') ?? SITE_ROOT.'/var';
+    if ($varDir[0] !== '/' && preg_match('~^[A-Za-z]:[\\\\/]~', $varDir) !== 1) {
+        $problems[] = 'var_dir must be an absolute path.';
+        $varDir = SITE_ROOT.'/var';
+    }
+    $varDir = rtrim($varDir, '/\\');
+
     // 'render' (the default): the SDK's render() builders; 'off'. 'furni-v0' (the retired experimental renderer's
     // old name) and true now mean 'render'. Anything else is off, never a guess.
     $imageSource = match ($local['images'] ?? 'render') {
@@ -126,19 +197,19 @@ function site_config_from(array $local, array $environment): array
     };
     $renderBase = match (true) {
         $mode === 'fixture' => '/render-sample.php',
-        ($local['render_proxy'] ?? false) === true => '/render-proxy.php',
+        $renderProxy => '/render-proxy.php',
         default => $baseUrl,
     };
     $hotel = is_string($local['hotel'] ?? null) ? strtolower($local['hotel']) : 'nl';
-    $dev = is_array($local['dev'] ?? null) ? $local['dev'] : [];
     $featured = is_string($local['featured_bundle'] ?? null) ? $local['featured_bundle'] : null;
     // The scrape guard (docs/SCRAPE-GUARD.md): on in live mode; in fixture mode only when asked for (the tests do).
-    $guard = is_array($local['guard'] ?? null) ? $local['guard'] : [];
-    $guardDir = is_string($guard['dir'] ?? null) && $guard['dir'] !== '' ? $guard['dir'] : SITE_ROOT.'/var/guard';
+    $guardDir = is_string($guard['dir'] ?? null) && $guard['dir'] !== '' ? $guard['dir'] : $varDir.'/guard';
     $guardOn = is_bool($guard['enabled'] ?? null) ? $guard['enabled'] : $mode === 'live';
 
     return [
         'mode' => $mode,
+        'profile' => $profile,
+        'var_dir' => $varDir,
         'key' => $key,
         'base_url' => $baseUrl,
         'headers' => $headers,
@@ -149,10 +220,10 @@ function site_config_from(array $local, array $environment): array
         // sample mode, or (for testing behind Cloudflare Access) this site's image proxy.
         'render_base' => $renderBase,
         'featured_bundle' => $featured ?? ($mode === 'fixture' ? 'sample_picnic_room' : null),
-        'dev_timing' => ($dev['timing'] ?? false) === true,
-        'dispatch_cap' => is_int($dev['dispatch_cap'] ?? null) ? $dev['dispatch_cap'] : null,
+        'dev_timing' => $devTiming,
+        'dispatch_cap' => $dispatchCap,
         'retries' => ($dev['retries'] ?? true) !== false,
-        'request_log' => ($dev['request_log'] ?? false) === true,
+        'request_log' => $requestLog,
         // The feed token is attribution, kept like the key: only from the environment or the dotenv file.
         'feed_token' => $setting(null, 'FURNI_FEED_TOKEN'),
         // A publishable key may be shown to a browser, but it too comes only from the environment or the dotenv file.
@@ -160,10 +231,10 @@ function site_config_from(array $local, array $environment): array
         // Saving studio rooms spends the app's stored-room quota with its secret key, so it is the operator's switch.
         'studio_save' => $setting(null, 'FURNI_STUDIO_SAVE') === '1',
         // What the site remembers to honour erasures (ids only): see src/Erasure.
-        'erasure_dir' => is_string($local['erasure_dir'] ?? null) && $local['erasure_dir'] !== '' ? $local['erasure_dir'] : SITE_ROOT.'/var/erasures',
+        'erasure_dir' => is_string($local['erasure_dir'] ?? null) && $local['erasure_dir'] !== '' ? $local['erasure_dir'] : $varDir.'/erasures',
         // The image proxy, for testing behind Cloudflare Access only: see public/render-proxy.php.
-        'render_proxy' => $mode === 'live' && ($local['render_proxy'] ?? false) === true,
-        'feed_dir' => is_string($local['feed_dir'] ?? null) && $local['feed_dir'] !== '' ? $local['feed_dir'] : SITE_ROOT.'/var/feed',
+        'render_proxy' => $renderProxy,
+        'feed_dir' => is_string($local['feed_dir'] ?? null) && $local['feed_dir'] !== '' ? $local['feed_dir'] : $varDir.'/feed',
         'guard' => [
             'enabled' => $guardOn,
             'dir' => $guardDir,
@@ -207,7 +278,7 @@ function furni_client(): Client
     // Development-only measurement settings (config.local.php "dev"): a hard cap on real dispatches
     // across requests, and the retries switched off, so a measurement plan cannot overspend; or, with
     // no cap, a log of what each page view cost (var/measure/requests.log).
-    $transport = $config['dispatch_cap'] === null ? null : new DispatchBudget(new GuzzleTransport(5.0, 20.0), $config['dispatch_cap'], SITE_ROOT.'/var/measure/dispatches.log');
+    $transport = $config['dispatch_cap'] === null ? null : new DispatchBudget(new GuzzleTransport(5.0, 20.0), $config['dispatch_cap'], $config['var_dir'].'/measure/dispatches.log');
     // The scrape guard reserves every call that leaves the process: see lib/guard.php.
     if ($config['guard']['enabled']) {
         $transport = guard_transport($transport ?? new GuzzleTransport(5.0, 20.0));
@@ -221,8 +292,8 @@ function furni_client(): Client
         headers: $config['headers'],
         transport: $transport,
         profile: $profile,
-        cache: Cache::files(SITE_ROOT.'/var/cache'),
-        logger: $config['request_log'] ? new RequestLog(SITE_ROOT.'/var/measure/requests.log', page_path()) : null,
+        cache: Cache::files($config['var_dir'].'/cache'),
+        logger: $config['request_log'] ? new RequestLog($config['var_dir'].'/measure/requests.log', page_path()) : null,
         feedToken: $config['feed_token'],
         erasedSubjects: erasure_store()->guard(),
     );
@@ -247,7 +318,7 @@ function furni_render_client(): Client
     if ($client !== null) {
         return $client;
     }
-    $transport = $config['dispatch_cap'] === null ? null : new DispatchBudget(new GuzzleTransport(5.0, 20.0), $config['dispatch_cap'], SITE_ROOT.'/var/measure/dispatches.log');
+    $transport = $config['dispatch_cap'] === null ? null : new DispatchBudget(new GuzzleTransport(5.0, 20.0), $config['dispatch_cap'], $config['var_dir'].'/measure/dispatches.log');
     $client = Furni::client($config['key'], baseUrl: $config['base_url'], appName: APP_NAME, headers: $config['headers'], transport: $transport);
 
     return $client;
@@ -289,7 +360,9 @@ function erasure_store(): ErasureStore
 /** What the site deletes for an erased Habbo: its cached API answers and the log lines that name them. */
 function erasure_purge(): Purge
 {
-    return new Purge(SITE_ROOT.'/var/cache', [SITE_ROOT.'/var/log/*.log', SITE_ROOT.'/var/measure/dispatches*details*']);
+    $var = site_config()['var_dir'];
+
+    return new Purge($var.'/cache', [$var.'/log/*.log', $var.'/measure/dispatches*details*']);
 }
 
 /**
@@ -453,7 +526,7 @@ function describe_failure(Throwable|string $failure): array
 /** Writes a failure to var/log (never to the page). SDK messages carry no credentials. */
 function log_failure(Throwable $e): void
 {
-    $dir = SITE_ROOT.'/var/log';
+    $dir = site_config()['var_dir'].'/log';
     if (! is_dir($dir)) {
         @mkdir($dir, 0o775, true);
     }

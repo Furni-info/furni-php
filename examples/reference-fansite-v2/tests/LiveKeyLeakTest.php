@@ -125,6 +125,24 @@ final class LiveKeyLeakTest extends TestCase
         self::assertSame($before, substr_count((string) file_get_contents($log), '/v1/'));
     }
 
+    public function test_a_production_profile_that_asks_for_the_proxy_or_the_request_log_does_not_run(): void
+    {
+        $log = $this->tempFile('stub');
+        $stub = $this->start(['STUB_KEY' => self::KEY, 'STUB_LOG' => $log, 'STUB_OTHER_KEY' => self::OTHER_KEY], dirname(__DIR__).'/tests/support', 'stub-api.php');
+        $site = $this->site($stub, ['FURNI_CLUB_CONFIG' => __DIR__.'/production-refused-config.php']);
+
+        foreach (['/', '/furni.php?q=sofa', '/market.php'] as $path) {
+            [$status, , $body] = $this->get($site, $path);
+            self::assertSame(503, $status, $path);
+            self::assertStringContainsString('isn’t connected to Furni.info', $body);
+            self::assertStringContainsString('isn’t affiliated with or endorsed by Sulake', $body, 'the error page carries the fan-site disclaimer');
+            self::assertStringNotContainsString(self::KEY, $body);
+        }
+        [$status] = $this->get($site, '/render-proxy.php/render/furni/throne.webp');
+        self::assertNotSame(200, $status, 'the proxy is not served');
+        self::assertSame('', is_file($log) ? (string) file_get_contents($log) : '', 'nothing reached the API');
+    }
+
     public function test_every_script_and_style_sheet_is_free_of_it(): void
     {
         $stub = $this->start(['STUB_KEY' => self::KEY, 'STUB_OTHER_KEY' => self::OTHER_KEY], dirname(__DIR__).'/tests/support', 'stub-api.php');

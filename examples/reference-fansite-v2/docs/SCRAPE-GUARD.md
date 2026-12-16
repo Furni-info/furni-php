@@ -27,6 +27,8 @@ sent). An answer from the SDK's file cache, or from the short answer cache below
 | Real API calls for the whole demo per UTC day | 4000 | `daily_budget` |
 | Real API calls one request may make | 20 (the heaviest page makes about 5) | `request_cap` |
 
+With `'profile' => 'production'` (config.example.php) the defaults become 40 page requests then 1 every 2 s, 25 real calls then 15 a minute, 10 deep then 1 a minute, a request cap of 12 and **3000 a day** for the whole site (`SITE_PRODUCTION_GUARD`); the profile also refuses `render_proxy`, the request log and any switch that turns the guard off. Keys you set under `guard` still win.
+
 The guard is **on in live mode**, and off in preview (fixture) mode unless `'guard' => ['enabled' => true]`.
 Its state is one JSON file, `var/guard/state.json` (git-ignored), holding token counts keyed by a salted
 hash of the visitor's address: the address itself is never stored or logged. Behind a reverse proxy,
