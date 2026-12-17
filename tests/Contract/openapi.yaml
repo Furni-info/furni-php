@@ -28757,7 +28757,7 @@ paths:
         -
           name: action
           in: query
-          description: 'Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame.'
+          description: "Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame. crr=N and drk=N take the game's hand-item id (as /hand-items lists it), drawn as the game draws it; sig=N is the sign number."
           schema:
             type: string
             maxLength: 64
@@ -29361,7 +29361,7 @@ paths:
         -
           name: action
           in: query
-          description: 'Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame.'
+          description: "Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame. crr=N and drk=N take the game's hand-item id (as /hand-items lists it), drawn as the game draws it; sig=N is the sign number."
           schema:
             type: string
             maxLength: 64
@@ -31313,7 +31313,7 @@ paths:
   '/render/hand-item/{spec}':
     get:
       operationId: render.hand_item
-      summary: "One hand item's own art (carry or drink, one direction) as a plain image, without an avatar."
+      summary: "One hand item's own art (carry or drink, one direction) as a plain image, without an avatar. The id is the game's hand-item id, as in /v1/hand-items; the art drawn is the one it resolves to in that mode."
       tags:
         - render
       parameters:
@@ -31403,13 +31403,13 @@ paths:
               schema:
                 type: string
             X-Available-Directions:
-              description: 'The directions the item has art for in the requested mode, comma-separated, ascending. Also on 404 no-hand-item-art.'
+              description: 'The directions the item has art for in the requested mode, comma-separated, ascending: the art the id resolves to, not the sprite whose number equals the id. Also on 404 no-hand-item-art.'
               required: true
               schema:
                 type: string
               example: '0,1,2,3,4,5'
             X-Available-Modes:
-              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`). Also on 404 no-hand-item-art.'
+              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`), each judged on the art the id resolves to in that mode. Also on 404 no-hand-item-art.'
               required: true
               schema:
                 type: string
@@ -31471,13 +31471,13 @@ paths:
               schema:
                 type: string
             X-Available-Directions:
-              description: 'The directions the item has art for in the requested mode, comma-separated, ascending. Also on 404 no-hand-item-art.'
+              description: 'The directions the item has art for in the requested mode, comma-separated, ascending: the art the id resolves to, not the sprite whose number equals the id. Also on 404 no-hand-item-art.'
               required: true
               schema:
                 type: string
               example: '0,1,2,3,4,5'
             X-Available-Modes:
-              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`). Also on 404 no-hand-item-art.'
+              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`), each judged on the art the id resolves to in that mode. Also on 404 no-hand-item-art.'
               required: true
               schema:
                 type: string
@@ -31535,13 +31535,13 @@ paths:
                   - no-hand-item-art
                   - not-found
             X-Available-Directions:
-              description: 'The directions the item has art for in the requested mode, comma-separated, ascending. Also on 404 no-hand-item-art. On no-hand-item-art.'
+              description: 'The directions the item has art for in the requested mode, comma-separated, ascending: the art the id resolves to, not the sprite whose number equals the id. Also on 404 no-hand-item-art. On no-hand-item-art.'
               required: false
               schema:
                 type: string
               example: '0,1,2,3,4,5'
             X-Available-Modes:
-              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`). Also on 404 no-hand-item-art. On no-hand-item-art.'
+              description: 'The modes the item has art in at any direction, comma-separated (`crr` before `drk`), each judged on the art the id resolves to in that mode. Also on 404 no-hand-item-art. On no-hand-item-art.'
               required: false
               schema:
                 type: string
@@ -31718,7 +31718,7 @@ paths:
         -
           name: action
           in: query
-          description: 'Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame.'
+          description: "Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame. crr=N and drk=N take the game's hand-item id (as /hand-items lists it), drawn as the game draws it; sig=N is the sign number."
           schema:
             type: string
             maxLength: 64
@@ -32239,7 +32239,7 @@ paths:
         -
           name: action
           in: query
-          description: 'Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame.'
+          description: "Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame. crr=N and drk=N take the game's hand-item id (as /hand-items lists it), drawn as the game draws it; sig=N is the sign number."
           schema:
             type: string
             maxLength: 64
@@ -35410,7 +35410,7 @@ paths:
         -
           name: action
           in: query
-          description: 'Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame.'
+          description: "Comma list: std wlk sit lay dance · wav respect sig=N · crr=N drk=N; wlk=N selects a frame. crr=N and drk=N take the game's hand-item id (as /hand-items lists it), drawn as the game draws it; sig=N is the sign number."
           schema:
             type: string
             maxLength: 64
@@ -41198,25 +41198,25 @@ components:
       properties:
         id:
           type: integer
-          description: "The game's own hand-item id; the N of crr=N / drk=N."
+          description: "The game's own hand-item id, 0–9999: the N of crr=N / drk=N and the <id> of the text handitem<id>. Not the number of the art's sprite: per mode, the game's avatar-action table lists the art for an id, and an id it does not list draws the table's default art."
           x-furni-provenance: fact
         has_art:
           type: boolean
-          description: 'True when we hold art for at least one mode; false means a render draws nothing in the hand for this id in either mode.'
+          description: "True when the art this id draws exists for at least one mode; false means a render draws nothing in the hand for this id in either mode. Judged on the art the id resolves to, so an id the game's table does not list is judged on the table's default art."
           x-furni-provenance: fact
         carry_art:
           type: boolean
-          description: 'Art held for crr=<id>.'
+          description: 'Art exists for crr=<id> (the art the id resolves to in the carry table).'
           x-furni-provenance: fact
         drink_art:
           type: boolean
-          description: 'Art held for drk=<id>.'
+          description: 'Art exists for drk=<id> (the art the id resolves to in the use table).'
           x-furni-provenance: fact
         modes:
           type: array
           items:
             type: string
-          description: 'The modes with art, crr before drk: ["crr","drk"], ["crr"] or []. Every id with drink art also has carry art, not the reverse.'
+          description: 'The modes with art, crr before drk: ["crr","drk"], ["crr"], ["drk"] or []. Carry and drink resolve separately, so either can be missing.'
           x-furni-provenance: fact
         name:
           type:

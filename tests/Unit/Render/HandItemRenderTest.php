@@ -161,6 +161,17 @@ final class HandItemRenderTest extends TestCase
         }
     }
 
+    public function test_a_ten_digit_id_is_the_fixtures_invalid_hand_item_id(): void
+    {
+        $client = Furni::client(transport: new MockTransport(RenderFixtures::answer(...)));
+        try {
+            $client->render()->fetch($client->render()->handItem(12345678901));
+            self::fail('400');
+        } catch (BadRequestException $e) {
+            self::assertSame('invalid-hand-item-id', $e->slug());
+        }
+    }
+
     public function test_the_two_400s_are_bad_requests_with_their_slugs(): void
     {
         $t = new MockTransport();

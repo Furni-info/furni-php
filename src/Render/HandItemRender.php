@@ -13,8 +13,10 @@ use InvalidArgumentException;
  * animation. The answer's {@see RenderImage::mode()}, {@see RenderImage::availableDirections()} and
  * {@see RenderImage::availableModes()} say what was drawn and what else exists.
  *
- * Carry and drink art do not share ids, and every id with drink art also has carry art. The direction is
- * **exact**: it never snaps to a nearby one, so asking for one the item has no art for is
+ * The id is the game's hand-item id, as `$client->handItems()` lists it (0–9999). Carry and drink resolve
+ * separately to their art, so an item can have either mode alone. An id that is not in the list is
+ * `404 no-such-hand-item` here (the avatar render draws default art for it instead); an id too long to be one
+ * (ten digits or more) is `400 invalid-hand-item-id`. The direction is **exact**: it never snaps to a nearby one, so asking for one the item has no art for is
  * `404 no-hand-item-art` ({@see \Furni\Exceptions\NoHandItemArtException}), which lists the directions it has.
  *
  * @since 1.0.0-beta.4

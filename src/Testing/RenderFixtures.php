@@ -21,7 +21,7 @@ use Furni\Http\Response;
  *
  * {@see answer()} routes by URL: the extension picks the format, `rare_dragonlamp` is a stateful
  * furni (states 0 and 1), `nosuchfurni` is `404 unknown-furni`, a room route carries a tile origin
- * and size, a hand item `1` has carry and drink art and `76` carry only (`999999` is unknown), `RENDERPENDING…` as a stored-room id is `423 capture-pending`, `ratelimited` as a
+ * and size, a hand item `1` has carry and drink art and `76` carry only (`999999` is unknown, ten digits or more is `400 invalid-hand-item-id`), `RENDERPENDING…` as a stored-room id is `423 capture-pending`, `ratelimited` as a
  * classname is `429 rate-limit-exceeded`, and `If-None-Match` on the fixture's ETag is a `304`.
  */
 final class RenderFixtures
@@ -77,6 +77,9 @@ final class RenderFixtures
      */
     public static function handItem(int $id, string $format = 'png', int $scale = 1, string $mode = 'crr', int $direction = 2): Response
     {
+        if ($id > 9999999999) {
+            return self::errorPixel(400, 'invalid-hand-item-id'); // ten digits or more is not a hand-item id
+        }
         $modes = match ($id) {
             1 => ['crr' => [0, 2, 4, 6], 'drk' => [0, 2, 4, 6]],
             76 => ['crr' => [0, 2]],

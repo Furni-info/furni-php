@@ -71,15 +71,22 @@ has come from `$client->handItems()`. Keyless, browser-safe, `webp` (the default
 (`drk`); `direction` is `0`–`7` (default `2`) and **exact**, it never snaps to a nearby one as a furni does.
 **Since 1.0.0-beta.4.**
 
+**Hand-item ids are the game's own.** The id is the N of `Action::carry(N)` / `Action::drink(N)` and of the text
+`handitem<N>`. Until 2026-12-17 the API keyed `/hand-items` and this route by the number of the art's sprite, which
+did not match; the same number can now be a different item, and rows that existed only as sprite numbers are gone.
+Re-read ids from `$client->handItems()` rather than keeping ones saved earlier. Carry and drink resolve separately, so
+an item can have art in one mode only.
+
 `fetch()` adds what the server says about the art: `$image->mode()`, `$image->direction()`,
 `$image->availableDirections()` (the directions that have art in that mode) and `$image->availableModes()`.
 Unlike the avatar render, which draws nothing for an id without art, this route answers `404` so a picker can tell:
 
-- `NoSuchHandItemException` (`no-such-hand-item`): the id is not in the hand-item reference.
+- `NoSuchHandItemException` (`no-such-hand-item`): the id is not in the hand-item reference (`$client->handItems()`, ids 0–9999).
+  The avatar render does not fail for such an id (`crr=N`, `drk=N`): it draws the game's default art.
 - `NoHandItemArtException` (`no-hand-item-art`): the id is listed but has no art for that mode and direction. Its
   `availableDirections()` and `availableModes()` say what to ask for instead (both from the problem body, or from the
   `X-Available-*` headers when the answer was an error pixel). An empty `availableDirections()` means the mode has no art at all.
-- `400 invalid-hand-item-id` and `400 unsupported-format` are `BadRequestException`s with those slugs.
+- `400 invalid-hand-item-id` (not a number, or ten digits or more) and `400 unsupported-format` are `BadRequestException`s with those slugs.
 
 Both 404s are `NotFoundException`s, so code that catches that keeps working.
 

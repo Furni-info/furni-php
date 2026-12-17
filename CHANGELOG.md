@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed what a hand-item id means, following the API: the `id` of `$client->handItems()` rows, the id of `$client->render()->handItem($id)` and the N of `Action::carry(N)` / `Action::drink(N)` (and of `crr=N` / `drk=N` on every avatar render) are the game's own hand-item ids, 0–9999. Until 2026-12-17 the API keyed the list and the hand-item render by the number of the art's sprite, so a stored id can now name a different item, and rows that existed only as sprite numbers are gone. Re-read ids from `handItems()`. Carry and drink resolve separately, so a row can have drink art without carry art. The avatar render draws the game's default art for an id the table does not list; `render()->handItem()` still answers `404 no-such-hand-item` for one that is not in the list, and `400 invalid-hand-item-id` for ten digits or more. No type or call changes; `RenderFixtures` answers the 400 for ten digits or more.
+
 ## 1.0.0-beta.4 — 2026-12-17
 
 The guides and the method reference mark each feature added since 1.0.0-beta.3 **Since 1.0.0-beta.4**. The contract is pinned to the live release.

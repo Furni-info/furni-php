@@ -1296,7 +1296,7 @@ A badge code resolved to its group (`/groups/resolve?badge=`). Only discovered g
 
 ### HandItem
 
-One entry of the hand-item reference (`/hand-items`): an id the avatar render accepts as `action=crr=N` (carry) or `action=drk=N` (drink). The list says which ids draw, not which are legal: any other id is not an error, the render just shows nothing in the hand.
+One entry of the hand-item reference (`/hand-items`): the game's own hand-item id (0–9999), the N of `action=crr=N` (carry) or `action=drk=N` (drink) on the avatar render. Since the 2026-12-17 release the id is the game's id, not the number of the art's sprite it was before (a breaking change on the server's side): an id you stored from an earlier response may now name a different item, so do not keep them.
 
 | field | type | |
 |---|---|---|

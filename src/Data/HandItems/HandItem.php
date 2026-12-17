@@ -9,9 +9,14 @@ use Furni\Hotel;
 use Furni\Hydration\Reader;
 
 /**
- * One entry of the hand-item reference (`/hand-items`): an id the avatar render accepts as
- * `action=crr=N` (carry) or `action=drk=N` (drink). The list says which ids draw, not which are
- * legal: any other id is not an error, the render just shows nothing in the hand.
+ * One entry of the hand-item reference (`/hand-items`): the game's own hand-item id (0–9999), the N of
+ * `action=crr=N` (carry) or `action=drk=N` (drink) on the avatar render. Since the 2026-12-17 release the id
+ * is the game's id, not the number of the art's sprite it was before (a breaking change on the server's side):
+ * an id you stored from an earlier response may now name a different item, so do not keep them.
+ *
+ * Carry and drink resolve separately to their art, so a row can have either mode alone (`modes` of `['drk']`
+ * is possible). The list says which ids have art, not which are legal: an id the game's table does not list is
+ * not an error on the avatar render, it draws the table's default art (`has_art` is judged on that art).
  *
  * `name` is localized to the hotel the query was given (else the texts' authoritative language;
  * `nameHotel` says which) and is null when no hotel's texts name the id.

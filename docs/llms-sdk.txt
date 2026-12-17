@@ -616,7 +616,7 @@ generated from the code, so it lists every one:
 | `MissingApiKeyException` | `LogicException` | no API answer: raised by the SDK | A keyed operation was called on a client that has no API key. Raised locally, before any I/O. |
 | `NoArtAtSizeException` | `UnprocessableException` | slug `no-art-at-size` | 422 no-art-at-size: a furni render at a pixel `size` the item has no art for (its manifest may declare the size, but ships nothing for it). Never a scaled-down other size: ask for one of `availableSizes()`, or `size=icon`. |
 | `NoHandItemArtException` | `NotFoundException` | slug `no-hand-item-art` | 404 no-hand-item-art: the hand item is listed but has no art for the requested `mode` and `direction` (art that is only a 1×1 placeholder frame counts as absent). Ask again with one of `availableDirections()` (in the mode you asked for) or one of `availableModes()`. |
-| `NoSuchHandItemException` | `NotFoundException` | slug `no-such-hand-item` | 404 no-such-hand-item: a hand-item render for an id that is not in the hand-item reference (`$client->handItems()`): the server holds no art and no name for it. |
+| `NoSuchHandItemException` | `NotFoundException` | slug `no-such-hand-item` | 404 no-such-hand-item: a hand-item render for an id that is not in the hand-item reference (`$client->handItems()`, ids 0–9999): the game's table and the texts do not name it. The avatar render draws default art for such an id instead of failing. |
 | `NotAcceptableException` | `FurniApiException` | HTTP 406, slug `not-acceptable` | 406 not-acceptable: the request's Accept header excluded application/json. |
 | `NotFoundException` | `FurniApiException` | HTTP 404, slug `not-found` | 404 not-found: the entity does not exist. Nonexistence is never an availability state. Note: a deployment that does not serve an endpoint family also answers 404. |
 | `PayloadTooLargeException` | `FurniApiException` | HTTP 413, slug `payload-too-large` | 413 payload-too-large. |
@@ -3032,15 +3032,22 @@ has come from `$client->handItems()`. Keyless, browser-safe, `webp` (the default
 (`drk`); `direction` is `0`–`7` (default `2`) and **exact**, it never snaps to a nearby one as a furni does.
 **Since 1.0.0-beta.4.**
 
+**Hand-item ids are the game's own.** The id is the N of `Action::carry(N)` / `Action::drink(N)` and of the text
+`handitem<N>`. Until 2026-12-17 the API keyed `/hand-items` and this route by the number of the art's sprite, which
+did not match; the same number can now be a different item, and rows that existed only as sprite numbers are gone.
+Re-read ids from `$client->handItems()` rather than keeping ones saved earlier. Carry and drink resolve separately, so
+an item can have art in one mode only.
+
 `fetch()` adds what the server says about the art: `$image->mode()`, `$image->direction()`,
 `$image->availableDirections()` (the directions that have art in that mode) and `$image->availableModes()`.
 Unlike the avatar render, which draws nothing for an id without art, this route answers `404` so a picker can tell:
 
-- `NoSuchHandItemException` (`no-such-hand-item`): the id is not in the hand-item reference.
+- `NoSuchHandItemException` (`no-such-hand-item`): the id is not in the hand-item reference (`$client->handItems()`, ids 0–9999).
+  The avatar render does not fail for such an id (`crr=N`, `drk=N`): it draws the game's default art.
 - `NoHandItemArtException` (`no-hand-item-art`): the id is listed but has no art for that mode and direction. Its
   `availableDirections()` and `availableModes()` say what to ask for instead (both from the problem body, or from the
   `X-Available-*` headers when the answer was an error pixel). An empty `availableDirections()` means the mode has no art at all.
-- `400 invalid-hand-item-id` and `400 unsupported-format` are `BadRequestException`s with those slugs.
+- `400 invalid-hand-item-id` (not a number, or ten digits or more) and `400 unsupported-format` are `BadRequestException`s with those slugs.
 
 Both 404s are `NotFoundException`s, so code that catches that keeps working.
 
@@ -4174,7 +4181,7 @@ Also has the methods of `PaginatedQuery`.
 
 ### HandItemsQuery
 
-`$client->handItems()`: the hand-item reference, every id the avatar render accepts as `action=crr=N` or `drk=N`, which modes have art, and localized names. Bounded (one request, cost 1; the whole list, `id` ascending). On a hotel context (`$client->hotel(Hotel::NL)->handItems()`) the names are localized to that hotel.
+`$client->handItems()`: the hand-item reference, every id the avatar render accepts as `action=crr=N` or `drk=N` (the game's own hand-item ids, 0–9999), which modes have art, and localized names. Bounded (one request, cost 1; the whole list, `id` ascending). On a hotel context (`$client->hotel(Hotel::NL)->handItems()`) the names are localized to that hotel.
 
 Also has the methods of `Query`.
 
@@ -4757,7 +4764,7 @@ Also has the methods of `PaginatedQuery`.
 Avatar `action` tokens (09). Postures are a closed set; the arm actions that take a game id (`sig`, `crr`, `drk`) and a cycle frame (`wlk=N`) are built here from ints. Pass the results to `action(...)`, which joins them in the order given.
 
 - `static carry(int $itemId): string` — Right arm `crr=N`: carry an item by the game's item id.
-- `static drink(int $variant): string` — Right arm `drk=N`: drink variant N.
+- `static drink(int $variant): string` — Right arm `drk=N`: drink an item by the game's hand-item id (as `$client->handItems()` lists it).
 - `static sign(int $id): string` — Left arm `sig=N`.
 - `static walkFrame(int $frame): string` — `wlk=N`: frame N of the walk cycle.
 
@@ -5475,7 +5482,7 @@ class, or `FurniApiException` for any API answer. All in namespace `Furni\Except
 | `MissingApiKeyException` | `LogicException` | no API answer: raised by the SDK | A keyed operation was called on a client that has no API key. Raised locally, before any I/O. |
 | `NoArtAtSizeException` | `UnprocessableException` | slug `no-art-at-size` | 422 no-art-at-size: a furni render at a pixel `size` the item has no art for (its manifest may declare the size, but ships nothing for it). Never a scaled-down other size: ask for one of `availableSizes()`, or `size=icon`. |
 | `NoHandItemArtException` | `NotFoundException` | slug `no-hand-item-art` | 404 no-hand-item-art: the hand item is listed but has no art for the requested `mode` and `direction` (art that is only a 1×1 placeholder frame counts as absent). Ask again with one of `availableDirections()` (in the mode you asked for) or one of `availableModes()`. |
-| `NoSuchHandItemException` | `NotFoundException` | slug `no-such-hand-item` | 404 no-such-hand-item: a hand-item render for an id that is not in the hand-item reference (`$client->handItems()`): the server holds no art and no name for it. |
+| `NoSuchHandItemException` | `NotFoundException` | slug `no-such-hand-item` | 404 no-such-hand-item: a hand-item render for an id that is not in the hand-item reference (`$client->handItems()`, ids 0–9999): the game's table and the texts do not name it. The avatar render draws default art for such an id instead of failing. |
 | `NotAcceptableException` | `FurniApiException` | HTTP 406, slug `not-acceptable` | 406 not-acceptable: the request's Accept header excluded application/json. |
 | `NotFoundException` | `FurniApiException` | HTTP 404, slug `not-found` | 404 not-found: the entity does not exist. Nonexistence is never an availability state. Note: a deployment that does not serve an endpoint family also answers 404. |
 | `PayloadTooLargeException` | `FurniApiException` | HTTP 413, slug `payload-too-large` | 413 payload-too-large. |

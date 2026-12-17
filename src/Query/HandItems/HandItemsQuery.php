@@ -14,7 +14,7 @@ use Furni\Results\ResultList;
 
 /**
  * `$client->handItems()`: the hand-item reference, every id the avatar render accepts as
- * `action=crr=N` or `drk=N`, which modes have art, and localized names. Bounded (one request, cost 1;
+ * `action=crr=N` or `drk=N` (the game's own hand-item ids, 0–9999), which modes have art, and localized names. Bounded (one request, cost 1;
  * the whole list, `id` ascending). On a hotel context (`$client->hotel(Hotel::NL)->handItems()`) the
  * names are localized to that hotel.
  *

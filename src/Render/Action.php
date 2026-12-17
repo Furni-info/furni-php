@@ -47,7 +47,7 @@ final class Action
         return self::numbered('crr', $itemId);
     }
 
-    /** Right arm `drk=N`: drink variant N. */
+    /** Right arm `drk=N`: drink an item by the game's hand-item id (as `$client->handItems()` lists it). */
     public static function drink(int $variant): string
     {
         return self::numbered('drk', $variant);
