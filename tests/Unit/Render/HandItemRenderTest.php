@@ -161,14 +161,29 @@ final class HandItemRenderTest extends TestCase
         }
     }
 
-    public function test_a_ten_digit_id_is_the_fixtures_invalid_hand_item_id(): void
+    public function test_ten_digits_or_more_is_the_fixtures_invalid_hand_item_id(): void
     {
         $client = Furni::client(transport: new MockTransport(RenderFixtures::answer(...)));
-        try {
-            $client->render()->fetch($client->render()->handItem(12345678901));
-            self::fail('400');
-        } catch (BadRequestException $e) {
-            self::assertSame('invalid-hand-item-id', $e->slug());
+        foreach ([1000000000, 1234567890, 12345678901] as $id) {
+            try {
+                $client->render()->fetch($client->render()->handItem($id));
+                self::fail("{$id}: 400");
+            } catch (BadRequestException $e) {
+                self::assertSame('invalid-hand-item-id', $e->slug(), (string) $id);
+            }
+        }
+    }
+
+    public function test_nine_digits_is_still_an_unknown_hand_item_not_a_bad_id(): void
+    {
+        $client = Furni::client(transport: new MockTransport(RenderFixtures::answer(...)));
+        foreach ([10000, 999999, 999999999] as $id) {
+            try {
+                $client->render()->fetch($client->render()->handItem($id));
+                self::fail("{$id}: 404");
+            } catch (NoSuchHandItemException $e) {
+                self::assertSame('no-such-hand-item', $e->slug(), (string) $id);
+            }
         }
     }
 

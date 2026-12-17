@@ -77,7 +77,7 @@ final class RenderFixtures
      */
     public static function handItem(int $id, string $format = 'png', int $scale = 1, string $mode = 'crr', int $direction = 2): Response
     {
-        if ($id > 9999999999) {
+        if ($id >= 1000000000) {
             return self::errorPixel(400, 'invalid-hand-item-id'); // ten digits or more is not a hand-item id
         }
         $modes = match ($id) {
