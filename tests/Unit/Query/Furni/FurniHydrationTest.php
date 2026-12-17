@@ -98,6 +98,13 @@ final class FurniHydrationTest extends TestCase
         self::assertFalse($b->declared->lay);
     }
 
+    public function test_an_undeclared_behaviour_served_null_after_the_sunset_decodes_as_null(): void
+    {
+        $b = \Furni\Data\Furni\Behaviours::fromReader(\Furni\Hydration\Reader::of(['sit' => null, 'lay' => null, 'stand' => true, 'stack' => false, 'declared' => ['sit' => false, 'lay' => false, 'stand' => true, 'stack' => true]]));
+        self::assertSame([null, null, true, false], [$b->sit, $b->lay, $b->stand, $b->stack]);
+        self::assertFalse($b->declared?->sit);
+    }
+
     public function test_localization_fallback_null_description_and_a_facts_group_that_is_not_collected(): void
     {
         $item = $this->client()->hotel(Hotel::NL)->furni()->get('xmas_c26_giftpile');

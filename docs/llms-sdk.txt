@@ -705,13 +705,13 @@ still throw.
 
 **Since 1.0.0-beta.4.** A furni's `facts->behaviours` (`sit`, `lay`, `stand`, `stack`) are taken from its furnidata,
 and furnidata does not declare every behaviour for every item. An undeclared behaviour is served `false`, which
-means *not declared*, never "the item cannot do this". `facts->behaviours->declared` (`DeclaredBehaviours`) says,
+means *not declared*, never "the item cannot do this". **From 2027-01-17 the API sends `null` instead of `false` for an undeclared behaviour** (announced in the changelog), so the four values are `?bool` already: read them with `=== true`, never `=== false`. `facts->behaviours->declared` (`DeclaredBehaviours`) says,
 per behaviour, whether furnidata declares it:
 
 ```php
 $b = $item->facts->behaviours;
 $label = match (true) {
-    $b->stack           => 'Things can be stacked on it',
+    $b->stack === true  => 'Things can be stacked on it',
     $b->declared?->stack => 'Cannot be stacked on',      // declared, and declared false
     default             => 'Unknown',                   // furnidata says nothing: do not claim "no"
 };

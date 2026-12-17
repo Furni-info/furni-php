@@ -910,7 +910,7 @@ function studio_room_furni_meta(Client $client, string $classname, string $base)
         $still[(string) $d] = Render::at($base)->furni($classname)->scale(2)->direction($d)->url();
     }
 
-    return ['cn' => $classname, 'w' => max(1, $facts->dimensions->x), 'l' => max(1, $facts->dimensions->y), 'z' => (float) $facts->dimensions->z, 'stack' => $facts->behaviours->stack, 'dirs' => $dirs, 'states' => max(1, count($visual->states ?? [])), 'still' => $still];
+    return ['cn' => $classname, 'w' => max(1, $facts->dimensions->x), 'l' => max(1, $facts->dimensions->y), 'z' => (float) $facts->dimensions->z, 'stack' => $facts->behaviours->stack === true, 'dirs' => $dirs, 'states' => max(1, count($visual->states ?? [])), 'still' => $still];
 }
 
 // ---- saved rooms: the one keyed write, behind an operator switch -------------------------------------

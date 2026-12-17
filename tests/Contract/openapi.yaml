@@ -31332,6 +31332,7 @@ paths:
             enum:
               - crr
               - drk
+            default: crr
         -
           name: direction
           in: query
@@ -31340,6 +31341,7 @@ paths:
             type: integer
             minimum: 0
             maximum: 7
+            default: 2
         -
           name: cb
           in: query
