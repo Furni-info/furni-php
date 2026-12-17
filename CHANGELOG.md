@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 1.0.0-beta.4 — TBD (set on tag day)
+## 1.0.0-beta.4 — 2026-12-17
 
 The guides and the method reference mark each feature added since 1.0.0-beta.3 **Since 1.0.0-beta.4**. The contract is pinned to the live release.
 
