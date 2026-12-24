@@ -131,6 +131,43 @@ with the headers above, the error cases and a 304 (see its class doc for the rou
 only image routes relative to the API root pass (`InvalidArgumentException` otherwise: a host, `..`, an encoded slash, a
 fragment, another route), and it only ever goes to the API's own origin.
 
+## Stacks and `z: "auto"`: the server works out the heights
+
+**Since 1.0.0-beta.5.** To put furni on top of one another you do not need to know how tall each one is. A
+`RoomStack` lists the furni of one tile bottom first; the server rests each on the highest point under its
+footprint (the plan's tile height and whatever lies there before it) and uses the furni's own default stack
+height. The SDK does no height maths.
+
+```php
+use Furni\Render\Room\{FloorItem, RoomSpec, RoomStack, StackItem};
+
+// Three wired boxes on one tile: drawn at z 0, 0.65 and 1.3
+$spec = RoomSpec::plan(['xxxxx', 'x000x', 'x000x', 'x000x', 'xxxxx'])
+    ->withStack(RoomStack::at(2, 2, dir: 2)->with(
+        'wf_trg_at_given_time',
+        'wf_act_move_furni_as_group',
+        new StackItem('wf_act_show_message', state: '1', dir: 4),   // a state, direction or flag: use a StackItem
+    ));
+
+$render->room($spec)->url();                 // or $client->render()->postedRoom($spec)
+```
+
+- `RoomStack::at($x, $y, $dir = null)` starts an empty stack and `->with(...)` puts furni on top, a classname or a
+  `StackItem` (`state`, `dir`, `ghost`, `hidden`, `animate`; only what you set is sent). The stack's `dir` (the server's
+  default is `0`) is the default for its items and an item's own `dir` overrides it. `withStack()` takes several stacks.
+- One furni on top of what is already there: `new FloorItem('throne', 2, 2, FloorItem::AUTO)` is `"z": "auto"`. A `z` of
+  `null` is simply not sent, which the server reads as `0`; any other string is refused when you build the item.
+- Explicit `items` are placed first, then the stacks in order. An unknown classname is skipped and listed in
+  `X-Render-Warnings` (`$image->warnings()` when you `fetch()`); it adds no height.
+- A stack on a tile with no floor, an empty stack or a bad `dir` is `422 invalid-spec` (`InvalidSpecException`) naming the
+  field: the SDK leaves those to the server. A stack's items count toward the 2,000-item limit
+  (`TooManyItemsException`), which `composedRooms()->create()` checks first.
+- **For a composed room the heights are frozen.** They are worked out once, when the room is created, and never change
+  for that id; `composedRooms()->get($id)->spec` returns the items with their `z`, not the stacks (the same scene written
+  out with those `z` values is the same stored room). A render from a URL or a POST (`room()`, `postedRoom()`) works them
+  out at the time of the request, so it follows a change of a furni's height.
+- `RoomSpec::fromArray()` reads `stacks` and `"z": "auto"` and `toArray()` writes them back, so a spec round-trips.
+
 ## Composed rooms
 
 Store a `RoomSpec` once and render it by a stable id. Creating and deleting need a **secret** key (a

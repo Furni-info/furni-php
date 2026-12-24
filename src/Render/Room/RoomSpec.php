@@ -16,6 +16,8 @@ namespace Furni\Render\Room;
  *     ->withItem(new FloorItem('throne', 2, 2, dir: 2));
  * ```
  *
+ * Furni stacked on one tile: {@see RoomStack} (`withStack()`), or `new FloorItem(…, z: FloorItem::AUTO)`; the server works out the heights.
+ *
  * `avatars[]` is not modelled: V1 rejects it (`422 invalid-spec`).
  */
 final readonly class RoomSpec
@@ -24,6 +26,7 @@ final readonly class RoomSpec
 
     /**
      * @param list<FloorItem>           $items
+     * @param list<RoomStack>           $stacks
      * @param list<WallItem>            $wallItems
      * @param list<AreaHide>            $areaHides
      * @param array<string, mixed>|null $door
@@ -40,6 +43,7 @@ final readonly class RoomSpec
         public int|float|null $floorThickness = null,
         public ?array $decor = null,
         public array $items = [],
+        public array $stacks = [],
         public array $wallItems = [],
         public array $areaHides = [],
         public array $extra = [],
@@ -95,6 +99,17 @@ final readonly class RoomSpec
         return $this->copy(items: [...$this->items, ...array_values($items)]);
     }
 
+    /**
+     * Stacks the server places: each item rests on the highest point under its footprint, so you never
+     * work out a height. Heights are frozen when a composed room is created. See {@see RoomStack}.
+     *
+     * @since 1.0.0-beta.5
+     */
+    public function withStack(RoomStack ...$stacks): self
+    {
+        return $this->copy(stacks: [...$this->stacks, ...array_values($stacks)]);
+    }
+
     public function withWallItem(WallItem ...$items): self
     {
         return $this->copy(wallItems: [...$this->wallItems, ...array_values($items)]);
@@ -112,11 +127,17 @@ final readonly class RoomSpec
      */
     public static function fromArray(array $a): self
     {
-        $known = ['version', 'plan', 'door', 'wallHeight', 'scale32', 'walls', 'floorThickness', 'decor', 'items', 'wallItems', 'areaHides'];
+        $known = ['version', 'plan', 'door', 'wallHeight', 'scale32', 'walls', 'floorThickness', 'decor', 'items', 'stacks', 'wallItems', 'areaHides'];
         $items = [];
         foreach (is_array($a['items'] ?? null) ? $a['items'] : [] as $i) {
             if (is_array($i)) {
                 $items[] = FloorItem::fromArray($i);
+            }
+        }
+        $stacks = [];
+        foreach (is_array($a['stacks'] ?? null) ? $a['stacks'] : [] as $i) {
+            if (is_array($i)) {
+                $stacks[] = RoomStack::fromArray($i);
             }
         }
         $wallItems = [];
@@ -146,6 +167,7 @@ final readonly class RoomSpec
             is_int($a['floorThickness'] ?? null) || is_float($a['floorThickness'] ?? null) ? $a['floorThickness'] : null,
             self::stringKeyed($a['decor'] ?? null),
             $items,
+            $stacks,
             $wallItems,
             $hides,
             $extra,
@@ -169,6 +191,9 @@ final readonly class RoomSpec
         }
         if ($this->items !== []) {
             $out['items'] = array_map(static fn(FloorItem $i): array => $i->toArray(), $this->items);
+        }
+        if ($this->stacks !== []) {
+            $out['stacks'] = array_map(static fn(RoomStack $s): array => $s->toArray(), $this->stacks);
         }
         if ($this->wallItems !== []) {
             $out['wallItems'] = array_map(static fn(WallItem $i): array => $i->toArray(), $this->wallItems);
@@ -204,6 +229,7 @@ final readonly class RoomSpec
      * @param array<string, mixed>|null $walls
      * @param array<string, mixed>|null $decor
      * @param list<FloorItem>|null      $items
+     * @param list<RoomStack>|null      $stacks
      * @param list<WallItem>|null       $wallItems
      * @param list<AreaHide>|null       $areaHides
      */
@@ -215,6 +241,7 @@ final readonly class RoomSpec
         int|float|null $floorThickness = null,
         ?array $decor = null,
         ?array $items = null,
+        ?array $stacks = null,
         ?array $wallItems = null,
         ?array $areaHides = null,
     ): self {
@@ -227,6 +254,7 @@ final readonly class RoomSpec
             $floorThickness ?? $this->floorThickness,
             $decor ?? $this->decor,
             $items ?? $this->items,
+            $stacks ?? $this->stacks,
             $wallItems ?? $this->wallItems,
             $areaHides ?? $this->areaHides,
             $this->extra,

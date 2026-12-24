@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `RoomSpec::withStack(RoomStack ...)`, `RoomStack::at($x, $y, $dir)->with('classname', new StackItem(...))` and `StackItem` (`classname`, `state`, `dir`, `ghost`, `hidden`, `animate`): the RoomSpec `stacks[]` the server places, each furni resting on the highest point under its footprint. The SDK does no height maths; heights are worked out by the server and, for a composed room, frozen when it is created.
+- Added `FloorItem::AUTO` for `"z": "auto"`: `FloorItem::$z` accepts it, `null` is still omitted (the server reads it as 0), and any other string throws `InvalidArgumentException`. Before, `RoomSpec::fromArray()` dropped a `"z": "auto"` to `null` without a word.
+- Changed `RoomSpec::fromArray()` and `toArray()` to round-trip `stacks` and `z: "auto"`. The items of a stack count toward the 2,000-item limit that `composedRooms()->create()` checks before it sends.
 - Changed what a hand-item id means, following the API: the `id` of `$client->handItems()` rows, the id of `$client->render()->handItem($id)` and the N of `Action::carry(N)` / `Action::drink(N)` (and of `crr=N` / `drk=N` on every avatar render) are the game's own hand-item ids, 0–9999. Until 2026-12-17 the API keyed the list and the hand-item render by the number of the art's sprite, so a stored id can now name a different item, and rows that existed only as sprite numbers are gone. Re-read ids from `handItems()`. Carry and drink resolve separately, so a row can have drink art without carry art. The avatar render draws the game's default art for an id the table does not list; `render()->handItem()` still answers `404 no-such-hand-item` for one that is not in the list, and `400 invalid-hand-item-id` for ten digits or more. No type or call changes; `RenderFixtures` answers the 400 for ten digits or more.
 
 ## 1.0.0-beta.4 — 2026-12-17

@@ -47,7 +47,8 @@ final class ComposedRoomLimits
                 throw self::local(422, 'meta-too-large', 'meta is at most 2 KB.');
             }
         }
-        if (count($spec->items) > self::ITEMS) {
+        $stacked = array_sum(array_map(static fn(\Furni\Render\Room\RoomStack $s): int => count($s->items), $spec->stacks));
+        if (count($spec->items) + $stacked > self::ITEMS) {
             throw self::local(422, 'too-many-items', 'A room holds at most 2,000 floor items.');
         }
         if (count($spec->wallItems) > self::WALL_ITEMS) {

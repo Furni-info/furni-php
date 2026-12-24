@@ -1777,9 +1777,30 @@ The document every room render mode consumes (RoomSpec). Immutable: each `with�
 - `withFloorThickness(int|float $thickness): RoomSpec`
 - `withItem(FloorItem ... $items): RoomSpec`
 - `withScale32(bool $scale32 = true): RoomSpec`
+- `withStack(RoomStack ... $stacks): RoomSpec` — Stacks the server places: each item rests on the highest point under its footprint, so you never work out a height. Heights are frozen when a composed room is created. See `RoomStack`. **Since 1.0.0-beta.5.**
 - `withWallHeight(int|float|null $height): RoomSpec` — Fixed wall height in z units; `null` sends an explicit `null` (automatic).
 - `withWallItem(WallItem ... $items): RoomSpec`
 - `withWalls(?bool $hidden = null, int|float|null $thickness = null): RoomSpec`
+
+### RoomStack
+
+A stack the server places on one tile of a `RoomSpec`: furni listed bottom first, each resting on the highest point under its footprint (the plan's tile height and whatever lies there before it).
+
+**Since 1.0.0-beta.5.**
+
+- `static at(int $x, int $y, ?int $dir = null): RoomStack` — An empty stack on a tile; add its furni, bottom first, with `with()`. **Since 1.0.0-beta.5.**
+- `static fromArray(array $a): RoomStack` **Since 1.0.0-beta.5.**
+- `toArray(): array` **Since 1.0.0-beta.5.**
+- `with(StackItem|string ... $items): RoomStack` — The stack with these items put on top of it (a classname, or a `StackItem` for a state, direction or flag). **Since 1.0.0-beta.5.**
+
+### StackItem
+
+One item of a `RoomStack` when a bare classname is not enough. Only the fields you set are sent. It has no `x`, `y` or `z`: the server places it on the stack's tile and works out its height.
+
+**Since 1.0.0-beta.5.**
+
+- `static fromArray(array $a): StackItem` **Since 1.0.0-beta.5.**
+- `toArray(): array` **Since 1.0.0-beta.5.**
 
 ### WallItem
 
@@ -2345,7 +2366,7 @@ The namespace to `use` for each public class, enum and interface. `Furni\Furni`,
 - `Furni\RateLimit`: `LegacyDailyLimit`, `RateLimitLayer`, `RateLimitSnapshot`, `RateLimitState`
 - `Furni\Render`: `Action`, `AvatarRender`, `BadgeArt`, `BadgeArtFormat`, `ClothingRender`, `FurniRender`, `Gender`, `Gesture`, `GifAlpha`, `HandItemRender`, `ImageUrl`, `Mannequin`, `OutfitRender`, `PartRender`, `PostedRoomRender`, `Render`, `RenderFormat`, `RenderImage`, `RenderUrl`, `RoomRender`, `RoomTexture`, `ShowcaseRender`, `StateToken`, `StoredRoomRender`, `UserRender`, `WearColor`, `WearPiece`
 - `Furni\Render\Composed`: `ComposedRoom`, `ComposedRoomSaved`, `ComposedRooms`
-- `Furni\Render\Room`: `AreaHide`, `FloorItem`, `RoomSpec`, `WallItem`
+- `Furni\Render\Room`: `AreaHide`, `FloorItem`, `RoomSpec`, `RoomStack`, `StackItem`, `WallItem`
 - `Furni\Resources`: `FiguresResource`, `GroupsResource`, `LeaderboardsResource`, `MarketResource`, `MetaResource`, `RoomsResource`, `ShopResource`, `UsersResource`
 - `Furni\Results`: `Aggregate`, `Page`, `Relation`, `RelationFailure`, `Result`, `ResultList`, `ResultMap`
 - `Furni\Results\Bundles`: `Bundle`, `BundleEntry`, `BundleResult`
