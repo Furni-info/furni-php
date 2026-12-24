@@ -221,14 +221,28 @@ final class MethodReference
             }
             $class = new \ReflectionEnum($name);
             if (! str_contains((string) $class->getDocComment(), '@internal')) {
-                $enums[$class->getShortName()] = $class;
+                $enums[] = $class;
             }
         }
-        ksort($enums);
+
+        return self::enumSection($enums);
+    }
+
+    /**
+     * The enum section for these enums, whatever order they were found in: sorted by short name, then by full name,
+     * and an enum whose short name another one shares (`Gender`) says its namespace.
+     *
+     * @param list<\ReflectionEnum<\UnitEnum>> $enums
+     */
+    public static function enumSection(array $enums): string
+    {
+        usort($enums, static fn(\ReflectionEnum $a, \ReflectionEnum $b): int => [$a->getShortName(), $a->getName()] <=> [$b->getShortName(), $b->getName()]);
+        $shorts = array_count_values(array_map(static fn(\ReflectionEnum $e): string => $e->getShortName(), $enums));
         $out = "\n## Enums\n\nEvery public enum with its cases. `Case = 'value'` is the backing value (what the API sends, and what\n`from()` and `tryFrom()` take); an enum with no value is listed by case name only. Response-side enums also have an `Unrecognized` case (the SDK's\nstand-in for a value it does not know yet; it is never sent and is left out of the lists below): loop over\n`Hotel::known()` or `SomeEnum::known()`, never `cases()`, to build a picker or a table. Namespaces are above.\n\n";
-        foreach ($enums as $short => $class) {
+        foreach ($enums as $class) {
             $cases = array_map(static fn(\ReflectionEnumUnitCase $c): string => $c instanceof \ReflectionEnumBackedCase ? sprintf('`%s = %s`', $c->getName(), var_export($c->getBackingValue(), true)) : "`{$c->getName()}`", array_filter($class->getCases(), static fn(\ReflectionEnumUnitCase $c): bool => $c->getName() !== 'Unrecognized'));
-            $out .= "- `{$short}`: ".implode(', ', $cases)."\n";
+            $label = ($shorts[$class->getShortName()] ?? 1) > 1 ? "`{$class->getShortName()}` (`{$class->getNamespaceName()}`)" : "`{$class->getShortName()}`";
+            $out .= "- {$label}: ".implode(', ', $cases)."\n";
         }
 
         return $out;

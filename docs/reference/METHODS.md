@@ -2432,7 +2432,8 @@ stand-in for a value it does not know yet; it is never sent and is left out of t
 - `FurniData`: `Details = 'details'`, `Names = 'names'`, `Revisions = 'revisions'`, `Recipes = 'recipes'`, `Bundles = 'bundles'`, `Loot = 'loot'`, `Clothing = 'clothing'`, `Market = 'market'`
 - `FurniSort`: `Classname = 'classname'`, `ClassnameDesc = '-classname'`, `Name = 'name'`, `NameDesc = '-name'`, `Release = 'release'`, `ReleaseDesc = '-release'`, `Revision = 'revision'`, `RevisionDesc = '-revision'`, `FirstSeen = 'first_seen'`, `FirstSeenDesc = '-first_seen'`
 - `FurniType`: `Floor = 'floor'`, `Wall = 'wall'`, `Clothing = 'clothing'`, `Effect = 'effect'`, `Badge = 'badge'`, `Pet = 'pet'`, `Other = 'other'`
-- `Gender`: `Male = 'M'`, `Female = 'F'`, `Unisex = 'U'`
+- `Gender` (`Furni\Enums`): `Male = 'M'`, `Female = 'F'`, `Unisex = 'U'`
+- `Gender` (`Furni\Render`): `Male = 'M'`, `Female = 'F'`
 - `Gesture`: `Smile = 'sml'`, `Sad = 'sad'`, `Angry = 'agr'`, `Surprised = 'srp'`, `Speak = 'spk'`, `Eyeblink = 'eyb'`
 - `GifAlpha`: `Dither = 'dither'`, `Threshold = 'threshold'`
 - `GroupType`: `Normal = 'normal'`, `Exclusive = 'exclusive'`, `Closed = 'closed'`
