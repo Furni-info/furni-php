@@ -8,8 +8,11 @@ use Furni\Client;
 use Furni\Data\Furni\FurniSummary;
 use Furni\Enums\EarliestKnownPrecision;
 use Furni\Enums\HistoryPeriod;
+use Furni\Enums\HistoryResolution;
+use Furni\Exceptions\NotFoundException;
 use Furni\Furni;
 use Furni\FurniSort;
+use Furni\Hotel;
 use Furni\Http\Headers;
 use Furni\Hydration\Reader;
 use Furni\Profile;
@@ -95,7 +98,18 @@ final class EarliestKnownTest extends TestCase
 
     public function test_the_hourly_history_accepts_period_all(): void
     {
-        self::assertSame('all', HistoryPeriod::All->value);
+        try {
+            $this->client()->hotel(Hotel::NL)->furni()->item('throne')->market()->history()
+                ->resolution(HistoryResolution::Hourly)->period(HistoryPeriod::All)->get();
+        } catch (NotFoundException) {
+            // The fixture server holds no answer for period=all; the request it refused is what is asserted.
+        }
+
+        $sent = $this->transport->lastRequest();
+        self::assertNotNull($sent);
+        self::assertSame('furni.market.history', $sent->operation);
+        $query = MockTransport::queryOf($sent);
+        self::assertSame(['all', 'hourly'], [$query['period'] ?? null, $query['resolution'] ?? null]);
     }
 
     /** @param array<string, string> $headers */
