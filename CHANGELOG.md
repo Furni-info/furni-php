@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.0-beta.5 — 2026-12-24
+
+The guides and the method reference mark each feature added since 1.0.0-beta.4 **Since 1.0.0-beta.5**. The contract is pinned to the live release.
+
 - Added `RoomSpec::withStack(RoomStack ...)`, `RoomStack::at($x, $y, $dir)->with('classname', new StackItem(...))` and `StackItem` (`classname`, `state`, `dir`, `ghost`, `hidden`, `animate`): the RoomSpec `stacks[]` the server places, each furni resting on the highest point under its footprint. The SDK does no height maths; heights are worked out by the server and, for a composed room, frozen when it is created.
 - Added `FloorItem::AUTO` for `"z": "auto"`: `FloorItem::$z` accepts it, `null` is still omitted (the server reads it as 0), and any other string throws `InvalidArgumentException`. Before, `RoomSpec::fromArray()` dropped a `"z": "auto"` to `null` without a word.
 - Changed `RoomSpec::fromArray()` and `toArray()` to round-trip `stacks` and `z: "auto"`. The items of a stack count toward the 2,000-item limit that `composedRooms()->create()` checks before it sends.

@@ -7,7 +7,7 @@ namespace Furni\Render\Room;
 /** A floor furni in a {@see RoomSpec}. Only the fields you set are sent; the server applies the defaults. */
 final readonly class FloorItem
 {
-    /** The `z` that rests the item on the highest point under its footprint (`"z": "auto"`); the server works the height out. */
+    /** The `z` that rests the item on the highest point under its footprint (`"z": "auto"`); the server works the height out. @since 1.0.0-beta.5 */
     public const AUTO = 'auto';
 
     /**
